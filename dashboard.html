@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -5,35 +6,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Optivio | Bedrijfsbeheer</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 :root{
-  --bg:#f5f7fb;
-  --surface:#ffffff;
-  --sidebar:#111c2e;
-  --sidebar-hover:#1e2b42;
-  --primary:#3157d5;
-  --primary-hover:#2444b5;
-  --primary-soft:#edf1ff;
-  --text:#172338;
-  --muted:#7b8495;
-  --border:#e7ebf2;
-  --green:#16865f;
-  --green-soft:#e8f6ef;
-  --red:#c94c58;
-  --red-soft:#fff0f1;
-  --orange:#b87923;
-  --orange-soft:#fff5e7;
-  --shadow:0 4px 18px rgba(17,28,46,.05);
-  --radius:13px;
+  --bg:#f5f7fb;--surface:#fff;--sidebar:#111c2e;--sidebar-hover:#1e2b42;
+  --primary:#3157d5;--primary-hover:#2444b5;--primary-soft:#edf1ff;
+  --text:#172338;--muted:#7b8495;--border:#e7ebf2;
+  --green:#16865f;--green-soft:#e8f6ef;--red:#c94c58;--red-soft:#fff0f1;
+  --orange:#b87923;--orange-soft:#fff5e7;
+  --shadow:0 4px 18px rgba(17,28,46,.05);--radius:13px;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:14px}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .layout{display:flex;min-height:100vh}
-
-/* SIDEBAR */
 .sidebar{width:250px;background:var(--sidebar);color:#fff;padding:25px 16px 18px;display:flex;flex-direction:column;flex-shrink:0}
 .logo{font-size:24px;font-weight:800;letter-spacing:2px;padding:5px 13px 38px}
 .logo span{color:#8ba8ff}
@@ -47,8 +33,6 @@ button{cursor:pointer}
 .user-mini small{display:block;color:#a5b2c7;margin-top:4px;font-size:11px}
 .avatar{width:37px;height:37px;border-radius:11px;background:#3157d5;display:grid;place-items:center;font-weight:750;flex-shrink:0}
 .logout-link{color:#c0cad9}
-
-/* MAIN */
 .main{flex:1;min-width:0}
 .topbar{height:70px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 34px}
 .topbar-brand{font-size:14px;font-weight:750}
@@ -57,20 +41,16 @@ button{cursor:pointer}
 .connection{display:flex;align-items:center;gap:7px}
 .status-dot{width:7px;height:7px;background:#20a575;border-radius:50%}
 .content{padding:32px 36px;max-width:1550px;margin:auto}
-.page{display:none}
-.page.active{display:block}
+.page{display:none}.page.active{display:block}
 .page-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
 h1{font-size:25px;margin:0 0 7px;letter-spacing:-.7px;font-weight:750}
 .subtitle{font-size:13px;color:var(--muted)}
 .btn{border:0;border-radius:8px;padding:11px 16px;font-size:12px;font-weight:650;transition:.15s}
 .btn:disabled{opacity:.55;cursor:not-allowed}
-.primary{background:var(--primary);color:white}
-.primary:hover{background:var(--primary-hover)}
+.primary{background:var(--primary);color:white}.primary:hover{background:var(--primary-hover)}
 .secondary{background:var(--surface);border:1px solid var(--border);color:var(--text)}
 .secondary:hover{background:#f2f5fc}
 .danger{background:var(--red-soft);color:var(--red)}
-
-/* CARDS */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:19px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;min-width:0;box-shadow:var(--shadow)}
 .stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:550}
@@ -90,8 +70,6 @@ h1{font-size:25px;margin:0 0 7px;letter-spacing:-.7px;font-weight:750}
 .pill{display:inline-flex;align-items:center;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700;background:var(--green-soft);color:var(--green)}
 .pill.low{background:var(--orange-soft);color:var(--orange)}
 .pill.out{background:var(--red-soft);color:var(--red)}
-
-/* TABLES */
 .table-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 .table-head{padding:19px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .tools{display:flex;gap:9px;flex-wrap:wrap}
@@ -107,8 +85,6 @@ td{padding:14px 17px;border-top:1px solid var(--border);font-size:12px;white-spa
 .small-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;padding:6px 9px;font-size:11px}
 .small-btn:hover{background:#f2f5fc}
 .empty{text-align:center;padding:42px 15px;color:var(--muted);font-size:13px}
-
-/* CALCULATORS */
 .calc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .field{margin:15px 0}
 .field label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:7px}
@@ -117,16 +93,17 @@ td{padding:14px 17px;border-top:1px solid var(--border);font-size:12px;white-spa
 .result small{color:var(--muted);font-size:11px}
 .result strong{display:block;font-size:22px;margin-top:5px;color:var(--primary)}
 .notice{padding:14px 16px;border-radius:9px;background:var(--primary-soft);color:#3152a5;font-size:12px;margin-bottom:18px}
-
-/* ACCOUNT */
-.account-grid{display:grid;grid-template-columns:minmax(0,650px);gap:18px}
-.account-card{max-width:700px}
+.account-grid{display:grid;grid-template-columns:minmax(0,700px);gap:18px}
+.account-card{max-width:850px}
 .account-description{color:var(--muted);font-size:12px;line-height:1.8;margin-top:17px}
 .integration-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .integration-icon{width:42px;height:42px;border-radius:11px;background:#edf1ff;display:grid;place-items:center;font-size:20px}
 .integration-status{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 0 16px}
-
-/* MODALS */
+.email-item{padding:14px 0;border-bottom:1px solid var(--border)}
+.email-item:last-child{border-bottom:0}
+.email-subject{font-weight:700;font-size:13px;margin-bottom:5px;white-space:normal}
+.email-meta{font-size:11px;color:var(--muted);line-height:1.7;white-space:normal}
+.email-preview{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6;white-space:normal;overflow-wrap:anywhere}
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(12,20,35,.58);backdrop-filter:blur(3px);z-index:5;align-items:center;justify-content:center;padding:15px}
 .modal-bg.open{display:flex}
 .modal{background:var(--surface);color:var(--text);border-radius:15px;padding:25px;width:100%;max-width:510px;max-height:90vh;overflow:auto;border:1px solid var(--border);box-shadow:0 20px 70px rgba(0,0,0,.18)}
@@ -139,20 +116,10 @@ td{padding:14px 17px;border-top:1px solid var(--border);font-size:12px;white-spa
 .widget-option input{width:18px;height:18px;accent-color:var(--primary)}
 .toast{position:fixed;bottom:22px;right:22px;background:#111c2e;color:white;padding:14px 18px;border-radius:9px;font-size:12px;display:none;z-index:10;box-shadow:0 8px 25px #0002;max-width:90vw}
 .loading{padding:60px;text-align:center;color:var(--muted)}
-.mobile-menu{display:none}
-
-/* DARK THEME */
 body.dark-theme{
-  --bg:#101827;
-  --surface:#1b273b;
-  --sidebar:#0b1424;
-  --text:#edf2fc;
-  --muted:#9eabc0;
-  --border:#34415a;
-  --primary-soft:#26385f;
-  --green-soft:#173e35;
-  --red-soft:#462b35;
-  --orange-soft:#49391f;
+  --bg:#101827;--surface:#1b273b;--sidebar:#0b1424;--text:#edf2fc;
+  --muted:#9eabc0;--border:#34415a;--primary-soft:#26385f;
+  --green-soft:#173e35;--red-soft:#462b35;--orange-soft:#49391f;
   --shadow:0 4px 18px rgba(0,0,0,.12)
 }
 body.dark-theme .topbar,body.dark-theme .card,body.dark-theme .table-card,body.dark-theme .modal{background:var(--surface)}
@@ -163,8 +130,6 @@ body.dark-theme .notice{background:#26385f;color:#cbd8ff}
 body.dark-theme .bar{background:#465b85}
 body.dark-theme .bar.highlight{background:#7896f5}
 body.dark-theme .integration-icon{background:#26385f}
-
-/* RESPONSIVE */
 @media(max-width:1100px){
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid-main{grid-template-columns:1fr}
@@ -189,13 +154,11 @@ body.dark-theme .integration-icon{background:#26385f}
   .search{min-width:140px;width:100%}
   .table-head{align-items:stretch}
   .tools{width:100%}
-  .tools select{width:100%}
-  .tools button{width:100%}
+  .tools select,.tools button{width:100%}
   .chart{gap:7px}
 }
 </style>
 </head>
-
 <body>
 <div class="layout">
 <aside class="sidebar">
@@ -236,29 +199,23 @@ body.dark-theme .integration-icon{background:#26385f}
       <button class="btn primary manager-only" onclick="openProduct()">+ Product toevoegen</button>
     </div>
   </div>
-
   <div class="stats">
     <div class="card widget-card dashboard-widget-products"><div class="stat-top">Producten <span class="stat-icon">▤</span></div><div class="stat-value" id="statProducts">0</div><div class="stat-note">Verschillende producten</div></div>
     <div class="card widget-card dashboard-widget-value"><div class="stat-top">Voorraadwaarde <span class="stat-icon">€</span></div><div class="stat-value" id="statValue">€ 0</div><div class="stat-note">Op basis van inkoopprijs</div></div>
     <div class="card widget-card dashboard-widget-units"><div class="stat-top">Totale artikelen <span class="stat-icon">▦</span></div><div class="stat-value" id="statUnits">0</div><div class="stat-note">Stuks op voorraad</div></div>
     <div class="card widget-card dashboard-widget-low"><div class="stat-top">Lage voorraad <span class="stat-icon">⚠</span></div><div class="stat-value" id="statLow">0</div><div class="stat-note">Producten met aandacht</div></div>
   </div>
-
   <div class="grid-main">
     <div class="card widget-card dashboard-widget-chart"><div class="card-title">Voorraad per product</div><div class="card-sub">De 7 producten met de meeste voorraad</div><div class="chart" id="stockChart"></div></div>
     <div class="card widget-card dashboard-widget-alerts"><div class="card-title">Voorraadmeldingen</div><div class="card-sub">Producten die aandacht nodig hebben</div><div id="alerts" style="margin-top:13px"></div></div>
   </div>
-
   <div class="table-card widget-card dashboard-widget-recent">
     <div class="table-head">
       <div><div class="card-title">Recent toegevoegde producten</div><div class="card-sub">De laatste producten in jouw voorraad</div></div>
       <button class="btn secondary" onclick="showPage('inventory')">Alle producten bekijken →</button>
     </div>
     <div class="table-scroll">
-      <table>
-        <thead><tr><th>PRODUCT</th><th>CATEGORIE</th><th>AANTAL</th><th>INKOOPPRIJS</th><th>STATUS</th></tr></thead>
-        <tbody id="recentTable"></tbody>
-      </table>
+      <table><thead><tr><th>PRODUCT</th><th>CATEGORIE</th><th>AANTAL</th><th>INKOOPPRIJS</th><th>STATUS</th></tr></thead><tbody id="recentTable"></tbody></table>
     </div>
   </div>
 </section>
@@ -281,10 +238,7 @@ body.dark-theme .integration-icon{background:#26385f}
       </div>
     </div>
     <div class="table-scroll">
-      <table>
-        <thead><tr><th>PRODUCT</th><th>CATEGORIE</th><th>AANTAL</th><th>MINIMUM</th><th>INKOOP</th><th>VERKOOP</th><th>VOORRAADWAARDE</th><th>STATUS</th><th>ACTIES</th></tr></thead>
-        <tbody id="inventoryTable"></tbody>
-      </table>
+      <table><thead><tr><th>PRODUCT</th><th>CATEGORIE</th><th>AANTAL</th><th>MINIMUM</th><th>INKOOP</th><th>VERKOOP</th><th>VOORRAADWAARDE</th><th>STATUS</th><th>ACTIES</th></tr></thead><tbody id="inventoryTable"></tbody></table>
     </div>
     <div id="emptyInventory" class="empty" style="display:none">Nog geen producten gevonden.</div>
   </div>
@@ -333,13 +287,25 @@ body.dark-theme .integration-icon{background:#26385f}
         <div class="integration-icon">✉</div>
         <div><div class="card-title">Gmail koppelen</div><div class="card-sub">E-mailverbinding voor jouw bedrijf</div></div>
       </div>
-      <p class="card-sub" style="line-height:1.8">Koppel de Gmail-inbox van jouw bedrijf aan Optivio. Hiermee kan Optivio e-mails verwerken. De huidige koppeling vraagt alleen-lezen toegang.</p>
+      <p class="card-sub" style="line-height:1.8">Koppel de Gmail-inbox van jouw bedrijf aan Optivio. Optivio krijgt alleen-lezen toegang tot de inbox.</p>
       <div class="integration-status" id="gmailConnectStatus">Gmail-status wordt gecontroleerd...</div>
-      <button class="btn primary manager-only" id="gmailConnectButton" onclick="connectGmail()">Gmail koppelen</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary manager-only" id="gmailConnectButton" onclick="connectGmail()">Gmail koppelen</button>
+        <button class="btn secondary manager-only" id="gmailSyncButton" onclick="syncGmail()">Inbox synchroniseren</button>
+        <button class="btn secondary" onclick="loadGmailStatus()">Status vernieuwen</button>
+      </div>
+      <p class="account-description">Synchroniseren haalt e-mails op via de beveiligde Optivio-serverfunctie. Je geheime toegangstokens worden niet in het dashboard opgeslagen.</p>
+    </div>
+
+    <div class="card account-card">
+      <div class="table-head" style="padding:0 0 15px">
+        <div><div class="card-title">Gmail-inbox</div><div class="card-sub">E-mails die Optivio heeft opgehaald voor dit bedrijf.</div></div>
+        <button class="btn secondary" onclick="loadCompanyEmails()">E-mails vernieuwen</button>
+      </div>
+      <div id="emailList"><div class="empty">E-mails worden geladen...</div></div>
     </div>
   </div>
 </section>
-
 </div>
 </div>
 </main>
@@ -386,7 +352,6 @@ body.dark-theme .integration-icon{background:#26385f}
   </div>
 </div>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
@@ -396,11 +361,7 @@ const SUPABASE_URL="https://vcgcowklqvfektlyzmia.supabase.co";
 const SUPABASE_KEY="sb_publishable_6LEmGg5LMjgNoHHJDYmzfg_vzKf13Ry";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let currentUser=null;
-let companyId=null;
-let userRole=null;
-let products=[];
-
+let currentUser=null,companyId=null,userRole=null,products=[];
 const DEFAULT_PREFERENCES={
   theme:"light",
   widgets:{products:true,value:true,units:true,low:true,chart:true,alerts:true,recent:true}
@@ -414,55 +375,46 @@ const canDelete=()=>userRole==="owner";
 
 function toast(message){
   const el=document.getElementById("toast");
-  el.textContent=message;
-  el.style.display="block";
+  el.textContent=message;el.style.display="block";
   clearTimeout(window.toastTimer);
   window.toastTimer=setTimeout(()=>el.style.display="none",3500);
 }
-
+function escapeHtml(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 function status(p){
   if(Number(p.quantity)<=0)return ["Uitverkocht","out"];
   if(Number(p.quantity)<=Number(p.minimum))return ["Lage voorraad","low"];
   return ["Op voorraad","ok"];
 }
-
 function showPage(name){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   const page=document.getElementById("page-"+name);
   if(page)page.classList.add("active");
   document.querySelectorAll(".nav[data-page]").forEach(n=>n.classList.toggle("active",n.dataset.page===name));
 }
-
 document.querySelectorAll(".nav[data-page]").forEach(n=>n.addEventListener("click",()=>showPage(n.dataset.page)));
-
-function escapeHtml(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
 
 /* DASHBOARDINSTELLINGEN */
 async function loadDashboardSettings(){
   const {data,error}=await db.from("dashboard_preferences")
     .select("preferences").eq("company_id",companyId).eq("user_id",currentUser.id).maybeSingle();
   if(error)throw error;
-  if(data&&data.preferences){
+  if(data?.preferences){
     const saved=data.preferences;
     dashboardPreferences={
       theme:saved.theme==="dark"?"dark":"light",
       widgets:{...DEFAULT_PREFERENCES.widgets,...(saved.widgets||{})}
     };
-  }else{
-    dashboardPreferences=JSON.parse(JSON.stringify(DEFAULT_PREFERENCES));
-  }
+  }else dashboardPreferences=JSON.parse(JSON.stringify(DEFAULT_PREFERENCES));
   applyDashboardSettings();
 }
-
 function applyDashboardSettings(){
   Object.entries(dashboardPreferences.widgets).forEach(([name,visible])=>{
     document.querySelectorAll(".dashboard-widget-"+name).forEach(el=>el.style.display=visible?"":"none");
   });
   document.body.classList.toggle("dark-theme",dashboardPreferences.theme==="dark");
 }
-
 function openDashboardSettings(){
   document.querySelectorAll("[data-widget]").forEach(input=>{
     input.checked=dashboardPreferences.widgets[input.dataset.widget]!==false;
@@ -470,15 +422,10 @@ function openDashboardSettings(){
   document.getElementById("dashboardTheme").value=dashboardPreferences.theme;
   document.getElementById("dashboardSettings").classList.add("open");
 }
-
-function closeDashboardSettings(){
-  document.getElementById("dashboardSettings").classList.remove("open");
-}
-
+function closeDashboardSettings(){document.getElementById("dashboardSettings").classList.remove("open")}
 async function saveDashboardSettings(){
   const button=document.getElementById("saveSettingsButton");
-  button.disabled=true;
-  button.textContent="Opslaan...";
+  button.disabled=true;button.textContent="Opslaan...";
   try{
     const widgets={};
     document.querySelectorAll("[data-widget]").forEach(input=>widgets[input.dataset.widget]=input.checked);
@@ -487,33 +434,24 @@ async function saveDashboardSettings(){
       company_id:companyId,user_id:currentUser.id,preferences,updated_at:new Date().toISOString()
     },{onConflict:"company_id,user_id"});
     if(error)throw error;
-    dashboardPreferences=preferences;
-    applyDashboardSettings();
-    closeDashboardSettings();
+    dashboardPreferences=preferences;applyDashboardSettings();closeDashboardSettings();
     toast("Dashboardinstellingen opgeslagen.");
-  }catch(error){
-    toast("Opslaan mislukt: "+error.message);
-  }finally{
-    button.disabled=false;
-    button.textContent="Instellingen opslaan";
-  }
+  }catch(error){toast("Opslaan mislukt: "+error.message)}
+  finally{button.disabled=false;button.textContent="Instellingen opslaan"}
 }
 
 /* ACCOUNT EN BEDRIJF */
 async function init(){
   if(!window.supabase)throw new Error("Supabase kon niet worden geladen. Controleer je internetverbinding.");
-
   const {data:{session},error}=await db.auth.getSession();
   if(error)throw error;
-  if(!session){location.href="/login.html";return;}
-
+  if(!session){location.href="/login.html";return}
   currentUser=session.user;
 
   const {data:members,error:memberError}=await db.from("company_members")
     .select("company_id,role").eq("user_id",currentUser.id);
   if(memberError)throw memberError;
-
-  if(!members||members.length===0){
+  if(!members?.length){
     document.getElementById("loading").textContent="Geen bedrijfsaccount gekoppeld. Neem contact op met de beheerder.";
     return;
   }
@@ -522,9 +460,7 @@ async function init(){
     return;
   }
 
-  companyId=members[0].company_id;
-  userRole=members[0].role;
-
+  companyId=members[0].company_id;userRole=members[0].role;
   document.getElementById("userName").textContent=(currentUser.email||"Gebruiker").split("@")[0];
   document.getElementById("userRole").textContent=roleName(userRole);
   document.getElementById("avatar").textContent=(currentUser.email||"O")[0].toUpperCase();
@@ -541,75 +477,48 @@ async function init(){
   await loadDashboardSettings();
   await loadProducts();
   await loadGmailStatus();
+  await loadCompanyEmails();
 
   document.getElementById("loading").style.display="none";
   document.getElementById("app").style.display="block";
-  calculate();
-  calculatePrice();
-  calculateStock();
+  calculate();calculatePrice();calculateStock();
 }
+function roleName(role){return ({owner:"Eigenaar",admin:"Beheerder",member:"Medewerker"})[role]||role}
 
-function roleName(role){
-  return ({owner:"Eigenaar",admin:"Beheerder",member:"Medewerker"})[role]||role;
-}
-
-/* GMAIL STATUS
-   De browser leest company_integrations niet rechtstreeks.
-   De Edge Function controleert de gebruiker en haalt alleen de status op.
-*/
+/* GMAIL STATUS VIA BEVEILIGDE SUPABASE DATABASEFUNCTIE */
 async function loadGmailStatus(){
   const statusElement=document.getElementById("gmailConnectStatus");
+  const button=document.getElementById("gmailConnectButton");
   statusElement.textContent="Gmail-status wordt gecontroleerd...";
-
   try{
-    const {data:{session},error:sessionError}=await db.auth.getSession();
-    if(sessionError)throw sessionError;
-    if(!session)throw new Error("Je bent niet ingelogd.");
-
-    const {data,error}=await db.functions.invoke("gmail-status",{
-      body:{company_id:companyId}
-    });
-
+    const {data,error}=await db.rpc("get_gmail_connection_status",{p_company_id:companyId});
     if(error)throw error;
-    if(data?.error)throw new Error(data.error);
-
-    if(data?.connected){
-      statusElement.innerHTML=
-        '<span class="pill">Gekoppeld</span><br>'+
-        'Gmail-account: <strong>'+escapeHtml(data.email||"")+'</strong>';
+    const connection=Array.isArray(data)?data[0]:data;
+    if(connection?.connected&&connection.account_email){
+      statusElement.innerHTML='<span class="pill">Gekoppeld</span><br>Gmail-account: <strong>'+escapeHtml(connection.account_email)+'</strong>';
+      if(button)button.textContent="Gmail opnieuw koppelen";
     }else{
       statusElement.textContent="Nog geen Gmail-account gekoppeld.";
+      if(button)button.textContent="Gmail koppelen";
     }
   }catch(error){
-    console.error("Gmail-status:",error);
-    statusElement.textContent="Gmail-status kon niet worden gecontroleerd: "+error.message;
+    console.error("Gmail-statuscontrole:",error);
+    statusElement.textContent="Statuscontrole mislukt: "+error.message;
   }
 }
 
 /* GMAIL KOPPELEN */
 async function connectGmail(){
-  if(!canManage()){
-    toast("Alleen een eigenaar of beheerder kan Gmail koppelen.");
-    return;
-  }
-
+  if(!canManage()){toast("Alleen een eigenaar of beheerder kan Gmail koppelen.");return}
   const button=document.getElementById("gmailConnectButton");
   const statusElement=document.getElementById("gmailConnectStatus");
   const popup=window.open("about:blank","optivio-gmail");
-
-  if(!popup){
-    toast("Sta pop-ups toe voor Optivio en probeer opnieuw.");
-    return;
-  }
-
-  button.disabled=true;
-  button.textContent="Verbinden...";
-
+  if(!popup){toast("Sta pop-ups toe voor Optivio en probeer opnieuw.");return}
+  button.disabled=true;button.textContent="Verbinden...";
   try{
     const {data:{session},error:sessionError}=await db.auth.getSession();
     if(sessionError)throw sessionError;
     if(!session)throw new Error("Je bent niet ingelogd.");
-
     const response=await fetch(SUPABASE_URL+"/functions/v1/gmail-connect",{
       method:"POST",
       headers:{
@@ -619,23 +528,75 @@ async function connectGmail(){
       },
       body:JSON.stringify({company_id:companyId})
     });
-
     const result=await response.json();
     if(!response.ok)throw new Error(result.error||"Gmail koppelen is mislukt.");
-
     if(!result.auth_url||!result.auth_url.startsWith("https://accounts.google.com/")){
       throw new Error("Google heeft geen geldige inloglink teruggegeven.");
     }
-
     statusElement.textContent="Google-inlogpagina geopend. Volg de stappen om Gmail te koppelen.";
     popup.location.href=result.auth_url;
   }catch(error){
-    popup.close();
-    console.error("Gmail-koppeling:",error);
-    toast(error.message||"Gmail koppelen is mislukt.");
+    popup.close();console.error("Gmail-koppeling:",error);toast(error.message||"Gmail koppelen is mislukt.");
+  }finally{button.disabled=false;button.textContent="Gmail koppelen"}
+}
+
+/* INBOX SYNCHRONISEREN VIA SUPABASE EDGE FUNCTION */
+async function syncGmail(){
+  if(!canManage()){toast("Alleen een eigenaar of beheerder kan de inbox synchroniseren.");return}
+  const button=document.getElementById("gmailSyncButton");
+  button.disabled=true;button.textContent="Inbox ophalen...";
+  try{
+    const {data:{session},error:sessionError}=await db.auth.getSession();
+    if(sessionError)throw sessionError;
+    if(!session)throw new Error("Je bent niet ingelogd.");
+
+    const {data,error}=await db.functions.invoke("super-worker",{
+      body:{company_id:companyId}
+    });
+    if(error)throw error;
+    if(data?.error)throw new Error(data.error);
+
+    toast(data?.message||("Synchronisatie voltooid. Opgeslagen of al aanwezige e-mails: "+(data?.saved??0)));
+    await loadCompanyEmails();
+  }catch(error){
+    console.error("Inbox synchroniseren:",error);
+    toast("Synchroniseren mislukt: "+error.message);
   }finally{
-    button.disabled=false;
-    button.textContent="Gmail koppelen";
+    button.disabled=false;button.textContent="Inbox synchroniseren";
+  }
+}
+
+/* E-MAILS VAN ALLEEN HET HUIDIGE BEDRIJF TONEN */
+async function loadCompanyEmails(){
+  const container=document.getElementById("emailList");
+  container.innerHTML='<div class="empty">E-mails worden geladen...</div>';
+  try{
+    const {data,error}=await db.from("company_emails")
+      .select("id,sender,subject,received_at,body_text,category")
+      .eq("company_id",companyId)
+      .order("received_at",{ascending:false})
+      .limit(30);
+    if(error)throw error;
+    if(!data?.length){
+      container.innerHTML='<div class="empty">Nog geen e-mails opgehaald. Koppel Gmail en klik op Inbox synchroniseren.</div>';
+      return;
+    }
+    container.innerHTML=data.map(mail=>{
+      const date=mail.received_at?new Date(mail.received_at).toLocaleString("nl-NL"):"Datum onbekend";
+      const preview=(mail.body_text||"").replace(/\s+/g," ").trim().slice(0,220);
+      return `<article class="email-item">
+        <div class="email-subject">${escapeHtml(mail.subject||"(Geen onderwerp)")}</div>
+        <div class="email-meta">
+          <strong>Van:</strong> ${escapeHtml(mail.sender||"Onbekend")}<br>
+          <strong>Ontvangen:</strong> ${escapeHtml(date)}<br>
+          <strong>Categorie:</strong> ${escapeHtml(mail.category||"onbekend")}
+        </div>
+        ${preview?`<div class="email-preview">${escapeHtml(preview)}${preview.length>=220?"…":""}</div>`:""}
+      </article>`;
+    }).join("");
+  }catch(error){
+    console.error("E-mails laden:",error);
+    container.innerHTML='<div class="empty">E-mails konden niet worden geladen: '+escapeHtml(error.message)+'</div>';
   }
 }
 
@@ -647,84 +608,60 @@ async function loadProducts(){
   products=(data||[]).filter(row=>row.data&&row.data.type==="product").map(row=>({...row.data,id:row.id}));
   renderAll();
 }
-
 function renderAll(){
   const totalUnits=products.reduce((s,p)=>s+Number(p.quantity||0),0);
   const totalValue=products.reduce((s,p)=>s+Number(p.quantity||0)*Number(p.cost_price||0),0);
   const low=products.filter(p=>status(p)[1]!=="ok").length;
-
   document.getElementById("statProducts").textContent=number(products.length);
   document.getElementById("statUnits").textContent=number(totalUnits);
   document.getElementById("statValue").textContent=money(totalValue);
   document.getElementById("statLow").textContent=number(low);
-
-  renderChart();
-  renderAlerts();
-  renderRecent();
-  renderInventory();
+  renderChart();renderAlerts();renderRecent();renderInventory();
 }
-
 function renderChart(){
   const list=[...products].sort((a,b)=>Number(b.quantity)-Number(a.quantity)).slice(0,7);
   const max=Math.max(1,...list.map(p=>Number(p.quantity)||0));
   document.getElementById("stockChart").innerHTML=list.length
-    ?list.map((p,i)=>`
-      <div class="bar-wrap" title="${escapeHtml(p.name)}: ${number(p.quantity)}">
-        <div class="bar ${i===0?"highlight":""}" style="height:${Math.max(3,(Number(p.quantity||0)/max)*100)}%"></div>
-        <div class="bar-label">${escapeHtml((p.name||"").slice(0,9))}</div>
-      </div>`).join("")
+    ?list.map((p,i)=>`<div class="bar-wrap" title="${escapeHtml(p.name)}: ${number(p.quantity)}">
+      <div class="bar ${i===0?"highlight":""}" style="height:${Math.max(3,(Number(p.quantity||0)/max)*100)}%"></div>
+      <div class="bar-label">${escapeHtml((p.name||"").slice(0,9))}</div></div>`).join("")
     :'<div class="empty">Nog geen voorraadgegevens</div>';
 }
-
 function renderAlerts(){
   const list=products.filter(p=>status(p)[1]!=="ok").slice(0,6);
   document.getElementById("alerts").innerHTML=list.length
     ?list.map(p=>`<div class="alert-row"><span>${escapeHtml(p.name)}</span><span class="pill ${status(p)[1]}">${number(p.quantity)} stuks</span></div>`).join("")
     :'<div class="empty">Geen voorraadmeldingen. Alles ziet er goed uit.</div>';
 }
-
 function renderRecent(){
   const list=[...products].slice(-5).reverse();
   document.getElementById("recentTable").innerHTML=list.length
-    ?list.map(p=>`<tr>
-      <td><span class="product-name">${escapeHtml(p.name)}</span><div class="product-sku">${escapeHtml(p.sku||"Geen artikelnummer")}</div></td>
+    ?list.map(p=>`<tr><td><span class="product-name">${escapeHtml(p.name)}</span><div class="product-sku">${escapeHtml(p.sku||"Geen artikelnummer")}</div></td>
       <td>${escapeHtml(p.category||"-")}</td><td>${number(p.quantity)}</td><td>${money(p.cost_price)}</td>
-      <td><span class="pill ${status(p)[1]}">${status(p)[0]}</span></td>
-    </tr>`).join("")
+      <td><span class="pill ${status(p)[1]}">${status(p)[0]}</span></td></tr>`).join("")
     :'<tr><td colspan="5" class="empty">Nog geen producten toegevoegd</td></tr>';
 }
-
 function renderInventory(){
-  const search=document.getElementById("search");
-  const filter=document.getElementById("filter");
+  const search=document.getElementById("search"),filter=document.getElementById("filter");
   if(!search||!filter)return;
-
-  const q=search.value.toLowerCase();
-  const f=filter.value;
-
+  const q=search.value.toLowerCase(),f=filter.value;
   const list=products.filter(p=>{
     const matches=((p.name||"")+" "+(p.sku||"")+" "+(p.category||"")).toLowerCase().includes(q);
-    const s=status(p)[1];
-    return matches&&(f==="all"||f===s);
+    const s=status(p)[1];return matches&&(f==="all"||f===s);
   });
-
   document.getElementById("productCount").textContent=list.length+" producten";
   document.getElementById("emptyInventory").style.display=list.length?"none":"block";
-
-  document.getElementById("inventoryTable").innerHTML=list.map(p=>`
-    <tr>
-      <td><span class="product-name">${escapeHtml(p.name)}</span><div class="product-sku">${escapeHtml(p.sku||"-")}</div></td>
-      <td>${escapeHtml(p.category||"-")}</td><td>${number(p.quantity)}</td><td>${number(p.minimum)}</td>
-      <td>${money(p.cost_price)}</td><td>${money(p.sell_price)}</td>
-      <td>${money(Number(p.quantity)*Number(p.cost_price))}</td>
-      <td><span class="pill ${status(p)[1]}">${status(p)[0]}</span></td>
-      <td><div class="actions">
-        ${canManage()?`<button class="small-btn" onclick="editProduct('${p.id}')">Wijzig</button>`:""}
-        ${canDelete()?`<button class="small-btn" onclick="deleteProduct('${p.id}')">Verwijder</button>`:""}
-      </div></td>
-    </tr>`).join("");
+  document.getElementById("inventoryTable").innerHTML=list.map(p=>`<tr>
+    <td><span class="product-name">${escapeHtml(p.name)}</span><div class="product-sku">${escapeHtml(p.sku||"-")}</div></td>
+    <td>${escapeHtml(p.category||"-")}</td><td>${number(p.quantity)}</td><td>${number(p.minimum)}</td>
+    <td>${money(p.cost_price)}</td><td>${money(p.sell_price)}</td>
+    <td>${money(Number(p.quantity)*Number(p.cost_price))}</td>
+    <td><span class="pill ${status(p)[1]}">${status(p)[0]}</span></td>
+    <td><div class="actions">
+      ${canManage()?`<button class="small-btn" onclick="editProduct('${p.id}')">Wijzig</button>`:""}
+      ${canDelete()?`<button class="small-btn" onclick="deleteProduct('${p.id}')">Verwijder</button>`:""}
+    </div></td></tr>`).join("");
 }
-
 function openProduct(p=null){
   if(!canManage())return;
   document.getElementById("modalTitle").textContent=p?"Product wijzigen":"Product toevoegen";
@@ -738,71 +675,42 @@ function openProduct(p=null){
   document.getElementById("pSell").value=p?.sell_price??0;
   document.getElementById("productModal").classList.add("open");
 }
-
-function closeProduct(){
-  document.getElementById("productModal").classList.remove("open");
-}
-
-function editProduct(id){
-  const p=products.find(x=>x.id===id);
-  if(p)openProduct(p);
-}
-
+function closeProduct(){document.getElementById("productModal").classList.remove("open")}
+function editProduct(id){const p=products.find(x=>x.id===id);if(p)openProduct(p)}
 async function saveProduct(){
   if(!canManage())return;
   const button=document.getElementById("saveProductButton");
   const name=document.getElementById("pName").value.trim();
-  if(!name){toast("Vul een productnaam in.");return;}
-
+  if(!name){toast("Vul een productnaam in.");return}
   const quantity=Number(document.getElementById("pQuantity").value);
   const minimum=Number(document.getElementById("pMinimum").value);
   const cost=Number(document.getElementById("pCost").value);
   const sell=Number(document.getElementById("pSell").value);
-
   if([quantity,minimum,cost,sell].some(v=>!Number.isFinite(v)||v<0)){
-    toast("Vul geldige positieve getallen in.");
-    return;
+    toast("Vul geldige positieve getallen in.");return;
   }
-
   const values={
-    type:"product",name,
-    sku:document.getElementById("pSku").value.trim(),
+    type:"product",name,sku:document.getElementById("pSku").value.trim(),
     category:document.getElementById("pCategory").value.trim(),
-    quantity,minimum,cost_price:cost,sell_price:sell,
-    updated_at:new Date().toISOString()
+    quantity,minimum,cost_price:cost,sell_price:sell,updated_at:new Date().toISOString()
   };
-
   const id=document.getElementById("editId").value;
-  button.disabled=true;
-  button.textContent="Opslaan...";
-
+  button.disabled=true;button.textContent="Opslaan...";
   try{
     let result;
-    if(id){
-      result=await db.from("company_data").update({data:values}).eq("id",id).eq("company_id",companyId);
-    }else{
-      result=await db.from("company_data").insert({company_id:companyId,data:values});
-    }
+    if(id)result=await db.from("company_data").update({data:values}).eq("id",id).eq("company_id",companyId);
+    else result=await db.from("company_data").insert({company_id:companyId,data:values});
     if(result.error)throw result.error;
-    closeProduct();
-    await loadProducts();
-    toast("Product opgeslagen.");
-  }catch(error){
-    toast("Opslaan mislukt: "+error.message);
-  }finally{
-    button.disabled=false;
-    button.textContent="Opslaan";
-  }
+    closeProduct();await loadProducts();toast("Product opgeslagen.");
+  }catch(error){toast("Opslaan mislukt: "+error.message)}
+  finally{button.disabled=false;button.textContent="Opslaan"}
 }
-
 async function deleteProduct(id){
-  if(!canDelete()){toast("Alleen de eigenaar kan producten verwijderen.");return;}
+  if(!canDelete()){toast("Alleen de eigenaar kan producten verwijderen.");return}
   if(!confirm("Weet je zeker dat je dit product wilt verwijderen?"))return;
-
   const {error}=await db.from("company_data").delete().eq("id",id).eq("company_id",companyId);
-  if(error){toast("Verwijderen mislukt: "+error.message);return;}
-  await loadProducts();
-  toast("Product verwijderd.");
+  if(error){toast("Verwijderen mislukt: "+error.message);return}
+  await loadProducts();toast("Product verwijderd.");
 }
 
 /* EXPORT */
@@ -811,13 +719,9 @@ function exportCSV(){
   products.forEach(p=>rows.push([p.name,p.sku,p.category,p.quantity,p.minimum,p.cost_price,p.sell_price,(Number(p.quantity)*Number(p.cost_price)).toFixed(2)]));
   const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\n");
   const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download="optivio-voorraad.csv";
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-  toast("CSV-bestand gedownload.");
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="optivio-voorraad.csv";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);toast("CSV-bestand gedownload.");
 }
 
 /* REKENTOOLS */
@@ -829,13 +733,11 @@ function calculate(){
   document.getElementById("calcMargin").textContent=(s>0?profit/s*100:0).toFixed(1).replace(".",",")+"%";
   document.getElementById("calcMarkup").textContent=(c>0?profit/c*100:0).toFixed(1).replace(".",",")+"%";
 }
-
 function calculatePrice(){
   const c=Number(document.getElementById("priceCost").value)||0;
   const m=Number(document.getElementById("priceMargin").value)||0;
   document.getElementById("targetPrice").textContent=m>=100||m<0?"Ongeldige marge":money(c/(1-m/100));
 }
-
 function calculateStock(){
   const q=Number(document.getElementById("stockAmount").value)||0;
   const p=Number(document.getElementById("stockPrice").value)||0;
@@ -844,23 +746,16 @@ function calculateStock(){
 
 /* MODALS SLUITEN */
 document.querySelectorAll(".modal-bg").forEach(modal=>{
-  modal.addEventListener("click",event=>{
-    if(event.target===modal)modal.classList.remove("open");
-  });
+  modal.addEventListener("click",event=>{if(event.target===modal)modal.classList.remove("open")});
 });
-
 document.addEventListener("keydown",event=>{
-  if(event.key==="Escape"){
-    document.querySelectorAll(".modal-bg.open").forEach(modal=>modal.classList.remove("open"));
-  }
+  if(event.key==="Escape")document.querySelectorAll(".modal-bg.open").forEach(modal=>modal.classList.remove("open"));
 });
 
 /* UITLOGGEN EN SESSIE */
 document.getElementById("logout").addEventListener("click",async()=>{
-  await db.auth.signOut();
-  location.href="/login.html";
+  await db.auth.signOut();location.href="/login.html";
 });
-
 db.auth.onAuthStateChange(event=>{
   if(event==="SIGNED_OUT")location.href="/login.html";
 });
