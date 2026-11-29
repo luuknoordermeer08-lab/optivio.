@@ -104,6 +104,36 @@ td{padding:14px 17px;border-top:1px solid var(--border);font-size:12px;white-spa
 .email-subject{font-weight:700;font-size:13px;margin-bottom:5px;white-space:normal}
 .email-meta{font-size:11px;color:var(--muted);line-height:1.7;white-space:normal}
 .email-preview{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6;white-space:normal;overflow-wrap:anywhere}
+
+/* FACTUREN EN KLUSSEN */
+.document-task-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin-top:19px;
+}
+.data-list-item{
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+}
+.data-list-item:last-child{border-bottom:0}
+.data-list-title{
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:5px;
+}
+.data-list-meta{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.8;
+  white-space:normal;
+}
+.data-list-amount{
+  font-size:16px;
+  font-weight:750;
+  margin-top:7px;
+}
+
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(12,20,35,.58);backdrop-filter:blur(3px);z-index:5;align-items:center;justify-content:center;padding:15px}
 .modal-bg.open{display:flex}
 .modal{background:var(--surface);color:var(--text);border-radius:15px;padding:25px;width:100%;max-width:510px;max-height:90vh;overflow:auto;border:1px solid var(--border);box-shadow:0 20px 70px rgba(0,0,0,.18)}
@@ -134,6 +164,9 @@ body.dark-theme .integration-icon{background:#26385f}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid-main{grid-template-columns:1fr}
   .calc-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:850px){
+  .document-task-grid{grid-template-columns:1fr}
 }
 @media(max-width:700px){
   .sidebar{width:65px;padding:20px 8px}
@@ -216,6 +249,35 @@ body.dark-theme .integration-icon{background:#26385f}
     </div>
     <div class="table-scroll">
       <table><thead><tr><th>PRODUCT</th><th>CATEGORIE</th><th>AANTAL</th><th>INKOOPPRIJS</th><th>STATUS</th></tr></thead><tbody id="recentTable"></tbody></table>
+    </div>
+  </div>
+
+  <!-- NIEUW: FACTUREN EN KLUSSEN -->
+  <div class="document-task-grid">
+    <div class="table-card">
+      <div class="table-head">
+        <div>
+          <div class="card-title">Facturen</div>
+          <div class="card-sub" id="invoiceCount">0 facturen</div>
+        </div>
+        <button class="btn secondary" onclick="loadCompanyDocuments()">Vernieuwen</button>
+      </div>
+      <div id="invoiceList" style="padding:0 20px 10px">
+        <div class="empty">Facturen worden geladen...</div>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-head">
+        <div>
+          <div class="card-title">Openstaande klussen</div>
+          <div class="card-sub" id="taskCount">0 open taken</div>
+        </div>
+        <button class="btn secondary" onclick="loadCompanyTasks()">Vernieuwen</button>
+      </div>
+      <div id="taskList" style="padding:0 20px 10px">
+        <div class="empty">Klussen worden geladen...</div>
+      </div>
     </div>
   </div>
 </section>
@@ -362,6 +424,9 @@ const SUPABASE_KEY="sb_publishable_6LEmGg5LMjgNoHHJDYmzfg_vzKf13Ry";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null,companyId=null,userRole=null,products=[];
+let companyDocuments=[];
+let companyTasks=[];
+
 const DEFAULT_PREFERENCES={
   theme:"light",
   widgets:{products:true,value:true,units:true,low:true,chart:true,alerts:true,recent:true}
@@ -478,6 +543,8 @@ async function init(){
   await loadProducts();
   await loadGmailStatus();
   await loadCompanyEmails();
+  await loadCompanyDocuments();
+  await loadCompanyTasks();
 
   document.getElementById("loading").style.display="none";
   document.getElementById("app").style.display="block";
@@ -485,7 +552,7 @@ async function init(){
 }
 function roleName(role){return ({owner:"Eigenaar",admin:"Beheerder",member:"Medewerker"})[role]||role}
 
-/* GMAIL STATUS VIA BEVEILIGDE SUPABASE DATABASEFUNCTIE */
+/* GMAIL STATUS */
 async function loadGmailStatus(){
   const statusElement=document.getElementById("gmailConnectStatus");
   const button=document.getElementById("gmailConnectButton");
@@ -540,7 +607,7 @@ async function connectGmail(){
   }finally{button.disabled=false;button.textContent="Gmail koppelen"}
 }
 
-/* INBOX SYNCHRONISEREN VIA SUPABASE EDGE FUNCTION */
+/* INBOX SYNCHRONISEREN */
 async function syncGmail(){
   if(!canManage()){toast("Alleen een eigenaar of beheerder kan de inbox synchroniseren.");return}
   const button=document.getElementById("gmailSyncButton");
@@ -555,9 +622,16 @@ async function syncGmail(){
     });
     if(error)throw error;
     if(data?.error)throw new Error(data.error);
+    if(data?.success===false)throw new Error(data.message||"De synchronisatie is niet gelukt.");
 
-    toast(data?.message||("Synchronisatie voltooid. Opgeslagen of al aanwezige e-mails: "+(data?.saved??0)));
     await loadCompanyEmails();
+    await loadCompanyDocuments();
+    await loadCompanyTasks();
+
+    toast(
+      "Synchronisatie klaar. Facturen: "+(data?.invoices_created??0)+
+      " | Nieuwe klussen: "+(data?.tasks_created??0)
+    );
   }catch(error){
     console.error("Inbox synchroniseren:",error);
     toast("Synchroniseren mislukt: "+error.message);
@@ -566,7 +640,7 @@ async function syncGmail(){
   }
 }
 
-/* E-MAILS VAN ALLEEN HET HUIDIGE BEDRIJF TONEN */
+/* E-MAILS TONEN */
 async function loadCompanyEmails(){
   const container=document.getElementById("emailList");
   container.innerHTML='<div class="empty">E-mails worden geladen...</div>';
@@ -597,6 +671,134 @@ async function loadCompanyEmails(){
   }catch(error){
     console.error("E-mails laden:",error);
     container.innerHTML='<div class="empty">E-mails konden niet worden geladen: '+escapeHtml(error.message)+'</div>';
+  }
+}
+
+/* FACTUREN TONEN */
+async function loadCompanyDocuments(){
+  const container=document.getElementById("invoiceList");
+  if(!container||!companyId)return;
+  container.innerHTML='<div class="empty">Facturen laden...</div>';
+
+  try{
+    const {data,error}=await db.from("company_documents")
+      .select("id,supplier,invoice_number,document_date,due_date,total_amount,currency,processing_status,document_type,created_at")
+      .eq("company_id",companyId)
+      .eq("document_type","invoice")
+      .order("created_at",{ascending:false})
+      .limit(50);
+
+    if(error)throw error;
+
+    companyDocuments=data||[];
+    document.getElementById("invoiceCount").textContent=companyDocuments.length+" facturen";
+
+    if(!companyDocuments.length){
+      container.innerHTML='<div class="empty">Nog geen facturen gevonden.</div>';
+      return;
+    }
+
+    container.innerHTML=companyDocuments.map(invoice=>{
+      const date=invoice.document_date
+        ?new Date(invoice.document_date+"T12:00:00").toLocaleDateString("nl-NL")
+        :"Datum onbekend";
+
+      const dueDate=invoice.due_date
+        ?new Date(invoice.due_date+"T12:00:00").toLocaleDateString("nl-NL")
+        :"Onbekend";
+
+      const amount=invoice.total_amount===null||invoice.total_amount===undefined
+        ?"Bedrag onbekend"
+        :new Intl.NumberFormat("nl-NL",{style:"currency",currency:invoice.currency||"EUR"}).format(Number(invoice.total_amount));
+
+      const statusText={
+        pending:"Nieuw",
+        review:"Controleren",
+        processed:"Verwerkt",
+        failed:"Mislukt"
+      }[invoice.processing_status]||"Onbekend";
+
+      const statusClass=invoice.processing_status==="failed"?"out":
+        invoice.processing_status==="processed"?"":"low";
+
+      return `
+        <article class="data-list-item">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap">
+            <div class="data-list-title">${escapeHtml(invoice.supplier||"Onbekende leverancier")}</div>
+            <span class="pill ${statusClass}">${escapeHtml(statusText)}</span>
+          </div>
+          <div class="data-list-meta">
+            Factuurnummer: ${escapeHtml(invoice.invoice_number||"Nog onbekend")}<br>
+            Factuurdatum: ${escapeHtml(date)}<br>
+            Vervaldatum: ${escapeHtml(dueDate)}
+          </div>
+          <div class="data-list-amount">${escapeHtml(amount)}</div>
+        </article>`;
+    }).join("");
+
+  }catch(error){
+    console.error("Facturen laden:",error);
+    container.innerHTML='<div class="empty">Facturen laden mislukt: '+escapeHtml(error.message)+'</div>';
+  }
+}
+
+/* OPENSTAANDE KLUSSEN EN OPDRACHTEN */
+async function loadCompanyTasks(){
+  const container=document.getElementById("taskList");
+  if(!container||!companyId)return;
+  container.innerHTML='<div class="empty">Klussen laden...</div>';
+
+  try{
+    const {data,error}=await db.from("company_tasks")
+      .select("id,title,description,supplier,task_type,status,due_date,created_at")
+      .eq("company_id",companyId)
+      .neq("status","done")
+      .order("created_at",{ascending:false})
+      .limit(50);
+
+    if(error)throw error;
+
+    companyTasks=data||[];
+    document.getElementById("taskCount").textContent=companyTasks.length+" open taken";
+
+    if(!companyTasks.length){
+      container.innerHTML='<div class="empty">Geen openstaande klussen. Alles is bijgewerkt.</div>';
+      return;
+    }
+
+    container.innerHTML=companyTasks.map(task=>{
+      const type={
+        offer:"Offerte",
+        order:"Bestelling",
+        job:"Opdracht",
+        other:"Overig"
+      }[task.task_type]||"Taak";
+
+      const description=(task.description||"")
+        .replace(/\s+/g," ").trim().slice(0,180);
+
+      const dueDate=task.due_date
+        ?new Date(task.due_date+"T12:00:00").toLocaleDateString("nl-NL")
+        :"Niet opgegeven";
+
+      return `
+        <article class="data-list-item">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap">
+            <div class="data-list-title">${escapeHtml(task.title)}</div>
+            <span class="pill low">${escapeHtml(type)}</span>
+          </div>
+          <div class="data-list-meta">
+            Afzender: ${escapeHtml(task.supplier||"Onbekend")}<br>
+            Status: ${escapeHtml(task.status==="in_progress"?"Bezig":"Open")}<br>
+            Deadline: ${escapeHtml(dueDate)}
+          </div>
+          ${description?`<div class="email-preview">${escapeHtml(description)}</div>`:""}
+        </article>`;
+    }).join("");
+
+  }catch(error){
+    console.error("Klussen laden:",error);
+    container.innerHTML='<div class="empty">Klussen laden mislukt: '+escapeHtml(error.message)+'</div>';
   }
 }
 
