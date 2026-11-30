@@ -115,8 +115,40 @@ Deno.serve(async (req) => {
     const { data: membership, error: membershipError } = await admin.from("company_members").select("role").eq("company_id", companyId).eq("user_id", userData.user.id).maybeSingle();
     if (membershipError || !membership || !["owner", "admin"].includes(membership.role)) return json({ error: "Je hebt geen rechten om e-mails voor dit bedrijf te versturen." }, 403);
 
-    const { data: record, error: recordError } = await admin.from("company_data").select("id,data").eq("id", documentId).eq("company_id", companyId).maybeSingle();
-    if (recordError || !record?.data) return json({ error: "Document niet gevonden voor dit bedrijf." }, 404);
+    // Zoek eerst op document-ID, zodat we onderscheid kunnen maken tussen
+    // een ontbrekend document en een document van een ander bedrijf.
+    const { data: record, error: recordError } = await admin
+      .from("company_data")
+      .select("id,company_id,data")
+      .eq("id", documentId)
+      .maybeSingle();
+
+    if (recordError) {
+      console.error("DOCUMENT LOOKUP ERROR:", recordError.message);
+      return json({ error: "Databasefout bij ophalen document: " + recordError.message }, 500);
+    }
+
+    if (!record) {
+      console.error("DOCUMENT NOT FOUND:", { documentId, companyId });
+      return json({ error: "Document-ID niet gevonden in company_data. Vernieuw het dashboard en probeer opnieuw." }, 404);
+    }
+
+    if (record.company_id !== companyId) {
+      console.error("DOCUMENT COMPANY MISMATCH:", {
+        documentId,
+        requestedCompanyId: companyId,
+        storedCompanyId: record.company_id,
+      });
+      return json({
+        error: "De offerte bestaat, maar hoort bij een ander bedrijf dan het geselecteerde bedrijf. Vernieuw Optivio en probeer opnieuw.",
+      }, 403);
+    }
+
+    if (!record.data) {
+      console.error("DOCUMENT DATA EMPTY:", documentId);
+      return json({ error: "Het document bestaat, maar de documentgegevens zijn leeg." }, 422);
+    }
+
     const d = record.data as Record<string, any>;
     if (!["quote", "invoice"].includes(d.type)) return json({ error: "Dit documenttype kan niet worden verstuurd." }, 400);
     const to = safe(d.email, 254);
