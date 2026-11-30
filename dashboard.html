@@ -758,9 +758,8 @@ if(!companyMemberships.length){
 throw new Error("Geen bedrijfsomgevingen gevonden.");
 }
 
-const initial=companyMemberships.find(m=>
-m.company_name.toLowerCase().includes("jansen")
-)||companyMemberships[0];
+// Gebruik standaard het eerste bedrijf waaraan deze gebruiker gekoppeld is.
+const initial=companyMemberships[0];
 
 companyId=initial.company_id;
 userRole=initial.role;
