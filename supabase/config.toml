@@ -1,0 +1,2 @@
+[functions.send-business-document]
+verify_jwt = true
