@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -21,17 +20,17 @@ button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .layout{display:flex;min-height:100vh}
 .sidebar{width:250px;background:var(--sidebar);color:#fff;padding:25px 16px 18px;display:flex;flex-direction:column;flex-shrink:0}
-.logo{font-size:21px;font-weight:800;letter-spacing:1.5px;padding:5px 13px 30px}
-.logo span{color:#49b6d2}
+.logo{font-size:21px;font-weight:800;letter-spacing:1.5px;padding:5px 13px 30px;display:flex;align-items:center;min-height:60px}
+.logo img{max-width:180px;max-height:48px;object-fit:contain}
 .nav-label{color:#8290a8;font-size:10px;font-weight:700;letter-spacing:1.5px;margin:18px 13px 10px}
 .nav{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:9px;color:#c0cad9;text-decoration:none;font-size:13px;margin:3px 0;cursor:pointer;transition:.15s}
 .nav:hover,.nav.active{background:var(--sidebar-hover);color:#fff}
-.nav.active{box-shadow:inset 3px 0 #49b6d2}
+.nav.active{box-shadow:inset 3px 0 var(--primary)}
 .sidebar-bottom{margin-top:auto;border-top:1px solid #30405a;padding-top:17px}
 .user-mini{display:flex;align-items:center;gap:10px;padding:10px;min-width:0}
 .user-mini strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;max-width:145px}
 .user-mini small{display:block;color:#a5b2c7;margin-top:4px;font-size:11px}
-.avatar{width:37px;height:37px;border-radius:11px;background:#087da5;display:grid;place-items:center;font-weight:750;flex-shrink:0}
+.avatar{width:37px;height:37px;border-radius:11px;background:var(--primary);display:grid;place-items:center;font-weight:750;flex-shrink:0}
 .logout-link{color:#c0cad9}
 .main{flex:1;min-width:0}
 .topbar{min-height:70px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:12px 34px;gap:12px}
@@ -94,12 +93,12 @@ td{padding:14px 17px;border-top:1px solid var(--border);font-size:12px;white-spa
 .result{background:var(--primary-soft);border-radius:9px;padding:14px 15px;margin-top:12px}
 .result small{color:var(--muted);font-size:11px}
 .result strong{display:block;font-size:22px;margin-top:5px;color:var(--primary)}
-.notice{padding:14px 16px;border-radius:9px;background:var(--primary-soft);color:#17617a;font-size:12px;margin-bottom:18px}
+.notice{padding:14px 16px;border-radius:9px;background:var(--primary-soft);color:var(--primary);font-size:12px;margin-bottom:18px}
 .account-grid{display:grid;grid-template-columns:minmax(0,700px);gap:18px}
 .account-card{max-width:850px}
 .account-description{color:var(--muted);font-size:12px;line-height:1.8;margin-top:17px}
 .integration-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.integration-icon{width:42px;height:42px;border-radius:11px;background:#e5f3f8;display:grid;place-items:center;font-size:20px}
+.integration-icon{width:42px;height:42px;border-radius:11px;background:var(--primary-soft);display:grid;place-items:center;font-size:20px}
 .integration-status{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 0 16px}
 .email-item{padding:14px 0;border-bottom:1px solid var(--border)}
 .email-item:last-child{border-bottom:0}
@@ -158,7 +157,8 @@ body.dark-theme .integration-icon{background:#203e4b}
 @media(max-width:1100px){.stats,.workflow-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-main{grid-template-columns:1fr}.calc-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:850px){.document-task-grid{grid-template-columns:1fr}.task-card{align-items:flex-start;flex-direction:column}.task-card-actions{justify-content:flex-start}}
 @media(max-width:700px){
-.sidebar{width:65px;padding:20px 8px}.logo{font-size:0;padding:10px 8px 30px}.logo:after{content:"H";font-size:23px;color:#49b6d2}
+.sidebar{width:65px;padding:20px 8px}.logo{font-size:0;padding:10px 8px 30px}.logo:after{content:"O";font-size:23px;color:var(--primary)}
+.logo img{display:none}
 .nav{justify-content:center;padding:13px 5px;font-size:0}.nav-label{font-size:0;margin:10px}
 .sidebar-bottom .user-mini{justify-content:center;padding:5px}.sidebar-bottom .user-mini div:last-child{display:none}
 .topbar{padding:10px 12px;min-height:60px}.top-right{gap:9px;font-size:10px}
@@ -173,15 +173,15 @@ body.dark-theme .integration-icon{background:#203e4b}
 <body>
 <div class="layout">
 <aside class="sidebar">
-<div class="logo" id="companyLogo">HARTMAN</div>
+<div class="logo" id="companyLogo">BEDRIJF</div>
 <div class="nav-label">WERKOMGEVING</div>
 <a class="nav active" data-page="overview">▦ &nbsp; Dashboard</a>
-<a class="nav" data-page="requests">✉ &nbsp; Nieuwe aanvragen</a>
-<a class="nav" data-page="jobs">▣ &nbsp; Openstaande klussen</a>
-<a class="nav" data-page="planning">▦ &nbsp; Planning</a>
-<a class="nav" data-page="completed">✓ &nbsp; Afgeronde klussen</a>
+<a class="nav" data-page="requests" data-company-feature="tasks">✉ &nbsp; Nieuwe aanvragen</a>
+<a class="nav" data-page="jobs" data-company-feature="tasks">▣ &nbsp; Openstaande klussen</a>
+<a class="nav" data-page="planning" data-company-feature="tasks">▦ &nbsp; Planning</a>
+<a class="nav" data-page="completed" data-company-feature="tasks">✓ &nbsp; Afgeronde klussen</a>
 <a class="nav" data-page="inventory">▤ &nbsp; Voorraadbeheer</a>
-<a class="nav" data-page="calculators">∑ &nbsp; Rekentools</a>
+<a class="nav" data-page="calculators" data-company-feature="finance">∑ &nbsp; Rekentools</a>
 <div class="nav-label">ACCOUNT</div>
 <a class="nav" data-page="account">◉ &nbsp; Account en rechten</a>
 <div class="sidebar-bottom">
@@ -203,14 +203,14 @@ body.dark-theme .integration-icon{background:#203e4b}
 <div id="app" style="display:none">
 
 <section class="page active" id="page-overview">
-<div class="page-head"><div><h1>Dashboard</h1><div class="subtitle">Een duidelijk overzicht van jouw bedrijfsgegevens.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" onclick="openDashboardSettings()">⚙ Dashboard aanpassen</button><button class="btn primary manager-only" onclick="openProduct()">+ Product toevoegen</button></div></div>
+<div class="page-head"><div><h1>Dashboard</h1><div class="subtitle" id="companyWelcome">Een duidelijk overzicht van jouw bedrijfsgegevens.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" onclick="openDashboardSettings()">⚙ Dashboard aanpassen</button><button class="btn primary manager-only" onclick="openProduct()">+ Product toevoegen</button></div></div>
 <div class="stats">
 <div class="card widget-card dashboard-widget-products"><div class="stat-top">Producten <span class="stat-icon">▤</span></div><div class="stat-value" id="statProducts">0</div><div class="stat-note">Verschillende producten</div></div>
 <div class="card widget-card dashboard-widget-value"><div class="stat-top">Voorraadwaarde <span class="stat-icon">€</span></div><div class="stat-value" id="statValue">€ 0</div><div class="stat-note">Op basis van inkoopprijs</div></div>
 <div class="card widget-card dashboard-widget-units"><div class="stat-top">Totale artikelen <span class="stat-icon">▦</span></div><div class="stat-value" id="statUnits">0</div><div class="stat-note">Stuks op voorraad</div></div>
 <div class="card widget-card dashboard-widget-low"><div class="stat-top">Lage voorraad <span class="stat-icon">⚠</span></div><div class="stat-value" id="statLow">0</div><div class="stat-note">Producten met aandacht</div></div>
 </div>
-<div class="workflow-summary">
+<div class="workflow-summary" data-company-feature="tasks">
 <div class="card"><div class="stat-top">Nieuwe aanvragen</div><div class="stat-value" id="overviewRequests">0</div><div class="stat-note">Wachten op beoordeling</div></div>
 <div class="card"><div class="stat-top">Openstaande klussen</div><div class="stat-value" id="overviewJobs">0</div><div class="stat-note">Geaccepteerd of bezig</div></div>
 <div class="card"><div class="stat-top">Gepland</div><div class="stat-value" id="overviewPlanned">0</div><div class="stat-note">In de planning</div></div>
@@ -225,28 +225,28 @@ body.dark-theme .integration-icon{background:#203e4b}
 <div class="table-scroll"><table><thead><tr><th>PRODUCT</th><th>CATEGORIE</th><th>AANTAL</th><th>INKOOPPRIJS</th><th>STATUS</th></tr></thead><tbody id="recentTable"></tbody></table></div>
 </div>
 <div class="document-task-grid">
-<div class="table-card"><div class="table-head"><div><div class="card-title">Facturen</div><div class="card-sub" id="invoiceCount">0 facturen</div></div><button class="btn secondary" onclick="loadCompanyDocuments()">Vernieuwen</button></div><div id="invoiceList" style="padding:0 20px 10px"><div class="empty">Facturen worden geladen...</div></div></div>
-<div class="table-card"><div class="table-head"><div><div class="card-title">Recente klussen</div><div class="card-sub" id="taskCount">0 klussen</div></div><button class="btn secondary" onclick="showPage('requests')">Alle aanvragen →</button></div><div id="taskList" style="padding:0 20px 10px"><div class="empty">Klussen worden geladen...</div></div></div>
+<div class="table-card" data-company-feature="invoices documents"><div class="table-head"><div><div class="card-title">Facturen</div><div class="card-sub" id="invoiceCount">0 facturen</div></div><button class="btn secondary" onclick="loadCompanyDocuments()">Vernieuwen</button></div><div id="invoiceList" style="padding:0 20px 10px"><div class="empty">Facturen worden geladen...</div></div></div>
+<div class="table-card" data-company-feature="tasks"><div class="table-head"><div><div class="card-title">Recente klussen</div><div class="card-sub" id="taskCount">0 klussen</div></div><button class="btn secondary" onclick="showPage('requests')">Alle aanvragen →</button></div><div id="taskList" style="padding:0 20px 10px"><div class="empty">Klussen worden geladen...</div></div></div>
 </div>
 </section>
 
-<section class="page" id="page-requests">
+<section class="page" id="page-requests" data-company-feature="tasks">
 <div class="page-head"><div><h1>Nieuwe aanvragen</h1><div class="subtitle">Beoordeel aanvragen en leg je reactie vast.</div></div><button class="btn secondary" onclick="loadCompanyTasks()">↻ Vernieuwen</button></div>
 <div class="notice">Aanvragen die via de gekoppelde inbox binnenkomen, verschijnen hier. Open een aanvraag om details te bekijken, een reactie op te stellen en de klus te accepteren of af te wijzen.</div>
 <div class="table-card"><div class="table-head"><div><div class="card-title">Binnengekomen aanvragen</div><div class="card-sub" id="requestCount">0 aanvragen</div></div><input class="search" id="requestSearch" placeholder="Zoek aanvraag..." oninput="renderWorkflow()"></div><div id="requestList"><div class="empty">Aanvragen laden...</div></div></div>
 </section>
 
-<section class="page" id="page-jobs">
+<section class="page" id="page-jobs" data-company-feature="tasks">
 <div class="page-head"><div><h1>Openstaande klussen</h1><div class="subtitle">Beheer geaccepteerde opdrachten, prijzen en voortgang.</div></div><button class="btn secondary" onclick="loadCompanyTasks()">↻ Vernieuwen</button></div>
 <div class="table-card"><div class="table-head"><div><div class="card-title">Actieve werkzaamheden</div><div class="card-sub" id="jobsCount">0 klussen</div></div><input class="search" id="jobsSearch" placeholder="Zoek klus..." oninput="renderWorkflow()"></div><div id="jobsList"><div class="empty">Klussen laden...</div></div></div>
 </section>
 
-<section class="page" id="page-planning">
+<section class="page" id="page-planning" data-company-feature="tasks">
 <div class="page-head"><div><h1>Planning</h1><div class="subtitle">Bekijk de ingeplande werkzaamheden op datum.</div></div><button class="btn secondary" onclick="loadCompanyTasks()">↻ Vernieuwen</button></div>
 <div class="table-card"><div class="table-head"><div><div class="card-title">Werkagenda</div><div class="card-sub" id="planningCount">0 geplande klussen</div></div><input class="search" type="date" id="planningFrom" onchange="renderWorkflow()"></div><div id="planningList"><div class="empty">Planning laden...</div></div></div>
 </section>
 
-<section class="page" id="page-completed">
+<section class="page" id="page-completed" data-company-feature="tasks">
 <div class="page-head"><div><h1>Afgeronde klussen</h1><div class="subtitle">Een overzicht van voltooid werk.</div></div><button class="btn secondary" onclick="loadCompanyTasks()">↻ Vernieuwen</button></div>
 <div class="table-card"><div class="table-head"><div><div class="card-title">Werkarchief</div><div class="card-sub" id="completedCount">0 afgerond</div></div><input class="search" id="completedSearch" placeholder="Zoek afgeronde klus..." oninput="renderWorkflow()"></div><div id="completedList"><div class="empty">Archief laden...</div></div></div>
 </section>
@@ -254,11 +254,11 @@ body.dark-theme .integration-icon{background:#203e4b}
 <section class="page" id="page-inventory">
 <div class="page-head"><div><h1>Voorraadbeheer</h1><div class="subtitle">Beheer en controleer alle producten van jouw bedrijf.</div></div><button class="btn primary manager-only" onclick="openProduct()">+ Nieuw product</button></div>
 <div class="notice" id="permissionNotice" style="display:none">Je hebt leesrechten. Je kunt de voorraad bekijken, maar niet aanpassen.</div>
-<div class="table-card"><div class="table-head"><div><div class="card-title">Productenoverzicht</div><div class="card-sub" id="productCount">0 producten</div></div><div class="tools"><input class="search" id="search" placeholder="Zoek product of artikelnummer..." oninput="renderInventory()"><select class="search" id="filter" onchange="renderInventory()"><option value="all">Alle statussen</option><option value="low">Lage voorraad</option><option value="ok">Op voorraad</option><option value="out">Uitverkocht</option></select><button class="btn secondary" onclick="exportCSV()">↓ Export CSV</button></div></div>
+<div class="table-card"><div class="table-head"><div><div class="card-title">Productenoverzicht</div><div class="card-sub" id="productCount">0 producten</div></div><div class="tools"><input class="search" id="search" placeholder="Zoek product of artikelnummer..." oninput="renderInventory()"><select class="search" id="filter" onchange="renderInventory()"><option value="all">Alle statussen</option><option value="low">Lage voorraad</option><option value="ok">Op voorraad</option><option value="out">Uitverkocht</option></select><button class="btn secondary" data-company-feature="reports" onclick="exportCSV()">↓ Export CSV</button></div></div>
 <div class="table-scroll"><table><thead><tr><th>PRODUCT</th><th>CATEGORIE</th><th>AANTAL</th><th>MINIMUM</th><th>INKOOP</th><th>VERKOOP</th><th>VOORRAADWAARDE</th><th>STATUS</th><th>ACTIES</th></tr></thead><tbody id="inventoryTable"></tbody></table></div><div id="emptyInventory" class="empty" style="display:none">Nog geen producten gevonden.</div></div>
 </section>
 
-<section class="page" id="page-calculators">
+<section class="page" id="page-calculators" data-company-feature="finance">
 <div class="page-head"><div><h1>Rekentools</h1><div class="subtitle">Bereken marges, verkoopprijzen en voorraadwaardes.</div></div></div>
 <div class="calc-grid">
 <div class="card"><div class="card-title">Winst en marge berekenen</div><div class="card-sub">Bereken de opbrengst van een product.</div><div class="field"><label>Inkoopprijs (€)</label><input type="number" id="calcCost" min="0" step=".01" value="10" oninput="calculate()"></div><div class="field"><label>Verkoopprijs (€)</label><input type="number" id="calcSell" min="0" step=".01" value="15" oninput="calculate()"></div><div class="result"><small>Winst per product</small><strong id="calcProfit">€ 5,00</strong></div><div class="result"><small>Winstmarge</small><strong id="calcMargin">33,3%</strong></div><div class="result"><small>Opslag op inkoopprijs</small><strong id="calcMarkup">50,0%</strong></div></div>
@@ -271,8 +271,8 @@ body.dark-theme .integration-icon{background:#203e4b}
 <div class="page-head"><div><h1>Account en rechten</h1><div class="subtitle">Beheer jouw account en bedrijfsverbindingen.</div></div></div>
 <div class="account-grid">
 <div class="card account-card"><div class="card-title">Accountgegevens</div><div class="alert-row"><span>E-mailadres</span><strong id="accountEmail"></strong></div><div class="alert-row"><span>Gebruikersrol</span><strong id="accountRole"></strong></div><div class="alert-row"><span>Bedrijf</span><strong id="accountCompany" style="font-size:12px"></strong></div><div class="alert-row"><span>Toegang</span><span class="pill">Beveiligd</span></div><p class="account-description">Je rechten worden gecontroleerd via Supabase. Medewerkers hebben alleen leesrechten. Beheerders en eigenaren kunnen gegevens beheren volgens hun accountrechten.</p></div>
-<div class="card account-card"><div class="integration-header"><div class="integration-icon">✉</div><div><div class="card-title">Gmail koppelen</div><div class="card-sub">E-mailverbinding voor jouw bedrijf</div></div></div><p class="card-sub" id="gmailIntro" style="line-height:1.8"></p><div class="integration-status" id="gmailConnectStatus">Gmail-status wordt gecontroleerd...</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary manager-only" id="gmailConnectButton" onclick="connectGmail()">Gmail koppelen</button><button class="btn secondary manager-only" id="gmailSyncButton" onclick="syncGmail()">Inbox synchroniseren</button><button class="btn secondary" onclick="loadGmailStatus()">Status vernieuwen</button></div><p class="account-description" id="gmailSyncCopy"></p></div>
-<div class="card account-card"><div class="table-head" style="padding:0 0 15px"><div><div class="card-title">Gmail-inbox</div><div class="card-sub" id="gmailInboxCopy"></div></div><button class="btn secondary" onclick="loadCompanyEmails()">E-mails vernieuwen</button></div><div id="emailList"><div class="empty">E-mails worden geladen...</div></div></div>
+<div class="card account-card" data-company-feature="emails"><div class="integration-header"><div class="integration-icon">✉</div><div><div class="card-title">Gmail koppelen</div><div class="card-sub">E-mailverbinding voor jouw bedrijf</div></div></div><p class="card-sub" id="gmailIntro" style="line-height:1.8"></p><div class="integration-status" id="gmailConnectStatus">Gmail-status wordt gecontroleerd...</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary manager-only" id="gmailConnectButton" onclick="connectGmail()">Gmail koppelen</button><button class="btn secondary manager-only" id="gmailSyncButton" onclick="syncGmail()">Inbox synchroniseren</button><button class="btn secondary" onclick="loadGmailStatus()">Status vernieuwen</button></div><p class="account-description" id="gmailSyncCopy"></p></div>
+<div class="card account-card" data-company-feature="emails"><div class="table-head" style="padding:0 0 15px"><div><div class="card-title">Gmail-inbox</div><div class="card-sub" id="gmailInboxCopy"></div></div><button class="btn secondary" onclick="loadCompanyEmails()">E-mails vernieuwen</button></div><div id="emailList"><div class="empty">E-mails worden geladen...</div></div></div>
 </div>
 </section>
 </div></div></main></div>
@@ -333,13 +333,36 @@ body.dark-theme .integration-icon{background:#203e4b}
 
 <script>
 "use strict";
+
 const SUPABASE_URL="https://vcgcowklqvfektlyzmia.supabase.co";
 const SUPABASE_KEY="sb_publishable_6LEmGg5LMjgNoHHJDYmzfg_vzKf13Ry";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null,companyId=null,userRole=null,products=[],companyDocuments=[],companyTasks=[];
 let companyMemberships=[],currentCompanyName="",companySwitching=false;
-const DEFAULT_PREFERENCES={theme:"light",widgets:{products:true,value:true,units:true,low:true,chart:true,alerts:true,recent:true}};
+let companySettings=null;
+
+const DEFAULT_PREFERENCES={
+theme:"light",
+widgets:{products:true,value:true,units:true,low:true,chart:true,alerts:true,recent:true}
+};
+
+const DEFAULT_COMPANY_SETTINGS={
+logo_url:null,
+primary_color:"#087da5",
+accent_color:"#49b6d2",
+welcome_message:"",
+feature_flags:{
+invoices:true,
+emails:true,
+tasks:true,
+documents:true,
+finance:true,
+ai_assistant:true,
+reports:true
+}
+};
+
 let dashboardPreferences=JSON.parse(JSON.stringify(DEFAULT_PREFERENCES));
 
 const money=n=>new Intl.NumberFormat("nl-NL",{style:"currency",currency:"EUR"}).format(Number(n)||0);
@@ -349,300 +372,841 @@ const canDelete=()=>userRole==="owner";
 const workflowStatus=t=>t.workflow_status||"incoming";
 
 function toast(message){
-const el=document.getElementById("toast");el.textContent=message;el.style.display="block";
-clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",3500);
+const el=document.getElementById("toast");
+el.textContent=message;
+el.style.display="block";
+clearTimeout(window.toastTimer);
+window.toastTimer=setTimeout(()=>el.style.display="none",3500);
 }
+
 function escapeHtml(value){
 return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
+
 function status(p){
 if(Number(p.quantity)<=0)return ["Uitverkocht","out"];
 if(Number(p.quantity)<=Number(p.minimum))return ["Lage voorraad","low"];
 return ["Op voorraad","ok"];
 }
-function showPage(name){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-const page=document.getElementById("page-"+name);if(page)page.classList.add("active");
-document.querySelectorAll(".nav[data-page]").forEach(n=>n.classList.toggle("active",n.dataset.page===name));
+
+/* BEDRIJFSINSTELLINGEN */
+
+async function loadCompanySettings(){
+const {data,error}=await db
+.from("company_settings")
+.select("logo_url,primary_color,accent_color,welcome_message,feature_flags")
+.eq("company_id",companyId)
+.maybeSingle();
+
+if(error)throw error;
+
+companySettings={
+...DEFAULT_COMPANY_SETTINGS,
+...(data||{}),
+feature_flags:{
+...DEFAULT_COMPANY_SETTINGS.feature_flags,
+...(data?.feature_flags||{})
 }
-document.querySelectorAll(".nav[data-page]").forEach(n=>n.addEventListener("click",()=>showPage(n.dataset.page)));
+};
+
+applyCompanySettings();
+}
+
+function applyCompanySettings(){
+if(!companySettings)return;
+
+const settings=companySettings;
+const flags=settings.feature_flags||{};
+const isHex=value=>/^#[0-9a-fA-F]{6}$/.test(value||"");
+
+const primary=isHex(settings.primary_color)?settings.primary_color:DEFAULT_COMPANY_SETTINGS.primary_color;
+const accent=isHex(settings.accent_color)?settings.accent_color:DEFAULT_COMPANY_SETTINGS.accent_color;
+
+document.documentElement.style.setProperty("--primary",primary);
+document.documentElement.style.setProperty("--primary-hover",primary);
+document.documentElement.style.setProperty("--primary-soft",accent+"22");
+
+const logo=document.getElementById("companyLogo");
+
+if(logo){
+logo.replaceChildren();
+
+if(settings.logo_url&&/^https:\/\/\S+$/i.test(settings.logo_url)){
+const img=document.createElement("img");
+img.src=settings.logo_url;
+img.alt="Bedrijfslogo";
+img.onerror=()=>{
+logo.textContent=(currentCompanyName||"Bedrijf").toUpperCase();
+};
+logo.appendChild(img);
+}else{
+logo.textContent=(currentCompanyName||"Bedrijf").toUpperCase();
+}
+}
+
+const welcome=document.getElementById("companyWelcome");
+if(welcome){
+welcome.textContent=settings.welcome_message||"Een duidelijk overzicht van jouw bedrijfsgegevens.";
+}
+
+/* Functies die door de beheerder zijn uitgezet verbergen */
+document.querySelectorAll("[data-company-feature]").forEach(el=>{
+const features=(el.dataset.companyFeature||"").split(/\s+/).filter(Boolean);
+const enabled=features.every(key=>flags[key]!==false);
+el.style.display=enabled?"":"none";
+});
+
+/* Voorkom dat een verborgen pagina open blijft staan */
+const activePage=document.querySelector(".page.active");
+if(activePage&&activePage.dataset.companyFeature){
+const required=activePage.dataset.companyFeature.split(/\s+/);
+if(required.some(key=>flags[key]===false)){
+showPage("overview");
+}
+}
+}
+
+/* PAGINA'S */
+
+function showPage(name){
+const page=document.getElementById("page-"+name);
+if(!page)return;
+
+const required=(page.dataset.companyFeature||"").split(/\s+/).filter(Boolean);
+if(required.some(key=>companySettings?.feature_flags?.[key]===false)){
+toast("Deze functie is niet beschikbaar voor dit bedrijf.");
+return;
+}
+
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+page.classList.add("active");
+
+document.querySelectorAll(".nav[data-page]").forEach(n=>{
+n.classList.toggle("active",n.dataset.page===name);
+});
+}
+
+document.querySelectorAll(".nav[data-page]").forEach(n=>{
+n.addEventListener("click",()=>showPage(n.dataset.page));
+});
+
+/* PERSOONLIJKE DASHBOARDINSTELLINGEN */
 
 async function loadDashboardSettings(){
-const {data,error}=await db.from("dashboard_preferences").select("preferences").eq("company_id",companyId).eq("user_id",currentUser.id).maybeSingle();
+const {data,error}=await db
+.from("dashboard_preferences")
+.select("preferences")
+.eq("company_id",companyId)
+.eq("user_id",currentUser.id)
+.maybeSingle();
+
 if(error)throw error;
+
 if(data?.preferences){
 const saved=data.preferences;
-dashboardPreferences={theme:saved.theme==="dark"?"dark":"light",widgets:{...DEFAULT_PREFERENCES.widgets,...(saved.widgets||{})}};
-}else dashboardPreferences=JSON.parse(JSON.stringify(DEFAULT_PREFERENCES));
+dashboardPreferences={
+theme:saved.theme==="dark"?"dark":"light",
+widgets:{...DEFAULT_PREFERENCES.widgets,...(saved.widgets||{})}
+};
+}else{
+dashboardPreferences=JSON.parse(JSON.stringify(DEFAULT_PREFERENCES));
+}
+
 applyDashboardSettings();
 }
+
 function applyDashboardSettings(){
-Object.entries(dashboardPreferences.widgets).forEach(([name,visible])=>document.querySelectorAll(".dashboard-widget-"+name).forEach(el=>el.style.display=visible?"":"none"));
+Object.entries(dashboardPreferences.widgets).forEach(([name,visible])=>{
+document.querySelectorAll(".dashboard-widget-"+name).forEach(el=>{
+el.style.display=visible?"":"none";
+});
+});
 document.body.classList.toggle("dark-theme",dashboardPreferences.theme==="dark");
 }
+
 function openDashboardSettings(){
-document.querySelectorAll("[data-widget]").forEach(input=>input.checked=dashboardPreferences.widgets[input.dataset.widget]!==false);
+document.querySelectorAll("[data-widget]").forEach(input=>{
+input.checked=dashboardPreferences.widgets[input.dataset.widget]!==false;
+});
 document.getElementById("dashboardTheme").value=dashboardPreferences.theme;
 document.getElementById("dashboardSettings").classList.add("open");
 }
-function closeDashboardSettings(){document.getElementById("dashboardSettings").classList.remove("open")}
-async function saveDashboardSettings(){
-const button=document.getElementById("saveSettingsButton");button.disabled=true;button.textContent="Opslaan...";
-try{
-const widgets={};document.querySelectorAll("[data-widget]").forEach(input=>widgets[input.dataset.widget]=input.checked);
-const preferences={theme:document.getElementById("dashboardTheme").value,widgets};
-const {error}=await db.from("dashboard_preferences").upsert({company_id:companyId,user_id:currentUser.id,preferences,updated_at:new Date().toISOString()},{onConflict:"company_id,user_id"});
-if(error)throw error;
-dashboardPreferences=preferences;applyDashboardSettings();closeDashboardSettings();toast("Dashboardinstellingen opgeslagen.");
-}catch(error){toast("Opslaan mislukt: "+error.message)}
-finally{button.disabled=false;button.textContent="Instellingen opslaan"}
+
+function closeDashboardSettings(){
+document.getElementById("dashboardSettings").classList.remove("open");
 }
+
+async function saveDashboardSettings(){
+const button=document.getElementById("saveSettingsButton");
+button.disabled=true;
+button.textContent="Opslaan...";
+
+try{
+const widgets={};
+document.querySelectorAll("[data-widget]").forEach(input=>{
+widgets[input.dataset.widget]=input.checked;
+});
+
+const preferences={
+theme:document.getElementById("dashboardTheme").value,
+widgets
+};
+
+const {error}=await db.from("dashboard_preferences").upsert({
+company_id:companyId,
+user_id:currentUser.id,
+preferences,
+updated_at:new Date().toISOString()
+},{onConflict:"company_id,user_id"});
+
+if(error)throw error;
+
+dashboardPreferences=preferences;
+applyDashboardSettings();
+closeDashboardSettings();
+toast("Dashboardinstellingen opgeslagen.");
+
+}catch(error){
+toast("Opslaan mislukt: "+error.message);
+}finally{
+button.disabled=false;
+button.textContent="Instellingen opslaan";
+}
+}
+
+/* BEDRIJF KIEZEN */
 
 function setupCompanySelector(){
 const select=document.getElementById("companySelect");
-select.innerHTML=companyMemberships.map(m=>`<option value="${escapeHtml(m.company_id)}">${escapeHtml(m.company_name)}</option>`).join("");
+
+select.innerHTML=companyMemberships.map(m=>
+`<option value="${escapeHtml(m.company_id)}">${escapeHtml(m.company_name)}</option>`
+).join("");
+
 select.value=companyId;
 select.style.display=companyMemberships.length>1?"":"none";
 }
+
 function updateCompanyBranding(){
-const hartman=currentCompanyName.toLowerCase().includes("hartman");
-document.body.classList.toggle("hartman-theme",hartman);
-document.getElementById("companyLogo").innerHTML=hartman?"HARTMAN":'OPTI<span>VIO</span>';
-document.getElementById("topbarBrand").innerHTML=hartman?'Hartman <span>/ Bedrijfsbeheer</span>':'Optivio <span>/ Bedrijfsomgeving</span>';
-document.title=hartman?"Hartman | Bedrijfsbeheer":"Optivio | Bedrijfsbeheer";
-document.getElementById("gmailIntro").textContent=hartman
-?"Koppel de Gmail-inbox van Hartman. De verbinding heeft alleen-lezen toegang."
-:"Koppel de Gmail-inbox van jouw bedrijf aan Optivio. Optivio heeft momenteel alleen-lezen toegang.";
-document.getElementById("gmailSyncCopy").textContent=hartman
-?"Synchroniseren haalt e-mails op via de beveiligde bedrijfsserverfunctie. Je geheime toegangstokens worden niet in het dashboard opgeslagen."
-:"Synchroniseren haalt e-mails op via de beveiligde Optivio-serverfunctie. Je geheime toegangstokens worden niet in het dashboard opgeslagen.";
-document.getElementById("gmailInboxCopy").textContent=hartman
-?"E-mails die voor Hartman zijn opgehaald."
-:"E-mails die Optivio heeft opgehaald voor dit bedrijf.";
+document.body.classList.remove("hartman-theme");
+
+const name=currentCompanyName||"Bedrijf";
+document.getElementById("companyLogo").textContent=name.toUpperCase();
+document.getElementById("topbarBrand").innerHTML=
+`${escapeHtml(name)} <span>/ Bedrijfsomgeving</span>`;
+
+document.title=name+" | Bedrijfsbeheer";
+
+document.getElementById("gmailIntro").textContent=
+"Koppel de Gmail-inbox van "+name+". De verbinding heeft alleen-lezen toegang.";
+
+document.getElementById("gmailSyncCopy").textContent=
+"Synchroniseren haalt e-mails op via de beveiligde bedrijfsserverfunctie. Je geheime toegangstokens worden niet in het dashboard opgeslagen.";
+
+document.getElementById("gmailInboxCopy").textContent=
+"E-mails die voor "+name+" zijn opgehaald.";
 }
+
 function updateAccountDetails(){
 document.getElementById("userRole").textContent=roleName(userRole);
 document.getElementById("accountRole").textContent=roleName(userRole);
 document.getElementById("accountCompany").textContent=currentCompanyName;
-document.querySelectorAll(".manager-only").forEach(el=>el.style.display=canManage()?"":"none");
+
+document.querySelectorAll(".manager-only").forEach(el=>{
+el.style.display=canManage()?"":"none";
+});
+
 document.getElementById("permissionNotice").style.display=canManage()?"none":"block";
 }
+
 async function loadCompanyEnvironment(){
+await loadCompanySettings();
 await loadDashboardSettings();
 await loadProducts();
+
+if(companySettings.feature_flags.emails!==false){
 await loadGmailStatus();
 await loadCompanyEmails();
-await loadCompanyDocuments();
-await loadCompanyTasks();
 }
+
+if(companySettings.feature_flags.invoices!==false&&companySettings.feature_flags.documents!==false){
+await loadCompanyDocuments();
+}
+
+if(companySettings.feature_flags.tasks!==false){
+await loadCompanyTasks();
+}else{
+companyTasks=[];
+renderWorkflow();
+}
+}
+
 async function switchCompany(newCompanyId){
 if(companySwitching||!newCompanyId||newCompanyId===companyId)return;
+
 const membership=companyMemberships.find(m=>m.company_id===newCompanyId);
-if(!membership){toast("Je hebt geen toegang tot deze bedrijfsomgeving.");setupCompanySelector();return;}
-const oldCompanyId=companyId,oldRole=userRole,oldName=currentCompanyName;
+
+if(!membership){
+toast("Je hebt geen toegang tot deze bedrijfsomgeving.");
+setupCompanySelector();
+return;
+}
+
+const oldCompanyId=companyId;
+const oldRole=userRole;
+const oldName=currentCompanyName;
+
 companySwitching=true;
-const select=document.getElementById("companySelect");select.disabled=true;
+const select=document.getElementById("companySelect");
+select.disabled=true;
+
 try{
-companyId=membership.company_id;userRole=membership.role;currentCompanyName=membership.company_name;
-products=[];companyDocuments=[];companyTasks=[];
-updateCompanyBranding();updateAccountDetails();
+companyId=membership.company_id;
+userRole=membership.role;
+currentCompanyName=membership.company_name;
+
+products=[];
+companyDocuments=[];
+companyTasks=[];
+companySettings=null;
+
+updateCompanyBranding();
+updateAccountDetails();
+
 await loadCompanyEnvironment();
+
 showPage("overview");
+setupCompanySelector();
+
 toast("Bedrijfsomgeving geopend: "+currentCompanyName);
+
 }catch(error){
 console.error(error);
-companyId=oldCompanyId;userRole=oldRole;currentCompanyName=oldName;
-updateCompanyBranding();updateAccountDetails();setupCompanySelector();
-try{await loadCompanyEnvironment()}catch(reloadError){console.error(reloadError)}
-toast("Bedrijf wisselen mislukt: "+error.message);
-}finally{companySwitching=false;select.disabled=false;}
+
+companyId=oldCompanyId;
+userRole=oldRole;
+currentCompanyName=oldName;
+
+updateCompanyBranding();
+updateAccountDetails();
+setupCompanySelector();
+
+try{
+await loadCompanyEnvironment();
+}catch(reloadError){
+console.error(reloadError);
 }
-document.getElementById("companySelect").addEventListener("change",event=>switchCompany(event.target.value));
+
+toast("Bedrijf wisselen mislukt: "+error.message);
+
+}finally{
+companySwitching=false;
+select.disabled=false;
+}
+}
+
+document.getElementById("companySelect").addEventListener("change",event=>{
+switchCompany(event.target.value);
+});
+
+/* STARTEN */
 
 async function init(){
 if(!window.supabase)throw new Error("Supabase kon niet worden geladen.");
-const {data:{session},error}=await db.auth.getSession();if(error)throw error;
-if(!session){location.href="/login.html";return}
+
+const {data:{session},error}=await db.auth.getSession();
+if(error)throw error;
+
+if(!session){
+location.href="/login.html";
+return;
+}
+
 currentUser=session.user;
-const {data:members,error:memberError}=await db.from("company_members").select("company_id,role").eq("user_id",currentUser.id);
+
+const {data:members,error:memberError}=await db
+.from("company_members")
+.select("company_id,role")
+.eq("user_id",currentUser.id);
+
 if(memberError)throw memberError;
-if(!members?.length){document.getElementById("loading").textContent="Geen bedrijfsaccount gekoppeld.";return}
+
+if(!members?.length){
+document.getElementById("loading").textContent="Geen bedrijfsaccount gekoppeld.";
+return;
+}
+
 const ids=members.map(m=>m.company_id);
-const {data:companies,error:companyError}=await db.from("companies").select("id,name").in("id",ids);
+
+const {data:companies,error:companyError}=await db
+.from("companies")
+.select("id,name")
+.in("id",ids);
+
 if(companyError)throw companyError;
-companyMemberships=members.map(m=>{const company=companies.find(c=>c.id===m.company_id);return {company_id:m.company_id,role:m.role,company_name:company?.name||"Bedrijf"};});
-if(!companyMemberships.length)throw new Error("Geen bedrijfsomgevingen gevonden.");
-const initial=companyMemberships.find(m=>m.company_name.toLowerCase().includes("jansen"))||companyMemberships[0];
-companyId=initial.company_id;userRole=initial.role;currentCompanyName=initial.company_name;
-document.getElementById("userName").textContent=(currentUser.email||"Gebruiker").split("@")[0];
-document.getElementById("avatar").textContent=(currentUser.email||"O")[0].toUpperCase();
+
+companyMemberships=members.map(m=>{
+const company=companies.find(c=>c.id===m.company_id);
+return {
+company_id:m.company_id,
+role:m.role,
+company_name:company?.name||"Bedrijf"
+};
+});
+
+if(!companyMemberships.length){
+throw new Error("Geen bedrijfsomgevingen gevonden.");
+}
+
+const initial=companyMemberships.find(m=>
+m.company_name.toLowerCase().includes("jansen")
+)||companyMemberships[0];
+
+companyId=initial.company_id;
+userRole=initial.role;
+currentCompanyName=initial.company_name;
+
+document.getElementById("userName").textContent=
+(currentUser.email||"Gebruiker").split("@")[0];
+
+document.getElementById("avatar").textContent=
+(currentUser.email||"O")[0].toUpperCase();
+
 document.getElementById("accountEmail").textContent=currentUser.email||"";
-document.getElementById("today").textContent=new Date().toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric"});
-setupCompanySelector();updateCompanyBranding();updateAccountDetails();
+document.getElementById("today").textContent=
+new Date().toLocaleDateString("nl-NL",{
+day:"numeric",month:"long",year:"numeric"
+});
+
+setupCompanySelector();
+updateCompanyBranding();
+updateAccountDetails();
+
 await loadCompanyEnvironment();
+
 document.getElementById("loading").style.display="none";
 document.getElementById("app").style.display="block";
-calculate();calculatePrice();calculateStock();
+
+calculate();
+calculatePrice();
+calculateStock();
 }
-function roleName(role){return ({owner:"Eigenaar",admin:"Beheerder",member:"Medewerker"})[role]||role}
+
+function roleName(role){
+return ({owner:"Eigenaar",admin:"Beheerder",member:"Medewerker"})[role]||role;
+}
 
 /* GMAIL */
+
 async function loadGmailStatus(){
-const el=document.getElementById("gmailConnectStatus"),button=document.getElementById("gmailConnectButton");
+const el=document.getElementById("gmailConnectStatus");
+const button=document.getElementById("gmailConnectButton");
+
 el.textContent="Gmail-status wordt gecontroleerd...";
+
 try{
-const {data,error}=await db.rpc("get_gmail_connection_status",{p_company_id:companyId});if(error)throw error;
-const connection=Array.isArray(data)?data[0]:data;
-if(connection?.connected&&connection.account_email){el.innerHTML='<span class="pill">Gekoppeld</span><br>Gmail-account: <strong>'+escapeHtml(connection.account_email)+'</strong>';if(button)button.textContent="Gmail opnieuw koppelen"}
-else{el.textContent="Nog geen Gmail-account gekoppeld.";if(button)button.textContent="Gmail koppelen"}
-}catch(error){console.error(error);el.textContent="Statuscontrole mislukt: "+error.message}
-}
-async function connectGmail(){
-if(!canManage()){toast("Alleen een eigenaar of beheerder kan Gmail koppelen.");return}
-const button=document.getElementById("gmailConnectButton"),el=document.getElementById("gmailConnectStatus");
-const popup=window.open("about:blank","company-gmail");
-if(!popup){toast("Sta pop-ups toe voor deze website en probeer opnieuw.");return}
-button.disabled=true;button.textContent="Verbinden...";
-try{
-const {data:{session},error}=await db.auth.getSession();if(error)throw error;if(!session)throw new Error("Je bent niet ingelogd.");
-const response=await fetch(SUPABASE_URL+"/functions/v1/gmail-connect",{method:"POST",headers:{"Authorization":"Bearer "+session.access_token,"apikey":SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({company_id:companyId})});
-const result=await response.json();if(!response.ok)throw new Error(result.error||"Gmail koppelen is mislukt.");
-if(!result.auth_url||!result.auth_url.startsWith("https://accounts.google.com/"))throw new Error("Google heeft geen geldige inloglink teruggegeven.");
-el.textContent="Google-inlogpagina geopend. Volg de stappen om Gmail te koppelen.";popup.location.href=result.auth_url;
-}catch(error){popup.close();console.error(error);toast(error.message||"Gmail koppelen is mislukt.")}
-finally{button.disabled=false;button.textContent="Gmail koppelen"}
-}
-async function syncGmail(){
-if(!canManage()){toast("Alleen een eigenaar of beheerder kan synchroniseren.");return}
-const button=document.getElementById("gmailSyncButton");button.disabled=true;button.textContent="Inbox ophalen...";
-try{
-const {data,error}=await db.functions.invoke("super-worker",{body:{company_id:companyId}});
-if(error)throw error;if(data?.error)throw new Error(data.error);if(data?.success===false)throw new Error(data.message||"Synchronisatie mislukt.");
-await loadCompanyEmails();await loadCompanyDocuments();await loadCompanyTasks();
-toast("Synchronisatie klaar. Facturen: "+(data?.invoices_created??0)+" | Nieuwe klussen: "+(data?.tasks_created??0));
-}catch(error){console.error(error);toast("Synchroniseren mislukt: "+error.message)}
-finally{button.disabled=false;button.textContent="Inbox synchroniseren"}
-}
-async function loadCompanyEmails(){
-const container=document.getElementById("emailList");container.innerHTML='<div class="empty">E-mails worden geladen...</div>';
-try{
-const {data,error}=await db.from("company_emails").select("id,sender,subject,received_at,body_text,category").eq("company_id",companyId).order("received_at",{ascending:false}).limit(30);
+const {data,error}=await db.rpc("get_gmail_connection_status",{
+p_company_id:companyId
+});
+
 if(error)throw error;
-if(!data?.length){container.innerHTML='<div class="empty">Nog geen e-mails opgehaald. Koppel Gmail en synchroniseer je inbox.</div>';return}
+
+const connection=Array.isArray(data)?data[0]:data;
+
+if(connection?.connected&&connection.account_email){
+el.innerHTML='<span class="pill">Gekoppeld</span><br>Gmail-account: <strong>'+
+escapeHtml(connection.account_email)+'</strong>';
+
+if(button)button.textContent="Gmail opnieuw koppelen";
+}else{
+el.textContent="Nog geen Gmail-account gekoppeld.";
+if(button)button.textContent="Gmail koppelen";
+}
+
+}catch(error){
+console.error(error);
+el.textContent="Statuscontrole mislukt: "+error.message;
+}
+}
+
+async function connectGmail(){
+if(!canManage()){
+toast("Alleen een eigenaar of beheerder kan Gmail koppelen.");
+return;
+}
+
+const button=document.getElementById("gmailConnectButton");
+const el=document.getElementById("gmailConnectStatus");
+const popup=window.open("about:blank","company-gmail");
+
+if(!popup){
+toast("Sta pop-ups toe voor deze website en probeer opnieuw.");
+return;
+}
+
+button.disabled=true;
+button.textContent="Verbinden...";
+
+try{
+const {data:{session},error}=await db.auth.getSession();
+if(error)throw error;
+if(!session)throw new Error("Je bent niet ingelogd.");
+
+const response=await fetch(SUPABASE_URL+"/functions/v1/gmail-connect",{
+method:"POST",
+headers:{
+"Authorization":"Bearer "+session.access_token,
+"apikey":SUPABASE_KEY,
+"Content-Type":"application/json"
+},
+body:JSON.stringify({company_id:companyId})
+});
+
+const result=await response.json();
+
+if(!response.ok)throw new Error(result.error||"Gmail koppelen is mislukt.");
+
+if(!result.auth_url||!result.auth_url.startsWith("https://accounts.google.com/")){
+throw new Error("Google heeft geen geldige inloglink teruggegeven.");
+}
+
+el.textContent="Google-inlogpagina geopend. Volg de stappen om Gmail te koppelen.";
+popup.location.href=result.auth_url;
+
+}catch(error){
+popup.close();
+console.error(error);
+toast(error.message||"Gmail koppelen is mislukt.");
+}finally{
+button.disabled=false;
+button.textContent="Gmail koppelen";
+}
+}
+
+async function syncGmail(){
+if(!canManage()){
+toast("Alleen een eigenaar of beheerder kan synchroniseren.");
+return;
+}
+
+const button=document.getElementById("gmailSyncButton");
+button.disabled=true;
+button.textContent="Inbox ophalen...";
+
+try{
+const {data,error}=await db.functions.invoke("super-worker",{
+body:{company_id:companyId}
+});
+
+if(error)throw error;
+if(data?.error)throw new Error(data.error);
+if(data?.success===false)throw new Error(data.message||"Synchronisatie mislukt.");
+
+await loadCompanyEmails();
+await loadCompanyDocuments();
+await loadCompanyTasks();
+
+toast("Synchronisatie klaar. Facturen: "+(data?.invoices_created??0)+" | Nieuwe klussen: "+(data?.tasks_created??0));
+
+}catch(error){
+console.error(error);
+toast("Synchroniseren mislukt: "+error.message);
+}finally{
+button.disabled=false;
+button.textContent="Inbox synchroniseren";
+}
+}
+
+async function loadCompanyEmails(){
+const container=document.getElementById("emailList");
+container.innerHTML='<div class="empty">E-mails worden geladen...</div>';
+
+try{
+const {data,error}=await db.from("company_emails")
+.select("id,sender,subject,received_at,body_text,category")
+.eq("company_id",companyId)
+.order("received_at",{ascending:false})
+.limit(30);
+
+if(error)throw error;
+
+if(!data?.length){
+container.innerHTML='<div class="empty">Nog geen e-mails opgehaald. Koppel Gmail en synchroniseer je inbox.</div>';
+return;
+}
+
 container.innerHTML=data.map(mail=>{
 const date=mail.received_at?new Date(mail.received_at).toLocaleString("nl-NL"):"Datum onbekend";
 const preview=(mail.body_text||"").replace(/\s+/g," ").trim().slice(0,220);
-return `<article class="email-item"><div class="email-subject">${escapeHtml(mail.subject||"(Geen onderwerp)")}</div><div class="email-meta"><strong>Van:</strong> ${escapeHtml(mail.sender||"Onbekend")}<br><strong>Ontvangen:</strong> ${escapeHtml(date)}<br><strong>Categorie:</strong> ${escapeHtml(mail.category||"onbekend")}</div>${preview?`<div class="email-preview">${escapeHtml(preview)}${preview.length>=220?"…":""}</div>`:""}</article>`;
+
+return `<article class="email-item">
+<div class="email-subject">${escapeHtml(mail.subject||"(Geen onderwerp)")}</div>
+<div class="email-meta"><strong>Van:</strong> ${escapeHtml(mail.sender||"Onbekend")}<br><strong>Ontvangen:</strong> ${escapeHtml(date)}<br><strong>Categorie:</strong> ${escapeHtml(mail.category||"onbekend")}</div>
+${preview?`<div class="email-preview">${escapeHtml(preview)}${preview.length>=220?"…":""}</div>`:""}
+</article>`;
 }).join("");
-}catch(error){console.error(error);container.innerHTML='<div class="empty">E-mails konden niet worden geladen: '+escapeHtml(error.message)+'</div>'}
+
+}catch(error){
+console.error(error);
+container.innerHTML='<div class="empty">E-mails konden niet worden geladen: '+escapeHtml(error.message)+'</div>';
+}
 }
 
 /* FACTUREN */
+
 async function loadCompanyDocuments(){
-const container=document.getElementById("invoiceList");if(!container||!companyId)return;
+const container=document.getElementById("invoiceList");
+if(!container||!companyId)return;
+
 container.innerHTML='<div class="empty">Facturen laden...</div>';
+
 try{
-const {data,error}=await db.from("company_documents").select("id,supplier,invoice_number,document_date,due_date,total_amount,currency,processing_status,document_type,created_at").eq("company_id",companyId).eq("document_type","invoice").order("created_at",{ascending:false}).limit(50);
-if(error)throw error;companyDocuments=data||[];
+const {data,error}=await db.from("company_documents")
+.select("id,supplier,invoice_number,document_date,due_date,total_amount,currency,processing_status,document_type,created_at")
+.eq("company_id",companyId)
+.eq("document_type","invoice")
+.order("created_at",{ascending:false})
+.limit(50);
+
+if(error)throw error;
+
+companyDocuments=data||[];
+
 document.getElementById("invoiceCount").textContent=companyDocuments.length+" facturen";
-if(!companyDocuments.length){container.innerHTML='<div class="empty">Nog geen facturen gevonden.</div>';return}
+
+if(!companyDocuments.length){
+container.innerHTML='<div class="empty">Nog geen facturen gevonden.</div>';
+return;
+}
+
 container.innerHTML=companyDocuments.map(invoice=>{
-const date=invoice.document_date?new Date(invoice.document_date+"T12:00:00").toLocaleDateString("nl-NL"):"Onbekend";
-const due=invoice.due_date?new Date(invoice.due_date+"T12:00:00").toLocaleDateString("nl-NL"):"Onbekend";
-const amount=invoice.total_amount==null?"Bedrag onbekend":new Intl.NumberFormat("nl-NL",{style:"currency",currency:invoice.currency||"EUR"}).format(Number(invoice.total_amount));
-const label={pending:"Nieuw",review:"Controleren",processed:"Verwerkt",failed:"Mislukt"}[invoice.processing_status]||"Onbekend";
-const cls=invoice.processing_status==="failed"?"out":invoice.processing_status==="processed"?"":"low";
-return `<article class="data-list-item"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><div class="data-list-title">${escapeHtml(invoice.supplier||"Onbekende leverancier")}</div><span class="pill ${cls}">${escapeHtml(label)}</span></div><div class="data-list-meta">Factuurnummer: ${escapeHtml(invoice.invoice_number||"Nog onbekend")}<br>Factuurdatum: ${escapeHtml(date)}<br>Vervaldatum: ${escapeHtml(due)}</div><div class="data-list-amount">${escapeHtml(amount)}</div></article>`;
+const date=invoice.document_date?
+new Date(invoice.document_date+"T12:00:00").toLocaleDateString("nl-NL"):"Onbekend";
+
+const due=invoice.due_date?
+new Date(invoice.due_date+"T12:00:00").toLocaleDateString("nl-NL"):"Onbekend";
+
+const amount=invoice.total_amount==null?"Bedrag onbekend":
+new Intl.NumberFormat("nl-NL",{
+style:"currency",
+currency:invoice.currency||"EUR"
+}).format(Number(invoice.total_amount));
+
+const label={
+pending:"Nieuw",
+review:"Controleren",
+processed:"Verwerkt",
+failed:"Mislukt"
+}[invoice.processing_status]||"Onbekend";
+
+const cls=invoice.processing_status==="failed"?"out":
+invoice.processing_status==="processed"?"":"low";
+
+return `<article class="data-list-item">
+<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap">
+<div class="data-list-title">${escapeHtml(invoice.supplier||"Onbekende leverancier")}</div>
+<span class="pill ${cls}">${escapeHtml(label)}</span>
+</div>
+<div class="data-list-meta">
+Factuurnummer: ${escapeHtml(invoice.invoice_number||"Nog onbekend")}<br>
+Factuurdatum: ${escapeHtml(date)}<br>
+Vervaldatum: ${escapeHtml(due)}
+</div>
+<div class="data-list-amount">${escapeHtml(amount)}</div>
+</article>`;
 }).join("");
-}catch(error){console.error(error);container.innerHTML='<div class="empty">Facturen laden mislukt: '+escapeHtml(error.message)+'</div>'}
+
+}catch(error){
+console.error(error);
+container.innerHTML='<div class="empty">Facturen laden mislukt: '+escapeHtml(error.message)+'</div>';
+}
 }
 
 /* KLUSSEN OPHALEN */
+
 async function loadCompanyTasks(){
-const container=document.getElementById("taskList");if(container)container.innerHTML='<div class="empty">Klussen laden...</div>';
+const container=document.getElementById("taskList");
+if(container)container.innerHTML='<div class="empty">Klussen laden...</div>';
 if(!companyId)return;
+
 try{
 const {data,error}=await db.from("company_tasks")
 .select("id,title,description,supplier,task_type,status,due_date,created_at,workflow_status,customer_response,price_amount,price_currency,planned_start,planned_end,assigned_to,priority,location,internal_notes,estimated_hours,actual_hours,accepted_at,rejected_at,completed_at")
-.eq("company_id",companyId).order("created_at",{ascending:false}).limit(200);
+.eq("company_id",companyId)
+.order("created_at",{ascending:false})
+.limit(200);
+
 if(error)throw error;
+
 companyTasks=data||[];
 renderWorkflow();
+
 }catch(error){
 console.error("Klussen laden:",error);
 if(container)container.innerHTML='<div class="empty">Klussen laden mislukt: '+escapeHtml(error.message)+'</div>';
 }
 }
-function taskType(t){return ({offer:"Offerte",order:"Bestelling",job:"Opdracht",other:"Overig"})[t]||"Taak"}
-function workflowLabel(t){
-return ({incoming:"Nieuwe aanvraag",accepted:"Geaccepteerd",rejected:"Afgewezen",planned:"Gepland",in_progress:"Bezig",completed:"Afgerond"})[workflowStatus(t)]||"Nieuwe aanvraag";
+
+function taskType(t){
+return ({offer:"Offerte",order:"Bestelling",job:"Opdracht",other:"Overig"})[t]||"Taak";
 }
-function taskSearchMatch(t,q){return !q||[t.title,t.supplier,t.description,t.location].join(" ").toLowerCase().includes(q.toLowerCase())}
+
+function workflowLabel(t){
+return ({
+incoming:"Nieuwe aanvraag",
+accepted:"Geaccepteerd",
+rejected:"Afgewezen",
+planned:"Gepland",
+in_progress:"Bezig",
+completed:"Afgerond"
+})[workflowStatus(t)]||"Nieuwe aanvraag";
+}
+
+function taskSearchMatch(t,q){
+return !q||[t.title,t.supplier,t.description,t.location].join(" ").toLowerCase().includes(q.toLowerCase());
+}
+
 function taskCard(t,mode){
 const s=workflowStatus(t);
 const date=t.planned_start?new Date(t.planned_start).toLocaleString("nl-NL"):"Niet gepland";
 const priority=t.priority||"normal";
 const price=t.price_amount!=null?money(t.price_amount):"Prijs niet ingevuld";
+
 let actions=`<button class="small-btn" onclick="openTask('${t.id}')">Bekijken / wijzigen</button>`;
-if(canManage()&&mode==="request")actions+=`<button class="small-btn" onclick="updateTaskStatus('${t.id}','accepted')">Accepteren</button><button class="small-btn" onclick="updateTaskStatus('${t.id}','rejected')">Afwijzen</button>`;
+
+if(canManage()&&mode==="request"){
+actions+=`<button class="small-btn" onclick="updateTaskStatus('${t.id}','accepted')">Accepteren</button><button class="small-btn" onclick="updateTaskStatus('${t.id}','rejected')">Afwijzen</button>`;
+}
+
 if(canManage()&&mode==="job"){
 if(s!=="in_progress")actions+=`<button class="small-btn" onclick="updateTaskStatus('${t.id}','in_progress')">Starten</button>`;
 actions+=`<button class="small-btn" onclick="updateTaskStatus('${t.id}','completed')">Afronden</button>`;
 }
-return `<article class="task-card"><div class="task-card-main"><div class="task-card-title">${escapeHtml(t.title||"Naamloze aanvraag")}</div><div class="task-card-meta">Klant: ${escapeHtml(t.supplier||"Onbekend")} · ${escapeHtml(taskType(t.task_type))}<br>${escapeHtml(workflowLabel(t))} · ${escapeHtml(price)}<br>${s==="planned"||t.planned_start?"Planning: "+escapeHtml(date):"Nog geen planning"}${t.location?" · "+escapeHtml(t.location):""}</div><div style="margin-top:7px"><span class="pill priority-${escapeHtml(priority)}">${escapeHtml(({low:"Laag",normal:"Normaal",high:"Hoog",urgent:"Urgent"})[priority]||"Normaal")}</span></div></div><div class="task-card-actions">${actions}</div></article>`;
+
+return `<article class="task-card">
+<div class="task-card-main">
+<div class="task-card-title">${escapeHtml(t.title||"Naamloze aanvraag")}</div>
+<div class="task-card-meta">
+Klant: ${escapeHtml(t.supplier||"Onbekend")} · ${escapeHtml(taskType(t.task_type))}<br>
+${escapeHtml(workflowLabel(t))} · ${escapeHtml(price)}<br>
+${s==="planned"||t.planned_start?"Planning: "+escapeHtml(date):"Nog geen planning"}${t.location?" · "+escapeHtml(t.location):""}
+</div>
+<div style="margin-top:7px"><span class="pill priority-${escapeHtml(priority)}">${escapeHtml(({low:"Laag",normal:"Normaal",high:"Hoog",urgent:"Urgent"})[priority]||"Normaal")}</span></div>
+</div>
+<div class="task-card-actions">${actions}</div>
+</article>`;
 }
+
 function renderWorkflow(){
 const incoming=companyTasks.filter(t=>workflowStatus(t)==="incoming");
 const active=companyTasks.filter(t=>["accepted","planned","in_progress"].includes(workflowStatus(t)));
 const planned=companyTasks.filter(t=>workflowStatus(t)==="planned"||t.planned_start);
 const completed=companyTasks.filter(t=>workflowStatus(t)==="completed");
+
 document.getElementById("overviewRequests").textContent=number(incoming.length);
 document.getElementById("overviewJobs").textContent=number(active.length);
 document.getElementById("overviewPlanned").textContent=number(planned.length);
 document.getElementById("overviewCompleted").textContent=number(completed.length);
+
 document.getElementById("requestCount").textContent=incoming.length+" aanvragen";
 document.getElementById("jobsCount").textContent=active.length+" klussen";
 document.getElementById("planningCount").textContent=planned.length+" geplande klussen";
 document.getElementById("completedCount").textContent=completed.length+" afgerond";
+
 const requestSearch=document.getElementById("requestSearch")?.value||"";
 const jobsSearch=document.getElementById("jobsSearch")?.value||"";
 const completedSearch=document.getElementById("completedSearch")?.value||"";
+
 const filteredIncoming=incoming.filter(t=>taskSearchMatch(t,requestSearch));
 const filteredActive=active.filter(t=>taskSearchMatch(t,jobsSearch));
 const filteredCompleted=completed.filter(t=>taskSearchMatch(t,completedSearch));
-document.getElementById("requestList").innerHTML=filteredIncoming.length?filteredIncoming.map(t=>taskCard(t,"request")).join(""):'<div class="empty">Geen nieuwe aanvragen gevonden.</div>';
-document.getElementById("jobsList").innerHTML=filteredActive.length?filteredActive.map(t=>taskCard(t,"job")).join(""):'<div class="empty">Geen openstaande klussen gevonden.</div>';
-document.getElementById("completedList").innerHTML=filteredCompleted.length?filteredCompleted.map(t=>taskCard(t,"completed")).join(""):'<div class="empty">Nog geen afgeronde klussen.</div>';
+
+document.getElementById("requestList").innerHTML=filteredIncoming.length?
+filteredIncoming.map(t=>taskCard(t,"request")).join(""):
+'<div class="empty">Geen nieuwe aanvragen gevonden.</div>';
+
+document.getElementById("jobsList").innerHTML=filteredActive.length?
+filteredActive.map(t=>taskCard(t,"job")).join(""):
+'<div class="empty">Geen openstaande klussen gevonden.</div>';
+
+document.getElementById("completedList").innerHTML=filteredCompleted.length?
+filteredCompleted.map(t=>taskCard(t,"completed")).join(""):
+'<div class="empty">Nog geen afgeronde klussen.</div>';
+
 renderPlanning(planned);
+
 const recent=companyTasks.slice(0,5);
-document.getElementById("taskList").innerHTML=recent.length?recent.map(t=>`<article class="data-list-item"><div class="data-list-title">${escapeHtml(t.title||"Naamloze aanvraag")}</div><div class="data-list-meta">${escapeHtml(t.supplier||"Onbekend")} · ${escapeHtml(workflowLabel(t))}</div></article>`).join(""):'<div class="empty">Nog geen klussen gevonden.</div>';
+
+document.getElementById("taskList").innerHTML=recent.length?
+recent.map(t=>`<article class="data-list-item">
+<div class="data-list-title">${escapeHtml(t.title||"Naamloze aanvraag")}</div>
+<div class="data-list-meta">${escapeHtml(t.supplier||"Onbekend")} · ${escapeHtml(workflowLabel(t))}</div>
+</article>`).join(""):
+'<div class="empty">Nog geen klussen gevonden.</div>';
 }
+
 function renderPlanning(tasks){
 const from=document.getElementById("planningFrom")?.value||"";
-const list=tasks.filter(t=>t.planned_start&&(!from||t.planned_start.slice(0,10)>=from)).sort((a,b)=>new Date(a.planned_start)-new Date(b.planned_start));
-if(!list.length){document.getElementById("planningList").innerHTML='<div class="empty">Nog geen klussen ingepland. Open een klus en vul een starttijd in.</div>';return}
+
+const list=tasks.filter(t=>
+t.planned_start&&(!from||t.planned_start.slice(0,10)>=from)
+).sort((a,b)=>new Date(a.planned_start)-new Date(b.planned_start));
+
+if(!list.length){
+document.getElementById("planningList").innerHTML=
+'<div class="empty">Nog geen klussen ingepland. Open een klus en vul een starttijd in.</div>';
+return;
+}
+
 const groups={};
-list.forEach(t=>{const key=t.planned_start.slice(0,10);(groups[key]??=[]).push(t)});
+
+list.forEach(t=>{
+const key=t.planned_start.slice(0,10);
+(groups[key]??=[]).push(t);
+});
+
 document.getElementById("planningList").innerHTML=Object.entries(groups).map(([date,items])=>{
-const dateLabel=new Date(date+"T12:00:00").toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-return `<div class="planning-day"><div class="planning-date">${escapeHtml(dateLabel)}</div>${items.map(t=>{
+const dateLabel=new Date(date+"T12:00:00").toLocaleDateString("nl-NL",{
+weekday:"long",day:"numeric",month:"long",year:"numeric"
+});
+
+return `<div class="planning-day">
+<div class="planning-date">${escapeHtml(dateLabel)}</div>
+${items.map(t=>{
 const start=new Date(t.planned_start).toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"});
 const end=t.planned_end?new Date(t.planned_end).toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"}):"";
-return `<div class="planning-event"><div class="planning-time">${escapeHtml(start)}${end?" – "+escapeHtml(end):""}</div><div><div class="planning-name">${escapeHtml(t.title)}</div><div class="planning-meta">${escapeHtml(t.supplier||"Onbekende klant")}${t.location?" · "+escapeHtml(t.location):""}</div><button class="small-btn" style="margin-top:7px" onclick="openTask('${t.id}')">Klus openen</button></div></div>`;
-}).join("")}</div>`;
+
+return `<div class="planning-event">
+<div class="planning-time">${escapeHtml(start)}${end?" – "+escapeHtml(end):""}</div>
+<div>
+<div class="planning-name">${escapeHtml(t.title)}</div>
+<div class="planning-meta">${escapeHtml(t.supplier||"Onbekende klant")}${t.location?" · "+escapeHtml(t.location):""}</div>
+<button class="small-btn" style="margin-top:7px" onclick="openTask('${t.id}')">Klus openen</button>
+</div>
+</div>`;
+}).join("")}
+</div>`;
 }).join("");
 }
 
 /* KLUS DETAILS */
+
 function toLocalInput(value){
 if(!value)return "";
-const date=new Date(value);if(Number.isNaN(date.getTime()))return "";
+const date=new Date(value);
+if(Number.isNaN(date.getTime()))return "";
 const offset=date.getTimezoneOffset()*60000;
 return new Date(date.getTime()-offset).toISOString().slice(0,16);
 }
-function closeTaskModal(){document.getElementById("taskModal").classList.remove("open")}
+
+function closeTaskModal(){
+document.getElementById("taskModal").classList.remove("open");
+}
+
 function openTask(id){
-const t=companyTasks.find(x=>x.id===id);if(!t)return;
+const t=companyTasks.find(x=>x.id===id);
+if(!t)return;
+
 document.getElementById("taskEditId").value=t.id;
 document.getElementById("taskModalTitle").textContent=t.title||"Klus beheren";
 document.getElementById("taskModalSubtitle").textContent=workflowLabel(t)+" · "+(t.supplier||"Onbekende klant");
@@ -658,27 +1222,53 @@ document.getElementById("tEnd").value=toLocalInput(t.planned_end);
 document.getElementById("tEstimated").value=t.estimated_hours??"";
 document.getElementById("tActual").value=t.actual_hours??"";
 document.getElementById("tNotes").value=t.internal_notes||"";
+
 const startButton=document.getElementById("taskStartButton");
 startButton.style.display=canManage()&&workflowStatus(t)!=="in_progress"&&workflowStatus(t)!=="completed"?"":"none";
-document.querySelectorAll("#taskModal .manager-only").forEach(el=>el.style.display=canManage()?"":"none");
+
+document.querySelectorAll("#taskModal .manager-only").forEach(el=>{
+el.style.display=canManage()?"":"none";
+});
+
 document.querySelectorAll("#taskModal input,#taskModal select,#taskModal textarea").forEach(el=>{
 if(["tTitle","tSupplier","tDescription"].includes(el.id))return;
 el.disabled=!canManage();
 });
+
 document.getElementById("taskModal").classList.add("open");
 }
+
 async function saveTaskDetails(){
-if(!canManage()){toast("Je hebt geen rechten om klussen te wijzigen.");return}
+if(!canManage()){
+toast("Je hebt geen rechten om klussen te wijzigen.");
+return;
+}
+
 const id=document.getElementById("taskEditId").value;
-const t=companyTasks.find(x=>x.id===id);if(!t)return;
+const t=companyTasks.find(x=>x.id===id);
+if(!t)return;
+
 const price=document.getElementById("tPrice").value;
 const estimated=document.getElementById("tEstimated").value;
 const actual=document.getElementById("tActual").value;
 const start=document.getElementById("tStart").value;
 const end=document.getElementById("tEnd").value;
-if(price!==""&&(!Number.isFinite(Number(price))||Number(price)<0)){toast("Vul een geldige prijs in.");return}
-if((estimated!==""&&Number(estimated)<0)||(actual!==""&&Number(actual)<0)){toast("Uren kunnen niet negatief zijn.");return}
-if(start&&end&&new Date(end)<=new Date(start)){toast("De eindtijd moet na de starttijd liggen.");return}
+
+if(price!==""&&(!Number.isFinite(Number(price))||Number(price)<0)){
+toast("Vul een geldige prijs in.");
+return;
+}
+
+if((estimated!==""&&Number(estimated)<0)||(actual!==""&&Number(actual)<0)){
+toast("Uren kunnen niet negatief zijn.");
+return;
+}
+
+if(start&&end&&new Date(end)<=new Date(start)){
+toast("De eindtijd moet na de starttijd liggen.");
+return;
+}
+
 const updates={
 customer_response:document.getElementById("tResponse").value.trim()||null,
 price_amount:price===""?null:Number(price),
@@ -691,74 +1281,187 @@ actual_hours:actual===""?null:Number(actual),
 internal_notes:document.getElementById("tNotes").value.trim()||null,
 updated_at:new Date().toISOString()
 };
+
 if(start&&workflowStatus(t)==="accepted")updates.workflow_status="planned";
+
 try{
-const {error}=await db.from("company_tasks").update(updates).eq("id",id).eq("company_id",companyId);
+const {error}=await db.from("company_tasks")
+.update(updates)
+.eq("id",id)
+.eq("company_id",companyId);
+
 if(error)throw error;
-closeTaskModal();await loadCompanyTasks();toast("Klusgegevens opgeslagen.");
-}catch(error){console.error(error);toast("Opslaan mislukt: "+error.message)}
+
+closeTaskModal();
+await loadCompanyTasks();
+toast("Klusgegevens opgeslagen.");
+
+}catch(error){
+console.error(error);
+toast("Opslaan mislukt: "+error.message);
 }
+}
+
 async function updateTaskStatus(id,next){
-if(!canManage()){toast("Je hebt geen rechten om de status te wijzigen.");return}
-const t=companyTasks.find(x=>x.id===id);if(!t)return;
-const updates={workflow_status:next,updated_at:new Date().toISOString()};
-if(next==="accepted"){updates.status="open";updates.accepted_at=new Date().toISOString()}
-if(next==="rejected"){updates.status="open";updates.rejected_at=new Date().toISOString()}
-if(next==="in_progress"){updates.status="in_progress"}
-if(next==="completed"){updates.status="done";updates.completed_at=new Date().toISOString()}
-if(next==="planned"){updates.status="open"}
+if(!canManage()){
+toast("Je hebt geen rechten om de status te wijzigen.");
+return;
+}
+
+const t=companyTasks.find(x=>x.id===id);
+if(!t)return;
+
+const updates={
+workflow_status:next,
+updated_at:new Date().toISOString()
+};
+
+if(next==="accepted"){
+updates.status="open";
+updates.accepted_at=new Date().toISOString();
+}
+
+if(next==="rejected"){
+updates.status="open";
+updates.rejected_at=new Date().toISOString();
+}
+
+if(next==="in_progress")updates.status="in_progress";
+
+if(next==="completed"){
+updates.status="done";
+updates.completed_at=new Date().toISOString();
+}
+
+if(next==="planned")updates.status="open";
+
 try{
-const {error}=await db.from("company_tasks").update(updates).eq("id",id).eq("company_id",companyId);
+const {error}=await db.from("company_tasks")
+.update(updates)
+.eq("id",id)
+.eq("company_id",companyId);
+
 if(error)throw error;
+
 await loadCompanyTasks();
 toast("Status gewijzigd naar: "+workflowLabel({...t,...updates}));
-}catch(error){console.error(error);toast("Status wijzigen mislukt: "+error.message)}
+
+}catch(error){
+console.error(error);
+toast("Status wijzigen mislukt: "+error.message);
 }
+}
+
 async function startTask(){
 const id=document.getElementById("taskEditId").value;
-await updateTaskStatus(id,"in_progress");closeTaskModal();
+await updateTaskStatus(id,"in_progress");
+closeTaskModal();
 }
 
 /* PRODUCTEN */
+
 async function loadProducts(){
-const {data,error}=await db.from("company_data").select("id,company_id,data").eq("company_id",companyId);
+const {data,error}=await db.from("company_data")
+.select("id,company_id,data")
+.eq("company_id",companyId);
+
 if(error)throw error;
-products=(data||[]).filter(row=>row.data&&row.data.type==="product").map(row=>({...row.data,id:row.id}));
+
+products=(data||[])
+.filter(row=>row.data&&row.data.type==="product")
+.map(row=>({...row.data,id:row.id}));
+
 renderAll();
 }
+
 function renderAll(){
 const units=products.reduce((s,p)=>s+Number(p.quantity||0),0);
 const value=products.reduce((s,p)=>s+Number(p.quantity||0)*Number(p.cost_price||0),0);
 const low=products.filter(p=>status(p)[1]!=="ok").length;
+
 document.getElementById("statProducts").textContent=number(products.length);
 document.getElementById("statUnits").textContent=number(units);
 document.getElementById("statValue").textContent=money(value);
 document.getElementById("statLow").textContent=number(low);
-renderChart();renderAlerts();renderRecent();renderInventory();
+
+renderChart();
+renderAlerts();
+renderRecent();
+renderInventory();
 }
+
 function renderChart(){
 const list=[...products].sort((a,b)=>Number(b.quantity)-Number(a.quantity)).slice(0,7);
 const max=Math.max(1,...list.map(p=>Number(p.quantity)||0));
-document.getElementById("stockChart").innerHTML=list.length?list.map((p,i)=>`<div class="bar-wrap" title="${escapeHtml(p.name)}: ${number(p.quantity)}"><div class="bar ${i===0?"highlight":""}" style="height:${Math.max(3,(Number(p.quantity||0)/max)*100)}%"></div><div class="bar-label">${escapeHtml((p.name||"").slice(0,9))}</div></div>`).join(""):'<div class="empty">Nog geen voorraadgegevens</div>';
+
+document.getElementById("stockChart").innerHTML=list.length?
+list.map((p,i)=>`<div class="bar-wrap" title="${escapeHtml(p.name)}: ${number(p.quantity)}">
+<div class="bar ${i===0?"highlight":""}" style="height:${Math.max(3,(Number(p.quantity||0)/max)*100)}%"></div>
+<div class="bar-label">${escapeHtml((p.name||"").slice(0,9))}</div>
+</div>`).join(""):
+'<div class="empty">Nog geen voorraadgegevens</div>';
 }
+
 function renderAlerts(){
 const list=products.filter(p=>status(p)[1]!=="ok").slice(0,6);
-document.getElementById("alerts").innerHTML=list.length?list.map(p=>`<div class="alert-row"><span>${escapeHtml(p.name)}</span><span class="pill ${status(p)[1]}">${number(p.quantity)} stuks</span></div>`).join(""):'<div class="empty">Geen voorraadmeldingen. Alles ziet er goed uit.</div>';
+
+document.getElementById("alerts").innerHTML=list.length?
+list.map(p=>`<div class="alert-row">
+<span>${escapeHtml(p.name)}</span>
+<span class="pill ${status(p)[1]}">${number(p.quantity)} stuks</span>
+</div>`).join(""):
+'<div class="empty">Geen voorraadmeldingen. Alles ziet er goed uit.</div>';
 }
+
 function renderRecent(){
 const list=[...products].slice(-5).reverse();
-document.getElementById("recentTable").innerHTML=list.length?list.map(p=>`<tr><td><span class="product-name">${escapeHtml(p.name)}</span><div class="product-sku">${escapeHtml(p.sku||"Geen artikelnummer")}</div></td><td>${escapeHtml(p.category||"-")}</td><td>${number(p.quantity)}</td><td>${money(p.cost_price)}</td><td><span class="pill ${status(p)[1]}">${status(p)[0]}</span></td></tr>`).join(""):'<tr><td colspan="5" class="empty">Nog geen producten toegevoegd</td></tr>';
+
+document.getElementById("recentTable").innerHTML=list.length?
+list.map(p=>`<tr>
+<td><span class="product-name">${escapeHtml(p.name)}</span><div class="product-sku">${escapeHtml(p.sku||"Geen artikelnummer")}</div></td>
+<td>${escapeHtml(p.category||"-")}</td>
+<td>${number(p.quantity)}</td>
+<td>${money(p.cost_price)}</td>
+<td><span class="pill ${status(p)[1]}">${status(p)[0]}</span></td>
+</tr>`).join(""):
+'<tr><td colspan="5" class="empty">Nog geen producten toegevoegd</td></tr>';
 }
+
 function renderInventory(){
-const search=document.getElementById("search"),filter=document.getElementById("filter");if(!search||!filter)return;
-const q=search.value.toLowerCase(),f=filter.value;
-const list=products.filter(p=>((p.name||"")+" "+(p.sku||"")+" "+(p.category||"")).toLowerCase().includes(q)&&(f==="all"||f===status(p)[1]));
+const search=document.getElementById("search");
+const filter=document.getElementById("filter");
+if(!search||!filter)return;
+
+const q=search.value.toLowerCase();
+const f=filter.value;
+
+const list=products.filter(p=>
+((p.name||"")+" "+(p.sku||"")+" "+(p.category||"")).toLowerCase().includes(q)&&
+(f==="all"||f===status(p)[1])
+);
+
 document.getElementById("productCount").textContent=list.length+" producten";
 document.getElementById("emptyInventory").style.display=list.length?"none":"block";
-document.getElementById("inventoryTable").innerHTML=list.map(p=>`<tr><td><span class="product-name">${escapeHtml(p.name)}</span><div class="product-sku">${escapeHtml(p.sku||"-")}</div></td><td>${escapeHtml(p.category||"-")}</td><td>${number(p.quantity)}</td><td>${number(p.minimum)}</td><td>${money(p.cost_price)}</td><td>${money(p.sell_price)}</td><td>${money(Number(p.quantity)*Number(p.cost_price))}</td><td><span class="pill ${status(p)[1]}">${status(p)[0]}</span></td><td><div class="actions">${canManage()?`<button class="small-btn" onclick="editProduct('${p.id}')">Wijzig</button>`:""}${canDelete()?`<button class="small-btn" onclick="deleteProduct('${p.id}')">Verwijder</button>`:""}</div></td></tr>`).join("");
+
+document.getElementById("inventoryTable").innerHTML=list.map(p=>`<tr>
+<td><span class="product-name">${escapeHtml(p.name)}</span><div class="product-sku">${escapeHtml(p.sku||"-")}</div></td>
+<td>${escapeHtml(p.category||"-")}</td>
+<td>${number(p.quantity)}</td>
+<td>${number(p.minimum)}</td>
+<td>${money(p.cost_price)}</td>
+<td>${money(p.sell_price)}</td>
+<td>${money(Number(p.quantity)*Number(p.cost_price))}</td>
+<td><span class="pill ${status(p)[1]}">${status(p)[0]}</span></td>
+<td><div class="actions">
+${canManage()?`<button class="small-btn" onclick="editProduct('${p.id}')">Wijzig</button>`:""}
+${canDelete()?`<button class="small-btn" onclick="deleteProduct('${p.id}')">Verwijder</button>`:""}
+</div></td>
+</tr>`).join("");
 }
+
 function openProduct(p=null){
 if(!canManage())return;
+
 document.getElementById("modalTitle").textContent=p?"Product wijzigen":"Product toevoegen";
 document.getElementById("editId").value=p?.id||"";
 document.getElementById("pName").value=p?.name||"";
@@ -768,67 +1471,195 @@ document.getElementById("pQuantity").value=p?.quantity??0;
 document.getElementById("pMinimum").value=p?.minimum??5;
 document.getElementById("pCost").value=p?.cost_price??0;
 document.getElementById("pSell").value=p?.sell_price??0;
+
 document.getElementById("productModal").classList.add("open");
 }
-function closeProduct(){document.getElementById("productModal").classList.remove("open")}
-function editProduct(id){const p=products.find(x=>x.id===id);if(p)openProduct(p)}
+
+function closeProduct(){
+document.getElementById("productModal").classList.remove("open");
+}
+
+function editProduct(id){
+const p=products.find(x=>x.id===id);
+if(p)openProduct(p);
+}
+
 async function saveProduct(){
 if(!canManage())return;
-const button=document.getElementById("saveProductButton"),name=document.getElementById("pName").value.trim();
-if(!name){toast("Vul een productnaam in.");return}
-const quantity=Number(document.getElementById("pQuantity").value),minimum=Number(document.getElementById("pMinimum").value),cost=Number(document.getElementById("pCost").value),sell=Number(document.getElementById("pSell").value);
-if([quantity,minimum,cost,sell].some(v=>!Number.isFinite(v)||v<0)){toast("Vul geldige positieve getallen in.");return}
-const values={type:"product",name,sku:document.getElementById("pSku").value.trim(),category:document.getElementById("pCategory").value.trim(),quantity,minimum,cost_price:cost,sell_price:sell,updated_at:new Date().toISOString()};
-const id=document.getElementById("editId").value;button.disabled=true;button.textContent="Opslaan...";
+
+const button=document.getElementById("saveProductButton");
+const name=document.getElementById("pName").value.trim();
+
+if(!name){
+toast("Vul een productnaam in.");
+return;
+}
+
+const quantity=Number(document.getElementById("pQuantity").value);
+const minimum=Number(document.getElementById("pMinimum").value);
+const cost=Number(document.getElementById("pCost").value);
+const sell=Number(document.getElementById("pSell").value);
+
+if([quantity,minimum,cost,sell].some(v=>!Number.isFinite(v)||v<0)){
+toast("Vul geldige positieve getallen in.");
+return;
+}
+
+const values={
+type:"product",
+name,
+sku:document.getElementById("pSku").value.trim(),
+category:document.getElementById("pCategory").value.trim(),
+quantity,
+minimum,
+cost_price:cost,
+sell_price:sell,
+updated_at:new Date().toISOString()
+};
+
+const id=document.getElementById("editId").value;
+button.disabled=true;
+button.textContent="Opslaan...";
+
 try{
-const result=id?await db.from("company_data").update({data:values}).eq("id",id).eq("company_id",companyId):await db.from("company_data").insert({company_id:companyId,data:values});
+const result=id?
+await db.from("company_data").update({data:values}).eq("id",id).eq("company_id",companyId):
+await db.from("company_data").insert({company_id:companyId,data:values});
+
 if(result.error)throw result.error;
-closeProduct();await loadProducts();toast("Product opgeslagen.");
-}catch(error){toast("Opslaan mislukt: "+error.message)}
-finally{button.disabled=false;button.textContent="Opslaan"}
+
+closeProduct();
+await loadProducts();
+toast("Product opgeslagen.");
+
+}catch(error){
+toast("Opslaan mislukt: "+error.message);
+}finally{
+button.disabled=false;
+button.textContent="Opslaan";
 }
+}
+
 async function deleteProduct(id){
-if(!canDelete()){toast("Alleen de eigenaar kan producten verwijderen.");return}
-if(!confirm("Weet je zeker dat je dit product wilt verwijderen?"))return;
-const {error}=await db.from("company_data").delete().eq("id",id).eq("company_id",companyId);
-if(error){toast("Verwijderen mislukt: "+error.message);return}
-await loadProducts();toast("Product verwijderd.");
+if(!canDelete()){
+toast("Alleen de eigenaar kan producten verwijderen.");
+return;
 }
+
+if(!confirm("Weet je zeker dat je dit product wilt verwijderen?"))return;
+
+const {error}=await db.from("company_data")
+.delete()
+.eq("id",id)
+.eq("company_id",companyId);
+
+if(error){
+toast("Verwijderen mislukt: "+error.message);
+return;
+}
+
+await loadProducts();
+toast("Product verwijderd.");
+}
+
 function exportCSV(){
+if(companySettings?.feature_flags?.reports===false){
+toast("Exporteren is niet beschikbaar.");
+return;
+}
+
 const rows=[["Product","Artikelnummer","Categorie","Aantal","Minimum","Inkoopprijs","Verkoopprijs","Voorraadwaarde"]];
-products.forEach(p=>rows.push([p.name,p.sku,p.category,p.quantity,p.minimum,p.cost_price,p.sell_price,(Number(p.quantity)*Number(p.cost_price)).toFixed(2)]));
-const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\n");
-const safeName=(currentCompanyName||"bedrijf").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
-a.href=url;a.download=safeName+"-voorraad.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("CSV-bestand gedownload.");
+
+products.forEach(p=>{
+rows.push([
+p.name,p.sku,p.category,p.quantity,p.minimum,p.cost_price,p.sell_price,
+(Number(p.quantity)*Number(p.cost_price)).toFixed(2)
+]);
+});
+
+const csv=rows.map(r=>
+r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")
+).join("\n");
+
+const safeName=(currentCompanyName||"bedrijf").toLowerCase()
+.replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+
+const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+
+a.href=url;
+a.download=safeName+"-voorraad.csv";
+a.click();
+
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+toast("CSV-bestand gedownload.");
 }
 
 /* REKENTOOLS */
+
 function calculate(){
-const c=Number(document.getElementById("calcCost").value)||0,s=Number(document.getElementById("calcSell").value)||0,profit=s-c;
+const c=Number(document.getElementById("calcCost").value)||0;
+const s=Number(document.getElementById("calcSell").value)||0;
+const profit=s-c;
+
 document.getElementById("calcProfit").textContent=money(profit);
-document.getElementById("calcMargin").textContent=(s>0?profit/s*100:0).toFixed(1).replace(".",",")+"%";
-document.getElementById("calcMarkup").textContent=(c>0?profit/c*100:0).toFixed(1).replace(".",",")+"%";
+document.getElementById("calcMargin").textContent=
+(s>0?profit/s*100:0).toFixed(1).replace(".",",")+"%";
+
+document.getElementById("calcMarkup").textContent=
+(c>0?profit/c*100:0).toFixed(1).replace(".",",")+"%";
 }
+
 function calculatePrice(){
-const c=Number(document.getElementById("priceCost").value)||0,m=Number(document.getElementById("priceMargin").value)||0;
-document.getElementById("targetPrice").textContent=m>=100||m<0?"Ongeldige marge":money(c/(1-m/100));
+const c=Number(document.getElementById("priceCost").value)||0;
+const m=Number(document.getElementById("priceMargin").value)||0;
+
+document.getElementById("targetPrice").textContent=
+m>=100||m<0?"Ongeldige marge":money(c/(1-m/100));
 }
+
 function calculateStock(){
-const q=Number(document.getElementById("stockAmount").value)||0,p=Number(document.getElementById("stockPrice").value)||0;
+const q=Number(document.getElementById("stockAmount").value)||0;
+const p=Number(document.getElementById("stockPrice").value)||0;
+
 document.getElementById("stockTotal").textContent=money(q*p);
 }
 
 /* MODALS */
-document.querySelectorAll(".modal-bg").forEach(modal=>modal.addEventListener("click",event=>{if(event.target===modal)modal.classList.remove("open")}));
-document.addEventListener("keydown",event=>{if(event.key==="Escape")document.querySelectorAll(".modal-bg.open").forEach(modal=>modal.classList.remove("open"))});
+
+document.querySelectorAll(".modal-bg").forEach(modal=>{
+modal.addEventListener("click",event=>{
+if(event.target===modal)modal.classList.remove("open");
+});
+});
+
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape"){
+document.querySelectorAll(".modal-bg.open").forEach(modal=>{
+modal.classList.remove("open");
+});
+}
+});
 
 /* UITLOGGEN */
-document.getElementById("logout").addEventListener("click",async()=>{await db.auth.signOut();location.href="/login.html"});
-db.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT")location.href="/login.html"});
+
+document.getElementById("logout").addEventListener("click",async()=>{
+await db.auth.signOut();
+location.href="/login.html";
+});
+
+db.auth.onAuthStateChange(event=>{
+if(event==="SIGNED_OUT")location.href="/login.html";
+});
 
 /* START */
-init().catch(error=>{console.error(error);document.getElementById("loading").textContent="Er is een probleem opgetreden: "+error.message});
+
+init().catch(error=>{
+console.error(error);
+document.getElementById("loading").textContent=
+"Er is een probleem opgetreden: "+error.message;
+});
 </script>
 </body>
 </html>
