@@ -1,1 +1,236 @@
 
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optivio | Beheer</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f4f6fa;color:#172033;font-family:Arial,sans-serif}
+    header{background:#111c32;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center}
+    header strong{font-size:23px;letter-spacing:1px}
+    main{max-width:1050px;margin:40px auto;padding:0 20px}
+    h1{font-size:29px;margin-bottom:8px}
+    .muted{color:#718096}
+    .card{background:white;border:1px solid #e5e9f0;border-radius:14px;padding:24px;margin-top:22px;box-shadow:0 4px 18px #17203308}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    label{display:block;font-weight:600;margin:15px 0 7px}
+    input{width:100%;padding:13px;border:1px solid #d8deea;border-radius:8px;font-size:15px}
+    button{border:0;border-radius:8px;padding:13px 18px;background:#315ee7;color:white;font-weight:700;cursor:pointer}
+    button:hover{background:#244bc1}
+    button:disabled{opacity:.5;cursor:not-allowed}
+    .secondary{background:#e9eefb;color:#244bc1}
+    .stat{font-size:30px;font-weight:700;margin-top:10px}
+    .hidden{display:none!important}
+    #message{margin-top:15px;padding:12px;border-radius:8px;background:#edf2ff;white-space:pre-wrap}
+    .company{padding:14px 0;border-bottom:1px solid #edf0f5}
+    footer{text-align:center;color:#8792a5;padding:35px}
+  </style>
+</head>
+<body>
+<header>
+  <strong>OPTIVIO</strong>
+  <span>Platformbeheer</span>
+</header>
+
+<main>
+  <section id="login" class="card">
+    <h1>Beheerderstoegang</h1>
+    <p class="muted">Log in met je bestaande Optivio-account.</p>
+    <label>E-mailadres</label>
+    <input id="email" type="email" autocomplete="username">
+    <label>Wachtwoord</label>
+    <input id="password" type="password" autocomplete="current-password">
+    <br><br>
+    <button id="loginBtn" onclick="login()">Inloggen</button>
+    <div id="loginMessage"></div>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <h1>Beheerdersdashboard</h1>
+    <p class="muted">Beheer hier de bedrijven die Optivio gebruiken.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="muted">Bedrijven</div>
+        <div class="stat" id="companyCount">—</div>
+      </div>
+      <div class="card">
+        <div class="muted">Platformstatus</div>
+        <div class="stat" style="font-size:20px">Verbonden</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Nieuw bedrijf toevoegen</h2>
+      <p class="muted">Maak een bedrijfsomgeving aan en nodig de eigenaar uit.</p>
+      <label>Bedrijfsnaam</label>
+      <input id="companyName" placeholder="Bijvoorbeeld: Jansen BV">
+      <label>E-mailadres eigenaar</label>
+      <input id="ownerEmail" type="email" placeholder="eigenaar@bedrijf.nl">
+      <br><br>
+      <button id="createBtn" onclick="createCompany()">Bedrijf aanmaken</button>
+    </div>
+
+    <div class="card">
+      <h2>Bedrijvenoverzicht</h2>
+      <div id="companies">Wordt geladen...</div>
+      <br>
+      <button class="secondary" onclick="loadCompanies()">Vernieuwen</button>
+    </div>
+
+    <div class="card">
+      <button class="secondary" onclick="logout()">Uitloggen</button>
+    </div>
+  </section>
+
+  <div id="message" class="hidden"></div>
+</main>
+
+<footer>Optivio Platformbeheer</footer>
+
+<script>
+const SUPABASE_URL = "https://vcgcowklqvfektlyzmia.supabase.co";
+const SUPABASE_KEY = "sb_publishable_6LEmGg5LMjgNoHHJDYmzfg_vzKf13Ry";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+function showMessage(text) {
+  const box = document.getElementById("message");
+  box.textContent = text;
+  box.classList.remove("hidden");
+}
+
+async function login() {
+  const button = document.getElementById("loginBtn");
+  button.disabled = true;
+  document.getElementById("loginMessage").textContent = "Bezig met inloggen...";
+
+  const {error} = await db.auth.signInWithPassword({
+    email: document.getElementById("email").value.trim(),
+    password: document.getElementById("password").value
+  });
+
+  button.disabled = false;
+
+  if (error) {
+    document.getElementById("loginMessage").textContent = error.message;
+    return;
+  }
+
+  await checkAccess();
+}
+
+async function checkAccess() {
+  const {data:{session}} = await db.auth.getSession();
+
+  if (!session) {
+    document.getElementById("login").classList.remove("hidden");
+    document.getElementById("dashboard").classList.add("hidden");
+    return;
+  }
+
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  await loadCompanies();
+}
+
+async function adminRequest(action, payload = {}) {
+  const {data:{session}} = await db.auth.getSession();
+  if (!session) throw new Error("Je bent niet ingelogd.");
+
+  const response = await fetch(
+    SUPABASE_URL + "/functions/v1/optivio-admin",
+    {
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer " + session.access_token,
+        "apikey":SUPABASE_KEY
+      },
+      body:JSON.stringify({action,...payload})
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.error || "Er ging iets mis.");
+  }
+
+  return result;
+}
+
+async function loadCompanies() {
+  const box = document.getElementById("companies");
+  box.textContent = "Bedrijven laden...";
+
+  try {
+    const result = await adminRequest("list");
+    const companies = result.companies || [];
+
+    document.getElementById("companyCount").textContent = companies.length;
+    box.replaceChildren();
+
+    if (!companies.length) {
+      box.textContent = "Er zijn nog geen bedrijven.";
+      return;
+    }
+
+    companies.forEach(company => {
+      const row = document.createElement("div");
+      row.className = "company";
+      row.textContent = company.name;
+      box.appendChild(row);
+    });
+  } catch (error) {
+    box.textContent = error.message;
+  }
+}
+
+async function createCompany() {
+  const name = document.getElementById("companyName").value.trim();
+  const email = document.getElementById("ownerEmail").value.trim();
+  const button = document.getElementById("createBtn");
+
+  if (!name || !email) {
+    showMessage("Vul de bedrijfsnaam en het e-mailadres in.");
+    return;
+  }
+
+  button.disabled = true;
+
+  try {
+    const result = await adminRequest("create", {
+      name,
+      ownerEmail:email
+    });
+
+    showMessage(result.message || "Bedrijf aangemaakt.");
+    document.getElementById("companyName").value = "";
+    document.getElementById("ownerEmail").value = "";
+    await loadCompanies();
+  } catch (error) {
+    showMessage(error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function logout() {
+  await db.auth.signOut();
+  location.reload();
+}
+
+db.auth.onAuthStateChange(() => {
+  checkAccess();
+});
+
+checkAccess();
+</script>
+</body>
+</html>
+
