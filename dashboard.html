@@ -4,16 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Optivio | Bedrijfsbeheer</title>
+<title>Bedrijfsbeheer</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
---bg:#f5f7fb;--surface:#fff;--sidebar:#111c2e;--sidebar-hover:#1e2b42;
---primary:#3157d5;--primary-hover:#2444b5;--primary-soft:#edf1ff;
---text:#172338;--muted:#7b8495;--border:#e7ebf2;
---green:#16865f;--green-soft:#e8f6ef;--red:#c94c58;--red-soft:#fff0f1;
---orange:#b87923;--orange-soft:#fff5e7;--shadow:0 4px 18px rgba(17,28,46,.05);
---radius:13px
+--bg:#f4f7fa;--surface:#fff;--sidebar:#142c40;--sidebar-hover:#24445d;
+--primary:#087da5;--primary-hover:#066786;--primary-soft:#e5f3f8;
+--text:#192d3b;--muted:#71818d;--border:#dfe8ed;
+--green:#23805d;--green-soft:#e8f4ed;--red:#c94c58;--red-soft:#fff0f1;
+--orange:#b87923;--orange-soft:#fff5e7;--shadow:0 4px 18px rgba(20,44,64,.06);
+--radius:11px
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:14px}
@@ -21,23 +21,23 @@ button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .layout{display:flex;min-height:100vh}
 .sidebar{width:250px;background:var(--sidebar);color:#fff;padding:25px 16px 18px;display:flex;flex-direction:column;flex-shrink:0}
-.logo{font-size:24px;font-weight:800;letter-spacing:2px;padding:5px 13px 30px}
-.logo span{color:#8ba8ff}
+.logo{font-size:21px;font-weight:800;letter-spacing:1.5px;padding:5px 13px 30px}
+.logo span{color:#49b6d2}
 .nav-label{color:#8290a8;font-size:10px;font-weight:700;letter-spacing:1.5px;margin:18px 13px 10px}
 .nav{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:9px;color:#c0cad9;text-decoration:none;font-size:13px;margin:3px 0;cursor:pointer;transition:.15s}
 .nav:hover,.nav.active{background:var(--sidebar-hover);color:#fff}
-.nav.active{box-shadow:inset 3px 0 #8ba8ff}
+.nav.active{box-shadow:inset 3px 0 #49b6d2}
 .sidebar-bottom{margin-top:auto;border-top:1px solid #30405a;padding-top:17px}
 .user-mini{display:flex;align-items:center;gap:10px;padding:10px;min-width:0}
 .user-mini strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;max-width:145px}
 .user-mini small{display:block;color:#a5b2c7;margin-top:4px;font-size:11px}
-.avatar{width:37px;height:37px;border-radius:11px;background:#3157d5;display:grid;place-items:center;font-weight:750;flex-shrink:0}
+.avatar{width:37px;height:37px;border-radius:11px;background:#087da5;display:grid;place-items:center;font-weight:750;flex-shrink:0}
 .logout-link{color:#c0cad9}
 .main{flex:1;min-width:0}
-.topbar{height:70px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 34px}
+.topbar{min-height:70px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:12px 34px;gap:12px}
 .topbar-brand{font-size:14px;font-weight:750}
 .topbar-brand span{color:var(--muted);font-weight:400;margin-left:7px}
-.top-right{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:12px}
+.top-right{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:12px;flex-wrap:wrap}
 .connection{display:flex;align-items:center;gap:7px}
 .status-dot{width:7px;height:7px;background:#20a575;border-radius:50%}
 .content{padding:32px 36px;max-width:1550px;margin:auto}
@@ -63,7 +63,7 @@ h1{font-size:25px;margin:0 0 7px;letter-spacing:-.7px;font-weight:750}
 .card-sub{font-size:11px;color:var(--muted);line-height:1.6}
 .chart{height:190px;display:flex;align-items:end;gap:12px;padding:20px 5px 0}
 .bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px;min-width:0}
-.bar{width:100%;max-width:42px;background:#d5def8;border-radius:6px 6px 2px 2px;min-height:4px}
+.bar{width:100%;max-width:42px;background:#d5e8ef;border-radius:6px 6px 2px 2px;min-height:4px}
 .bar.highlight{background:var(--primary)}
 .bar-label{font-size:10px;color:var(--muted);overflow:hidden;max-width:100%;white-space:nowrap}
 .alert-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--border);font-size:12px;gap:10px}
@@ -74,10 +74,10 @@ h1{font-size:25px;margin:0 0 7px;letter-spacing:-.7px;font-weight:750}
 .table-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 .table-head{padding:19px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .tools{display:flex;gap:9px;flex-wrap:wrap}
-.search{border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12px;min-width:210px;outline:none;background:var(--surface);color:var(--text)}
-.search:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(49,87,213,.10)}
+.search{border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12px;min-width:190px;outline:none;background:var(--surface);color:var(--text)}
+.search:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(8,125,165,.10)}
 table{width:100%;border-collapse:collapse;text-align:left}
-th{font-size:10px;color:var(--muted);font-weight:700;background:#f6f8fc;padding:13px 17px;white-space:nowrap}
+th{font-size:10px;color:var(--muted);font-weight:700;background:#f1f6f8;padding:13px 17px;white-space:nowrap}
 td{padding:14px 17px;border-top:1px solid var(--border);font-size:12px;white-space:nowrap}
 .product-name{font-weight:700}
 .product-sku{font-size:10px;color:var(--muted);margin-top:4px}
@@ -94,12 +94,12 @@ td{padding:14px 17px;border-top:1px solid var(--border);font-size:12px;white-spa
 .result{background:var(--primary-soft);border-radius:9px;padding:14px 15px;margin-top:12px}
 .result small{color:var(--muted);font-size:11px}
 .result strong{display:block;font-size:22px;margin-top:5px;color:var(--primary)}
-.notice{padding:14px 16px;border-radius:9px;background:var(--primary-soft);color:#3152a5;font-size:12px;margin-bottom:18px}
+.notice{padding:14px 16px;border-radius:9px;background:var(--primary-soft);color:#17617a;font-size:12px;margin-bottom:18px}
 .account-grid{display:grid;grid-template-columns:minmax(0,700px);gap:18px}
 .account-card{max-width:850px}
 .account-description{color:var(--muted);font-size:12px;line-height:1.8;margin-top:17px}
 .integration-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.integration-icon{width:42px;height:42px;border-radius:11px;background:#edf1ff;display:grid;place-items:center;font-size:20px}
+.integration-icon{width:42px;height:42px;border-radius:11px;background:#e5f3f8;display:grid;place-items:center;font-size:20px}
 .integration-status{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 0 16px}
 .email-item{padding:14px 0;border-bottom:1px solid var(--border)}
 .email-item:last-child{border-bottom:0}
@@ -122,7 +122,7 @@ td{padding:14px 17px;border-top:1px solid var(--border);font-size:12px;white-spa
 .widget-option{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border);font-size:13px;gap:12px}
 .widget-option:last-child{border-bottom:0}
 .widget-option input{width:18px;height:18px;accent-color:var(--primary)}
-.toast{position:fixed;bottom:22px;right:22px;background:#111c2e;color:white;padding:14px 18px;border-radius:9px;font-size:12px;display:none;z-index:10;box-shadow:0 8px 25px #0002;max-width:90vw}
+.toast{position:fixed;bottom:22px;right:22px;background:#142c40;color:white;padding:14px 18px;border-radius:9px;font-size:12px;display:none;z-index:10;box-shadow:0 8px 25px #0002;max-width:90vw}
 .loading{padding:60px;text-align:center;color:var(--muted)}
 .workflow-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}
 .workflow-summary .card{padding:16px}
@@ -146,22 +146,22 @@ td{padding:14px 17px;border-top:1px solid var(--border);font-size:12px;white-spa
 .planning-meta{font-size:11px;color:var(--muted);margin-top:4px;white-space:normal}
 .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .detail-grid .full{grid-column:1/-1}
-body.dark-theme{--bg:#101827;--surface:#1b273b;--sidebar:#0b1424;--text:#edf2fc;--muted:#9eabc0;--border:#34415a;--primary-soft:#26385f;--green-soft:#173e35;--red-soft:#462b35;--orange-soft:#49391f;--shadow:0 4px 18px rgba(0,0,0,.12)}
+body.dark-theme{--bg:#101a24;--surface:#1b2a38;--sidebar:#0b1823;--text:#edf5f8;--muted:#a0b2bd;--border:#354a57;--primary-soft:#203e4b;--green-soft:#173e35;--red-soft:#462b35;--orange-soft:#49391f;--shadow:0 4px 18px rgba(0,0,0,.15)}
 body.dark-theme .topbar,body.dark-theme .card,body.dark-theme .table-card,body.dark-theme .modal{background:var(--surface)}
-body.dark-theme th{background:#24324a}
+body.dark-theme th{background:#243746}
 body.dark-theme .secondary,body.dark-theme .small-btn{background:var(--surface);color:var(--text);border-color:var(--border)}
-body.dark-theme .search,body.dark-theme .field input,body.dark-theme .field select,body.dark-theme .field textarea{background:#142036;color:var(--text);border-color:var(--border)}
-body.dark-theme .notice{background:#26385f;color:#cbd8ff}
-body.dark-theme .bar{background:#465b85}
-body.dark-theme .bar.highlight{background:#7896f5}
-body.dark-theme .integration-icon{background:#26385f}
+body.dark-theme .search,body.dark-theme .field input,body.dark-theme .field select,body.dark-theme .field textarea{background:#142633;color:var(--text);border-color:var(--border)}
+body.dark-theme .notice{background:#203e4b;color:#c5e8f1}
+body.dark-theme .bar{background:#466b7b}
+body.dark-theme .bar.highlight{background:#55b9d4}
+body.dark-theme .integration-icon{background:#203e4b}
 @media(max-width:1100px){.stats,.workflow-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-main{grid-template-columns:1fr}.calc-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:850px){.document-task-grid{grid-template-columns:1fr}.task-card{align-items:flex-start;flex-direction:column}.task-card-actions{justify-content:flex-start}}
 @media(max-width:700px){
-.sidebar{width:65px;padding:20px 8px}.logo{font-size:0;padding:10px 8px 30px}.logo:after{content:"O";font-size:23px;color:#8ba8ff}
+.sidebar{width:65px;padding:20px 8px}.logo{font-size:0;padding:10px 8px 30px}.logo:after{content:"H";font-size:23px;color:#49b6d2}
 .nav{justify-content:center;padding:13px 5px;font-size:0}.nav-label{font-size:0;margin:10px}
 .sidebar-bottom .user-mini{justify-content:center;padding:5px}.sidebar-bottom .user-mini div:last-child{display:none}
-.topbar{padding:0 15px;height:60px}.top-right{gap:9px;font-size:10px}
+.topbar{padding:10px 12px;min-height:60px}.top-right{gap:9px;font-size:10px}
 .content{padding:22px 14px}.page-head{align-items:flex-start;flex-direction:column}
 .stats,.workflow-summary{gap:9px}.card{padding:15px}.stat-value{font-size:22px}
 .calc-grid{grid-template-columns:1fr}.search{min-width:140px;width:100%}
@@ -173,7 +173,7 @@ body.dark-theme .integration-icon{background:#26385f}
 <body>
 <div class="layout">
 <aside class="sidebar">
-<div class="logo">OPTI<span>VIO</span></div>
+<div class="logo" id="companyLogo">HARTMAN</div>
 <div class="nav-label">WERKOMGEVING</div>
 <a class="nav active" data-page="overview">▦ &nbsp; Dashboard</a>
 <a class="nav" data-page="requests">✉ &nbsp; Nieuwe aanvragen</a>
@@ -190,7 +190,14 @@ body.dark-theme .integration-icon{background:#26385f}
 </div>
 </aside>
 <main class="main">
-<header class="topbar"><div class="topbar-brand">Optivio <span>/ Bedrijfsomgeving</span></div><div class="top-right"><span class="connection"><i class="status-dot"></i> Verbonden</span><span id="today"></span></div></header>
+<header class="topbar">
+<div class="topbar-brand" id="topbarBrand">Bedrijfsbeheer</div>
+<div class="top-right">
+<select id="companySelect" class="search" aria-label="Bedrijf kiezen" style="display:none;min-width:180px"></select>
+<span class="connection"><i class="status-dot"></i> Verbonden</span>
+<span id="today"></span>
+</div>
+</header>
 <div class="content">
 <div id="loading" class="loading">Je bedrijfsomgeving wordt geladen...</div>
 <div id="app" style="display:none">
@@ -263,19 +270,18 @@ body.dark-theme .integration-icon{background:#26385f}
 <section class="page" id="page-account">
 <div class="page-head"><div><h1>Account en rechten</h1><div class="subtitle">Beheer jouw account en bedrijfsverbindingen.</div></div></div>
 <div class="account-grid">
-<div class="card account-card"><div class="card-title">Accountgegevens</div><div class="alert-row"><span>E-mailadres</span><strong id="accountEmail"></strong></div><div class="alert-row"><span>Gebruikersrol</span><strong id="accountRole"></strong></div><div class="alert-row"><span>Bedrijfs-ID</span><strong id="accountCompany" style="font-size:10px"></strong></div><div class="alert-row"><span>Toegang</span><span class="pill">Beveiligd</span></div><p class="account-description">Je rechten worden gecontroleerd via Supabase. Medewerkers hebben alleen leesrechten. Beheerders en eigenaren kunnen gegevens beheren volgens hun accountrechten.</p></div>
-<div class="card account-card"><div class="integration-header"><div class="integration-icon">✉</div><div><div class="card-title">Gmail koppelen</div><div class="card-sub">E-mailverbinding voor jouw bedrijf</div></div></div><p class="card-sub" style="line-height:1.8">Koppel de Gmail-inbox van jouw bedrijf aan Optivio. Optivio heeft momenteel alleen-lezen toegang.</p><div class="integration-status" id="gmailConnectStatus">Gmail-status wordt gecontroleerd...</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary manager-only" id="gmailConnectButton" onclick="connectGmail()">Gmail koppelen</button><button class="btn secondary manager-only" id="gmailSyncButton" onclick="syncGmail()">Inbox synchroniseren</button><button class="btn secondary" onclick="loadGmailStatus()">Status vernieuwen</button></div><p class="account-description">Synchroniseren haalt e-mails op via de beveiligde Optivio-serverfunctie. Je geheime toegangstokens worden niet in het dashboard opgeslagen.</p></div>
-<div class="card account-card"><div class="table-head" style="padding:0 0 15px"><div><div class="card-title">Gmail-inbox</div><div class="card-sub">E-mails die Optivio heeft opgehaald voor dit bedrijf.</div></div><button class="btn secondary" onclick="loadCompanyEmails()">E-mails vernieuwen</button></div><div id="emailList"><div class="empty">E-mails worden geladen...</div></div></div>
+<div class="card account-card"><div class="card-title">Accountgegevens</div><div class="alert-row"><span>E-mailadres</span><strong id="accountEmail"></strong></div><div class="alert-row"><span>Gebruikersrol</span><strong id="accountRole"></strong></div><div class="alert-row"><span>Bedrijf</span><strong id="accountCompany" style="font-size:12px"></strong></div><div class="alert-row"><span>Toegang</span><span class="pill">Beveiligd</span></div><p class="account-description">Je rechten worden gecontroleerd via Supabase. Medewerkers hebben alleen leesrechten. Beheerders en eigenaren kunnen gegevens beheren volgens hun accountrechten.</p></div>
+<div class="card account-card"><div class="integration-header"><div class="integration-icon">✉</div><div><div class="card-title">Gmail koppelen</div><div class="card-sub">E-mailverbinding voor jouw bedrijf</div></div></div><p class="card-sub" id="gmailIntro" style="line-height:1.8"></p><div class="integration-status" id="gmailConnectStatus">Gmail-status wordt gecontroleerd...</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary manager-only" id="gmailConnectButton" onclick="connectGmail()">Gmail koppelen</button><button class="btn secondary manager-only" id="gmailSyncButton" onclick="syncGmail()">Inbox synchroniseren</button><button class="btn secondary" onclick="loadGmailStatus()">Status vernieuwen</button></div><p class="account-description" id="gmailSyncCopy"></p></div>
+<div class="card account-card"><div class="table-head" style="padding:0 0 15px"><div><div class="card-title">Gmail-inbox</div><div class="card-sub" id="gmailInboxCopy"></div></div><button class="btn secondary" onclick="loadCompanyEmails()">E-mails vernieuwen</button></div><div id="emailList"><div class="empty">E-mails worden geladen...</div></div></div>
 </div>
 </section>
 </div></div></main></div>
 
-<!-- PRODUCTMODAL -->
 <div class="modal-bg" id="productModal"><div class="modal">
 <h2 id="modalTitle">Product toevoegen</h2><div class="card-sub">Vul de productgegevens in.</div><input type="hidden" id="editId">
 <div class="field"><label>Productnaam *</label><input id="pName" placeholder="Bijvoorbeeld: Laptop Pro"></div>
 <div class="field"><label>Artikelnummer / SKU</label><input id="pSku" placeholder="Bijvoorbeeld: LAP-001"></div>
-<div class="field"><label>Categorie</label><input id="pCategory" placeholder="Bijvoorbeeld: Elektronica"></div>
+<div class="field"><label>Categorie</label><input id="pCategory" placeholder="Bijvoorbeeld: Installatiemateriaal"></div>
 <div class="field"><label>Aantal op voorraad *</label><input type="number" min="0" id="pQuantity" value="0"></div>
 <div class="field"><label>Minimumvoorraad</label><input type="number" min="0" id="pMinimum" value="5"></div>
 <div class="field"><label>Inkoopprijs per stuk (€)</label><input type="number" min="0" step=".01" id="pCost" value="0"></div>
@@ -283,7 +289,6 @@ body.dark-theme .integration-icon{background:#26385f}
 <div class="modal-actions"><button class="btn secondary" onclick="closeProduct()">Annuleren</button><button class="btn primary" id="saveProductButton" onclick="saveProduct()">Opslaan</button></div>
 </div></div>
 
-<!-- KLUSMODAL -->
 <div class="modal-bg" id="taskModal"><div class="modal">
 <h2 id="taskModalTitle">Klus beheren</h2><div class="card-sub" id="taskModalSubtitle">Bekijk en wijzig de gegevens van deze klus.</div>
 <input type="hidden" id="taskEditId">
@@ -333,6 +338,7 @@ const SUPABASE_KEY="sb_publishable_6LEmGg5LMjgNoHHJDYmzfg_vzKf13Ry";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null,companyId=null,userRole=null,products=[],companyDocuments=[],companyTasks=[];
+let companyMemberships=[],currentCompanyName="",companySwitching=false;
 const DEFAULT_PREFERENCES={theme:"light",widgets:{products:true,value:true,units:true,low:true,chart:true,alerts:true,recent:true}};
 let dashboardPreferences=JSON.parse(JSON.stringify(DEFAULT_PREFERENCES));
 
@@ -392,6 +398,67 @@ dashboardPreferences=preferences;applyDashboardSettings();closeDashboardSettings
 finally{button.disabled=false;button.textContent="Instellingen opslaan"}
 }
 
+function setupCompanySelector(){
+const select=document.getElementById("companySelect");
+select.innerHTML=companyMemberships.map(m=>`<option value="${escapeHtml(m.company_id)}">${escapeHtml(m.company_name)}</option>`).join("");
+select.value=companyId;
+select.style.display=companyMemberships.length>1?"":"none";
+}
+function updateCompanyBranding(){
+const hartman=currentCompanyName.toLowerCase().includes("hartman");
+document.body.classList.toggle("hartman-theme",hartman);
+document.getElementById("companyLogo").innerHTML=hartman?"HARTMAN":'OPTI<span>VIO</span>';
+document.getElementById("topbarBrand").innerHTML=hartman?'Hartman <span>/ Bedrijfsbeheer</span>':'Optivio <span>/ Bedrijfsomgeving</span>';
+document.title=hartman?"Hartman | Bedrijfsbeheer":"Optivio | Bedrijfsbeheer";
+document.getElementById("gmailIntro").textContent=hartman
+?"Koppel de Gmail-inbox van Hartman. De verbinding heeft alleen-lezen toegang."
+:"Koppel de Gmail-inbox van jouw bedrijf aan Optivio. Optivio heeft momenteel alleen-lezen toegang.";
+document.getElementById("gmailSyncCopy").textContent=hartman
+?"Synchroniseren haalt e-mails op via de beveiligde bedrijfsserverfunctie. Je geheime toegangstokens worden niet in het dashboard opgeslagen."
+:"Synchroniseren haalt e-mails op via de beveiligde Optivio-serverfunctie. Je geheime toegangstokens worden niet in het dashboard opgeslagen.";
+document.getElementById("gmailInboxCopy").textContent=hartman
+?"E-mails die voor Hartman zijn opgehaald."
+:"E-mails die Optivio heeft opgehaald voor dit bedrijf.";
+}
+function updateAccountDetails(){
+document.getElementById("userRole").textContent=roleName(userRole);
+document.getElementById("accountRole").textContent=roleName(userRole);
+document.getElementById("accountCompany").textContent=currentCompanyName;
+document.querySelectorAll(".manager-only").forEach(el=>el.style.display=canManage()?"":"none");
+document.getElementById("permissionNotice").style.display=canManage()?"none":"block";
+}
+async function loadCompanyEnvironment(){
+await loadDashboardSettings();
+await loadProducts();
+await loadGmailStatus();
+await loadCompanyEmails();
+await loadCompanyDocuments();
+await loadCompanyTasks();
+}
+async function switchCompany(newCompanyId){
+if(companySwitching||!newCompanyId||newCompanyId===companyId)return;
+const membership=companyMemberships.find(m=>m.company_id===newCompanyId);
+if(!membership){toast("Je hebt geen toegang tot deze bedrijfsomgeving.");setupCompanySelector();return;}
+const oldCompanyId=companyId,oldRole=userRole,oldName=currentCompanyName;
+companySwitching=true;
+const select=document.getElementById("companySelect");select.disabled=true;
+try{
+companyId=membership.company_id;userRole=membership.role;currentCompanyName=membership.company_name;
+products=[];companyDocuments=[];companyTasks=[];
+updateCompanyBranding();updateAccountDetails();
+await loadCompanyEnvironment();
+showPage("overview");
+toast("Bedrijfsomgeving geopend: "+currentCompanyName);
+}catch(error){
+console.error(error);
+companyId=oldCompanyId;userRole=oldRole;currentCompanyName=oldName;
+updateCompanyBranding();updateAccountDetails();setupCompanySelector();
+try{await loadCompanyEnvironment()}catch(reloadError){console.error(reloadError)}
+toast("Bedrijf wisselen mislukt: "+error.message);
+}finally{companySwitching=false;select.disabled=false;}
+}
+document.getElementById("companySelect").addEventListener("change",event=>switchCompany(event.target.value));
+
 async function init(){
 if(!window.supabase)throw new Error("Supabase kon niet worden geladen.");
 const {data:{session},error}=await db.auth.getSession();if(error)throw error;
@@ -400,22 +467,19 @@ currentUser=session.user;
 const {data:members,error:memberError}=await db.from("company_members").select("company_id,role").eq("user_id",currentUser.id);
 if(memberError)throw memberError;
 if(!members?.length){document.getElementById("loading").textContent="Geen bedrijfsaccount gekoppeld.";return}
-if(members.length>1){document.getElementById("loading").textContent="Dit account is aan meerdere bedrijven gekoppeld. De bedrijfskeuze moet eerst worden ingesteld.";return}
-companyId=members[0].company_id;userRole=members[0].role;
+const ids=members.map(m=>m.company_id);
+const {data:companies,error:companyError}=await db.from("companies").select("id,name").in("id",ids);
+if(companyError)throw companyError;
+companyMemberships=members.map(m=>{const company=companies.find(c=>c.id===m.company_id);return {company_id:m.company_id,role:m.role,company_name:company?.name||"Bedrijf"};});
+if(!companyMemberships.length)throw new Error("Geen bedrijfsomgevingen gevonden.");
+const initial=companyMemberships.find(m=>m.company_name.toLowerCase().includes("jansen"))||companyMemberships[0];
+companyId=initial.company_id;userRole=initial.role;currentCompanyName=initial.company_name;
 document.getElementById("userName").textContent=(currentUser.email||"Gebruiker").split("@")[0];
-document.getElementById("userRole").textContent=roleName(userRole);
 document.getElementById("avatar").textContent=(currentUser.email||"O")[0].toUpperCase();
 document.getElementById("accountEmail").textContent=currentUser.email||"";
-document.getElementById("accountRole").textContent=roleName(userRole);
-document.getElementById("accountCompany").textContent=companyId;
 document.getElementById("today").textContent=new Date().toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric"});
-if(!canManage()){document.querySelectorAll(".manager-only").forEach(el=>el.style.display="none");document.getElementById("permissionNotice").style.display="block"}
-await loadDashboardSettings();
-await loadProducts();
-await loadGmailStatus();
-await loadCompanyEmails();
-await loadCompanyDocuments();
-await loadCompanyTasks();
+setupCompanySelector();updateCompanyBranding();updateAccountDetails();
+await loadCompanyEnvironment();
 document.getElementById("loading").style.display="none";
 document.getElementById("app").style.display="block";
 calculate();calculatePrice();calculateStock();
@@ -436,8 +500,8 @@ else{el.textContent="Nog geen Gmail-account gekoppeld.";if(button)button.textCon
 async function connectGmail(){
 if(!canManage()){toast("Alleen een eigenaar of beheerder kan Gmail koppelen.");return}
 const button=document.getElementById("gmailConnectButton"),el=document.getElementById("gmailConnectStatus");
-const popup=window.open("about:blank","optivio-gmail");
-if(!popup){toast("Sta pop-ups toe voor Optivio en probeer opnieuw.");return}
+const popup=window.open("about:blank","company-gmail");
+if(!popup){toast("Sta pop-ups toe voor deze website en probeer opnieuw.");return}
 button.disabled=true;button.textContent="Verbinden...";
 try{
 const {data:{session},error}=await db.auth.getSession();if(error)throw error;if(!session)throw new Error("Je bent niet ingelogd.");
@@ -613,7 +677,7 @@ const actual=document.getElementById("tActual").value;
 const start=document.getElementById("tStart").value;
 const end=document.getElementById("tEnd").value;
 if(price!==""&&(!Number.isFinite(Number(price))||Number(price)<0)){toast("Vul een geldige prijs in.");return}
-if(estimated!==""&&Number(estimated)<0||actual!==""&&Number(actual)<0){toast("Uren kunnen niet negatief zijn.");return}
+if((estimated!==""&&Number(estimated)<0)||(actual!==""&&Number(actual)<0)){toast("Uren kunnen niet negatief zijn.");return}
 if(start&&end&&new Date(end)<=new Date(start)){toast("De eindtijd moet na de starttijd liggen.");return}
 const updates={
 customer_response:document.getElementById("tResponse").value.trim()||null,
@@ -734,8 +798,9 @@ function exportCSV(){
 const rows=[["Product","Artikelnummer","Categorie","Aantal","Minimum","Inkoopprijs","Verkoopprijs","Voorraadwaarde"]];
 products.forEach(p=>rows.push([p.name,p.sku,p.category,p.quantity,p.minimum,p.cost_price,p.sell_price,(Number(p.quantity)*Number(p.cost_price)).toFixed(2)]));
 const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\n");
+const safeName=(currentCompanyName||"bedrijf").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
-a.href=url;a.download="optivio-voorraad.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("CSV-bestand gedownload.");
+a.href=url;a.download=safeName+"-voorraad.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("CSV-bestand gedownload.");
 }
 
 /* REKENTOOLS */
