@@ -2,147 +2,150 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101a30">
-  <title>Optivio | Platformbeheer</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    :root {
-      --navy:#101a30;
-      --blue:#4169e1;
-      --bg:#f4f6fb;
-      --text:#19243a;
-      --muted:#758198;
-      --border:#e7eaf1;
-      --white:#fff;
-      --green:#16865b;
-      --red:#c43d4d;
-    }
-    * {box-sizing:border-box}
-    body {
-      margin:0;
-      background:var(--bg);
-      color:var(--text);
-      font-family:Inter,Arial,sans-serif;
-    }
-    button,input {font:inherit}
-    button {cursor:pointer}
-    .hidden {display:none!important}
-    header {
-      height:72px;
-      background:var(--navy);
-      color:white;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding:0 6%;
-    }
-    .logo {font-size:23px;font-weight:800;letter-spacing:2px}
-    .top-label {font-size:13px;color:#c5cee0}
-    main {max-width:1120px;margin:42px auto;padding:0 22px}
-    h1 {font-size:30px;margin:0 0 8px}
-    h2 {font-size:19px;margin:0 0 10px}
-    .muted {color:var(--muted);line-height:1.6}
-    .card {
-      background:white;
-      border:1px solid var(--border);
-      border-radius:15px;
-      padding:25px;
-      margin-top:22px;
-      box-shadow:0 5px 22px #19243a08;
-    }
-    .login-card {max-width:440px;margin:75px auto}
-    label {display:block;font-size:13px;font-weight:700;margin:17px 0 7px}
-    input {
-      width:100%;
-      padding:14px;
-      border:1px solid #dce1eb;
-      border-radius:9px;
-      outline:none;
-      background:white;
-    }
-    input:focus {border-color:var(--blue);box-shadow:0 0 0 3px #4169e11c}
-    .btn {
-      border:0;
-      padding:13px 18px;
-      border-radius:9px;
-      font-weight:700;
-      background:var(--blue);
-      color:white;
-      transition:.15s;
-    }
-    .btn:hover {filter:brightness(.94)}
-    .btn:disabled {opacity:.55;cursor:not-allowed}
-    .btn-light {background:#edf1fb;color:#3457b5}
-    .btn-dark {background:var(--navy)}
-    .btn-full {width:100%;margin-top:20px}
-    .heading {
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:15px;
-      flex-wrap:wrap;
-    }
-    .grid {
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-      gap:17px;
-      margin-top:22px;
-    }
-    .stat-card {
-      background:white;
-      border:1px solid var(--border);
-      padding:22px;
-      border-radius:14px;
-    }
-    .stat-number {font-size:34px;font-weight:800;margin-top:12px}
-    .status {
-      display:inline-flex;
-      align-items:center;
-      gap:7px;
-      border-radius:30px;
-      padding:7px 11px;
-      font-size:12px;
-      font-weight:700;
-      background:#e9f7f0;
-      color:var(--green);
-    }
-    .dot {width:7px;height:7px;border-radius:50%;background:currentColor}
-    .company {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:15px;
-      padding:17px 0;
-      border-bottom:1px solid var(--border);
-    }
-    .company:last-child {border-bottom:0}
-    .company-name {font-weight:700}
-    .company-id {font-size:11px;color:var(--muted);margin-top:5px;word-break:break-all}
-    .notice {
-      padding:14px;
-      background:#edf2ff;
-      color:#304c91;
-      border-radius:9px;
-      font-size:13px;
-      line-height:1.6;
-      margin-top:17px;
-    }
-    .error {background:#fff0f1;color:#a52c3b}
-    .success {background:#eaf8f1;color:#14764e}
-    .empty {padding:24px 0;color:var(--muted);text-align:center}
-    footer {text-align:center;color:#929bad;padding:40px 15px;font-size:12px}
-    @media(max-width:600px) {
-      main {margin:25px auto}
-      .card {padding:19px}
-      h1 {font-size:25px}
-      .company {align-items:flex-start;flex-direction:column}
-    }
-  </style>
-</head>
-<body>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a30">
+<title>Optivio | Platformbeheer</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<style>
+:root{
+  --navy:#101a30;
+  --blue:#4169e1;
+  --bg:#f4f6fb;
+  --text:#19243a;
+  --muted:#758198;
+  --border:#e7eaf1;
+  --white:#fff;
+  --green:#16865b;
+  --red:#c43d4d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+header{
+  min-height:72px;background:var(--navy);color:white;
+  display:flex;align-items:center;justify-content:space-between;padding:0 6%;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:2px}
+.top-label{font-size:13px;color:#c5cee0}
+main{max-width:1120px;margin:42px auto;padding:0 22px}
+h1{font-size:30px;margin:0 0 8px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:0 0 8px}
+p{line-height:1.6}
+.muted{color:var(--muted);line-height:1.6}
+.card{
+  background:white;border:1px solid var(--border);border-radius:15px;
+  padding:25px;margin-top:22px;box-shadow:0 5px 22px #19243a08;
+}
+.login-card{max-width:440px;margin:75px auto}
+label{display:block;font-size:13px;font-weight:700;margin:17px 0 7px}
+input{
+  width:100%;padding:13px;border:1px solid #dce1eb;border-radius:9px;
+  outline:none;background:white;color:var(--text);
+}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4169e11c}
+input[type=color]{height:48px;padding:5px;cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue)}
+.btn{
+  border:0;padding:12px 17px;border-radius:9px;font-weight:700;
+  background:var(--blue);color:white;transition:.15s;
+}
+.btn:hover{filter:brightness(.94)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-light{background:#edf1fb;color:#3457b5}
+.btn-dark{background:var(--navy)}
+.btn-full{width:100%;margin-top:20px}
+.btn-small{padding:9px 12px;font-size:12px}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px;margin-top:22px}
+.stat-card{background:white;border:1px solid var(--border);padding:22px;border-radius:14px}
+.stat-number{font-size:34px;font-weight:800;margin-top:12px}
+.status{
+  display:inline-flex;align-items:center;gap:7px;border-radius:30px;
+  padding:7px 11px;font-size:12px;font-weight:700;background:#e9f7f0;color:var(--green)
+}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.company{
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+  padding:17px 0;border-bottom:1px solid var(--border);
+}
+.company:last-child{border-bottom:0}
+.company-name{font-weight:700}
+.company-id{font-size:11px;color:var(--muted);margin-top:5px;word-break:break-all}
+.company-actions{display:flex;gap:8px;flex-wrap:wrap}
+.notice{padding:14px;background:#edf2ff;color:#304c91;border-radius:9px;font-size:13px;line-height:1.6;margin-top:17px}
+.error{background:#fff0f1;color:#a52c3b}
+.success{background:#eaf8f1;color:#14764e}
+.empty{padding:24px 0;color:var(--muted);text-align:center}
+footer{text-align:center;color:#929bad;padding:40px 15px;font-size:12px}
+
+/* Personalisatie */
+.modal-backdrop{
+  position:fixed;inset:0;background:#101a30a8;z-index:20;
+  display:flex;align-items:center;justify-content:center;padding:18px;
+  overflow-y:auto;
+}
+.modal{
+  background:white;width:100%;max-width:850px;max-height:94vh;
+  overflow-y:auto;border-radius:18px;padding:26px;
+  box-shadow:0 20px 70px #0003;
+}
+.modal-header{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:15px;border-bottom:1px solid var(--border);padding-bottom:18px;
+}
+.close-btn{
+  border:0;background:#edf1fb;color:#3457b5;border-radius:9px;
+  padding:9px 13px;font-weight:700;
+}
+.settings-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px;
+}
+.field{min-width:0}
+.field label{margin-top:12px}
+.field input{margin-bottom:3px}
+.full{grid-column:1/-1}
+.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.feature{
+  display:flex;align-items:center;gap:10px;padding:13px;
+  background:#f6f8fc;border:1px solid var(--border);border-radius:10px;
+  font-size:13px;font-weight:600;
+}
+.preview{
+  border:1px solid var(--border);border-radius:13px;overflow:hidden;
+  margin-top:18px;background:#f6f8fc;
+}
+.preview-top{padding:15px 18px;color:white;font-weight:800;letter-spacing:1px}
+.preview-body{padding:18px}
+.preview-tile{background:white;border:1px solid var(--border);padding:13px;border-radius:9px;font-size:12px}
+.preview-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.modal-footer{
+  display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;
+  padding-top:20px;margin-top:20px;border-top:1px solid var(--border);
+}
+.logo-preview{
+  width:90px;height:65px;object-fit:contain;background:#f6f8fc;
+  border:1px solid var(--border);border-radius:9px;padding:6px;margin-top:10px;
+}
+@media(max-width:650px){
+  main{margin:25px auto}
+  .card{padding:19px}
+  h1{font-size:25px}
+  .company{align-items:flex-start;flex-direction:column}
+  .settings-grid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  .feature-list{grid-template-columns:1fr}
+  .preview-tiles{grid-template-columns:1fr 1fr}
+  .modal{padding:18px}
+}
+</style>
+</head>
+
+<body>
 <header>
   <div class="logo">OPTIVIO</div>
   <div class="top-label">Platformbeheer</div>
@@ -150,127 +153,187 @@
 
 <main>
 
-  <section id="loginScreen" class="card login-card">
-    <h1>Welkom terug</h1>
-    <p class="muted">Log in met jouw Optivio-beheerdersaccount.</p>
+<section id="loginScreen" class="card login-card">
+  <h1>Welkom terug</h1>
+  <p class="muted">Log in met jouw Optivio-beheerdersaccount.</p>
+  <form id="loginForm">
+    <label for="email">E-mailadres</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Wachtwoord</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="btn btn-full" id="loginButton" type="submit">Inloggen</button>
+  </form>
+  <div id="loginMessage" class="notice hidden"></div>
+</section>
 
-    <form id="loginForm">
-      <label for="email">E-mailadres</label>
-      <input id="email" type="email" autocomplete="username" required>
+<section id="dashboardScreen" class="hidden">
+  <div class="heading">
+    <div>
+      <h1>Beheerdersdashboard</h1>
+      <p class="muted">Beheer jouw Optivio-platform en aangesloten bedrijven.</p>
+    </div>
+    <button class="btn btn-light" id="logoutButton">Uitloggen</button>
+  </div>
 
-      <label for="password">Wachtwoord</label>
-      <input id="password" type="password" autocomplete="current-password" required>
+  <div class="grid">
+    <div class="stat-card">
+      <div class="muted">Aangesloten bedrijven</div>
+      <div class="stat-number" id="companyCount">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="muted">Platformstatus</div>
+      <div style="margin-top:14px"><span class="status"><span class="dot"></span>Verbonden</span></div>
+    </div>
+    <div class="stat-card">
+      <div class="muted">Beheerdersaccount</div>
+      <div style="font-weight:700;margin-top:13px;font-size:14px" id="adminEmail">—</div>
+    </div>
+  </div>
 
-      <button class="btn btn-full" id="loginButton" type="submit">
-        Inloggen
-      </button>
+  <section class="card">
+    <h2>Nieuw bedrijf toevoegen</h2>
+    <p class="muted">Maak een nieuwe bedrijfsomgeving aan en koppel de eigenaar.</p>
+    <form id="companyForm">
+      <label for="companyName">Bedrijfsnaam</label>
+      <input id="companyName" maxlength="120" placeholder="Bijvoorbeeld: Jansen BV" required>
+      <label for="ownerEmail">E-mailadres van de eigenaar</label>
+      <input id="ownerEmail" type="email" placeholder="eigenaar@bedrijf.nl" required>
+      <button class="btn btn-full" id="createButton" type="submit">+ Bedrijf aanmaken</button>
     </form>
-
-    <div id="loginMessage" class="notice hidden"></div>
+    <div id="createMessage" class="notice hidden"></div>
   </section>
 
-  <section id="dashboardScreen" class="hidden">
-
+  <section class="card">
     <div class="heading">
       <div>
-        <h1>Beheerdersdashboard</h1>
-        <p class="muted">Beheer jouw Optivio-platform en aangesloten bedrijven.</p>
+        <h2>Bedrijvenoverzicht</h2>
+        <p class="muted">Beheer en personaliseer iedere bedrijfsomgeving.</p>
       </div>
-      <button class="btn btn-light" id="logoutButton">Uitloggen</button>
+      <button class="btn btn-light" id="refreshButton">Vernieuwen</button>
     </div>
-
-    <div class="grid">
-      <div class="stat-card">
-        <div class="muted">Aangesloten bedrijven</div>
-        <div class="stat-number" id="companyCount">—</div>
-      </div>
-      <div class="stat-card">
-        <div class="muted">Platformstatus</div>
-        <div style="margin-top:14px">
-          <span class="status"><span class="dot"></span>Verbonden</span>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div class="muted">Beheerdersaccount</div>
-        <div style="font-weight:700;margin-top:13px;font-size:14px" id="adminEmail">—</div>
-      </div>
-    </div>
-
-    <section class="card">
-      <h2>Nieuw bedrijf toevoegen</h2>
-      <p class="muted">Maak een nieuwe bedrijfsomgeving aan en koppel de eigenaar.</p>
-
-      <form id="companyForm">
-        <label for="companyName">Bedrijfsnaam</label>
-        <input id="companyName" maxlength="120" placeholder="Bijvoorbeeld: Jansen BV" required>
-
-        <label for="ownerEmail">E-mailadres van de eigenaar</label>
-        <input id="ownerEmail" type="email" placeholder="eigenaar@bedrijf.nl" required>
-
-        <button class="btn btn-full" id="createButton" type="submit">
-          + Bedrijf aanmaken
-        </button>
-      </form>
-
-      <div id="createMessage" class="notice hidden"></div>
-    </section>
-
-    <section class="card">
-      <div class="heading">
-        <div>
-          <h2>Bedrijvenoverzicht</h2>
-          <p class="muted">Alle bedrijven binnen jouw Optivio-platform.</p>
-        </div>
-        <button class="btn btn-light" id="refreshButton">Vernieuwen</button>
-      </div>
-
-      <div id="companies">
-        <div class="empty">Bedrijven worden geladen...</div>
-      </div>
-    </section>
-
+    <div id="companies"><div class="empty">Bedrijven worden geladen...</div></div>
   </section>
+</section>
 
-  <section id="deniedScreen" class="card login-card hidden">
-    <h1>Geen toegang</h1>
-    <p class="muted">Dit beheerdersgedeelte is alleen beschikbaar voor de Optivio-platformbeheerder.</p>
-    <button class="btn btn-light btn-full" id="deniedLogoutButton">Uitloggen</button>
-  </section>
+<section id="deniedScreen" class="card login-card hidden">
+  <h1>Geen toegang</h1>
+  <p class="muted">Dit beheerdersgedeelte is alleen beschikbaar voor de Optivio-platformbeheerder.</p>
+  <button class="btn btn-light btn-full" id="deniedLogoutButton">Uitloggen</button>
+</section>
 
 </main>
+
+<!-- PERSONNALISATIEVENSTER -->
+<div id="settingsModal" class="modal-backdrop hidden">
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <div>
+        <h2 id="modalTitle">Bedrijf personaliseren</h2>
+        <p class="muted" id="modalCompanyName">Instellingen voor dit bedrijf.</p>
+      </div>
+      <button class="close-btn" id="closeModalButton" type="button">Sluiten ✕</button>
+    </div>
+
+    <form id="settingsForm">
+      <div class="settings-grid">
+        <div class="field full">
+          <h3>Bedrijfsidentiteit</h3>
+          <p class="muted">Bepaal hoe dit bedrijf Optivio te zien krijgt.</p>
+        </div>
+
+        <div class="field full">
+          <label for="logoUrl">Logo-URL</label>
+          <input id="logoUrl" type="url" placeholder="https://bedrijf.nl/logo.png">
+          <img id="logoPreview" class="logo-preview hidden" alt="Logo voorbeeld">
+          <p class="muted">Gebruik een directe HTTPS-link naar een logo-afbeelding.</p>
+        </div>
+
+        <div class="field">
+          <label for="primaryColor">Hoofdkleur</label>
+          <input id="primaryColor" type="color" value="#172554">
+        </div>
+
+        <div class="field">
+          <label for="accentColor">Accentkleur</label>
+          <input id="accentColor" type="color" value="#3B82F6">
+        </div>
+
+        <div class="field full">
+          <label for="welcomeMessage">Welkomstbericht</label>
+          <input id="welcomeMessage" maxlength="500" placeholder="Welkom bij het dashboard van jouw bedrijf">
+        </div>
+
+        <div class="field full">
+          <h3>Dashboardonderdelen</h3>
+          <p class="muted">Schakel onderdelen in of uit voor dit bedrijf.</p>
+          <div class="feature-list">
+            <label class="feature"><input type="checkbox" id="feature_invoices"> Facturen</label>
+            <label class="feature"><input type="checkbox" id="feature_emails"> E-mailautomatisering</label>
+            <label class="feature"><input type="checkbox" id="feature_tasks"> Taken en planning</label>
+            <label class="feature"><input type="checkbox" id="feature_documents"> Documenten</label>
+            <label class="feature"><input type="checkbox" id="feature_finance"> Financieel overzicht</label>
+            <label class="feature"><input type="checkbox" id="feature_ai_assistant"> AI-assistent</label>
+            <label class="feature"><input type="checkbox" id="feature_reports"> Rapportages</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field full">
+        <h3 style="margin-top:22px">Voorbeeldweergave</h3>
+        <div class="preview">
+          <div class="preview-top" id="previewTop">OPTIVIO</div>
+          <div class="preview-body">
+            <strong id="previewWelcome">Welkom bij jouw bedrijfsdashboard</strong>
+            <div class="preview-tiles">
+              <div class="preview-tile">Facturen</div>
+              <div class="preview-tile">Taken</div>
+              <div class="preview-tile">Documenten</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="settingsMessage" class="notice hidden"></div>
+
+      <div class="modal-footer">
+        <button class="btn btn-light" id="cancelSettingsButton" type="button">Annuleren</button>
+        <button class="btn" id="saveSettingsButton" type="submit">Instellingen opslaan</button>
+      </div>
+    </form>
+  </section>
+</div>
 
 <footer>OPTIVIO · Platformbeheer</footer>
 
 <script>
 "use strict";
 
-// --------------------------------------------------
-// INSTELLINGEN
-// --------------------------------------------------
-
+// SUPABASE
 const SUPABASE_URL = "https://vcgcowklqvfektlyzmia.supabase.co";
 const SUPABASE_KEY = "sb_publishable_6LEmGg5LMjgNoHHJDYmzfg_vzKf13Ry";
-
 const ADMIN_ID = "6b7954da-dde6-44db-8cf4-3a78268b0694";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY,
-  {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: true
-    }
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: {
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: true
   }
-);
+});
+
+const DEFAULT_FEATURES = {
+  invoices: true,
+  emails: true,
+  tasks: true,
+  documents: true,
+  finance: true,
+  ai_assistant: true,
+  reports: true
+};
 
 let busy = false;
 let authorized = false;
-
-// --------------------------------------------------
-// ELEMENTEN
-// --------------------------------------------------
+let selectedCompany = null;
 
 const el = id => document.getElementById(id);
 
@@ -286,32 +349,23 @@ function hideNotice(id) {
 }
 
 function showScreen(screen) {
-  ["loginScreen","dashboardScreen","deniedScreen"].forEach(id => {
+  ["loginScreen", "dashboardScreen", "deniedScreen"].forEach(id => {
     el(id).classList.toggle("hidden", id !== screen);
   });
 }
 
-// --------------------------------------------------
-// SERVERCONTROLE
-// --------------------------------------------------
-
 async function getCurrentSession() {
   const { data, error } = await db.auth.getSession();
-
   if (error) throw error;
-
   return data.session;
 }
 
 async function adminRequest(action, payload = {}) {
   const session = await getCurrentSession();
-
-  if (!session) {
-    throw new Error("Je sessie is verlopen. Log opnieuw in.");
-  }
+  if (!session) throw new Error("Je sessie is verlopen. Log opnieuw in.");
 
   if (session.user.id !== ADMIN_ID) {
-    throw new Error("Je hebt geen toegang tot platformbeheer.");
+    throw new Error("Geen toegang tot platformbeheer.");
   }
 
   const response = await fetch(
@@ -323,15 +377,11 @@ async function adminRequest(action, payload = {}) {
         "Authorization": "Bearer " + session.access_token,
         "apikey": SUPABASE_KEY
       },
-      body: JSON.stringify({
-        action,
-        ...payload
-      })
+      body: JSON.stringify({ action, ...payload })
     }
   );
 
   let result;
-
   try {
     result = await response.json();
   } catch {
@@ -339,70 +389,15 @@ async function adminRequest(action, payload = {}) {
   }
 
   if (!response.ok) {
-    if (response.status === 401 || response.status === 403) {
-      throw new Error("De server heeft jouw toegang geweigerd. Controleer de beheerderinstelling.");
-    }
-
     throw new Error(result.error || "De server heeft de aanvraag niet verwerkt.");
   }
 
   return result;
 }
 
-// --------------------------------------------------
-// TOEGANG CONTROLEREN
-// --------------------------------------------------
-
-async function checkAccess() {
-  if (busy) return;
-
-  try {
-    const session = await getCurrentSession();
-
-    if (!session) {
-      authorized = false;
-      showScreen("loginScreen");
-      return;
-    }
-
-    // Eerste controle in de browser.
-    // De server controleert dit daarnaast opnieuw.
-    if (session.user.id !== ADMIN_ID) {
-      authorized = false;
-      showScreen("deniedScreen");
-      return;
-    }
-
-    // Controleer ook daadwerkelijk de servertoegang.
-    await adminRequest("list");
-
-    authorized = true;
-    el("adminEmail").textContent = session.user.email || "Beheerder";
-    showScreen("dashboardScreen");
-
-    await loadCompanies();
-
-  } catch (error) {
-    authorized = false;
-
-    const session = await getCurrentSession().catch(() => null);
-
-    if (!session) {
-      showScreen("loginScreen");
-    } else {
-      showScreen("deniedScreen");
-      console.error("Toegangscontrole:", error);
-    }
-  }
-}
-
-// --------------------------------------------------
 // INLOGGEN
-// --------------------------------------------------
-
 el("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
-
   if (busy) return;
 
   busy = true;
@@ -411,12 +406,9 @@ el("loginForm").addEventListener("submit", async event => {
   hideNotice("loginMessage");
 
   try {
-    const email = el("email").value.trim();
-    const password = el("password").value;
-
     const { error } = await db.auth.signInWithPassword({
-      email,
-      password
+      email: el("email").value.trim(),
+      password: el("password").value
     });
 
     if (error) throw error;
@@ -430,7 +422,6 @@ el("loginForm").addEventListener("submit", async event => {
     }
 
     await checkAccess();
-
   } catch (error) {
     showNotice("loginMessage", error.message, "error");
   } finally {
@@ -440,90 +431,88 @@ el("loginForm").addEventListener("submit", async event => {
   }
 });
 
-// --------------------------------------------------
-// BEDRIJVEN LADEN
-// --------------------------------------------------
+// TOEGANG
+async function checkAccess() {
+  const session = await getCurrentSession();
 
-async function loadCompanies() {
-  if (!authorized && !busy) {
-    // De eerste servercontrole kan loadCompanies uitvoeren
-    // voordat authorized is ingesteld.
-    const session = await getCurrentSession();
-    if (!session || session.user.id !== ADMIN_ID) {
-      throw new Error("Geen toegang.");
-    }
+  if (!session) {
+    authorized = false;
+    showScreen("loginScreen");
+    return;
   }
 
-  const box = el("companies");
-  box.textContent = "Bedrijven laden...";
+  if (session.user.id !== ADMIN_ID) {
+    authorized = false;
+    showScreen("deniedScreen");
+    return;
+  }
 
   try {
-    const result = await adminRequest("list");
-    const companies = result.companies || [];
-
-    el("companyCount").textContent = companies.length;
-
-    box.replaceChildren();
-
-    if (!companies.length) {
-      const empty = document.createElement("div");
-      empty.className = "empty";
-      empty.textContent = "Er zijn nog geen bedrijven toegevoegd.";
-      box.appendChild(empty);
-      return;
-    }
-
-    companies.forEach(company => {
-      const row = document.createElement("div");
-      row.className = "company";
-
-      const info = document.createElement("div");
-
-      const name = document.createElement("div");
-      name.className = "company-name";
-      name.textContent = company.name;
-
-      const id = document.createElement("div");
-      id.className = "company-id";
-      id.textContent = "ID: " + company.id;
-
-      info.append(name, id);
-
-      const status = document.createElement("span");
-      status.className = "status";
-      status.textContent = "Geregistreerd";
-
-      row.append(info, status);
-      box.appendChild(row);
-    });
-
+    await adminRequest("list");
+    authorized = true;
+    el("adminEmail").textContent = session.user.email || "Beheerder";
+    showScreen("dashboardScreen");
+    await loadCompanies();
   } catch (error) {
-    box.textContent = error.message;
-    throw error;
+    console.error("Toegangscontrole:", error);
+    authorized = false;
+    showScreen("loginScreen");
+    showNotice("loginMessage", error.message, "error");
   }
 }
 
-// --------------------------------------------------
-// BEDRIJF AANMAKEN
-// --------------------------------------------------
+// BEDRIJVEN LADEN
+async function loadCompanies() {
+  const box = el("companies");
+  box.textContent = "Bedrijven laden...";
 
+  const result = await adminRequest("list");
+  const companies = result.companies || [];
+
+  el("companyCount").textContent = companies.length;
+  box.replaceChildren();
+
+  if (!companies.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Er zijn nog geen bedrijven toegevoegd.";
+    box.appendChild(empty);
+    return;
+  }
+
+  companies.forEach(company => {
+    const row = document.createElement("div");
+    row.className = "company";
+
+    const info = document.createElement("div");
+    const name = document.createElement("div");
+    name.className = "company-name";
+    name.textContent = company.name;
+
+    const id = document.createElement("div");
+    id.className = "company-id";
+    id.textContent = "ID: " + company.id;
+    info.append(name, id);
+
+    const actions = document.createElement("div");
+    actions.className = "company-actions";
+
+    const personalize = document.createElement("button");
+    personalize.className = "btn btn-small";
+    personalize.textContent = "Personaliseren";
+    personalize.type = "button";
+    personalize.addEventListener("click", () => openSettings(company));
+
+    actions.appendChild(personalize);
+    row.append(info, actions);
+    box.appendChild(row);
+  });
+}
+
+// BEDRIJF AANMAKEN
 el("companyForm").addEventListener("submit", async event => {
   event.preventDefault();
-
   if (busy || !authorized) return;
-
-  const name = el("companyName").value.trim();
-  const ownerEmail = el("ownerEmail").value.trim();
-
-  if (name.length < 2) {
-    showNotice("createMessage", "De bedrijfsnaam moet minimaal 2 tekens bevatten.", "error");
-    return;
-  }
-
-  if (!ownerEmail) {
-    showNotice("createMessage", "Vul een e-mailadres in.", "error");
-    return;
-  }
 
   busy = true;
   el("createButton").disabled = true;
@@ -532,20 +521,13 @@ el("companyForm").addEventListener("submit", async event => {
 
   try {
     const result = await adminRequest("create", {
-      name,
-      ownerEmail
+      name: el("companyName").value.trim(),
+      ownerEmail: el("ownerEmail").value.trim()
     });
 
-    showNotice(
-      "createMessage",
-      result.message || "Het bedrijf is aangemaakt.",
-      "success"
-    );
-
+    showNotice("createMessage", result.message || "Bedrijf aangemaakt.", "success");
     el("companyForm").reset();
-
     await loadCompanies();
-
   } catch (error) {
     showNotice("createMessage", error.message, "error");
   } finally {
@@ -555,13 +537,144 @@ el("companyForm").addEventListener("submit", async event => {
   }
 });
 
-// --------------------------------------------------
-// KNOPPEN
-// --------------------------------------------------
-
-el("refreshButton").addEventListener("click", async () => {
+// PERSONALISATIE OPENEN
+async function openSettings(company) {
   if (!authorized) return;
 
+  selectedCompany = company;
+  el("modalCompanyName").textContent = company.name;
+  el("modalTitle").textContent = "Bedrijf personaliseren";
+  hideNotice("settingsMessage");
+
+  el("settingsModal").classList.remove("hidden");
+  el("saveSettingsButton").disabled = true;
+  el("saveSettingsButton").textContent = "Instellingen laden...";
+
+  try {
+    const result = await adminRequest("get_settings", {
+      companyId: company.id
+    });
+
+    const settings = result.settings || {};
+    const flags = { ...DEFAULT_FEATURES, ...(settings.feature_flags || {}) };
+
+    el("logoUrl").value = settings.logo_url || "";
+    el("primaryColor").value = settings.primary_color || "#172554";
+    el("accentColor").value = settings.accent_color || "#3B82F6";
+    el("welcomeMessage").value = settings.welcome_message || "";
+
+    Object.keys(DEFAULT_FEATURES).forEach(key => {
+      el("feature_" + key).checked = flags[key] === true;
+    });
+
+    updateLogoPreview();
+    updatePreview();
+  } catch (error) {
+    showNotice("settingsMessage", error.message, "error");
+  } finally {
+    el("saveSettingsButton").disabled = false;
+    el("saveSettingsButton").textContent = "Instellingen opslaan";
+  }
+}
+
+// VOORBEELD BIJWERKEN
+function updateLogoPreview() {
+  const url = el("logoUrl").value.trim();
+  const img = el("logoPreview");
+
+  if (!url) {
+    img.classList.add("hidden");
+    img.removeAttribute("src");
+    return;
+  }
+
+  img.src = url;
+  img.classList.remove("hidden");
+  img.onerror = () => img.classList.add("hidden");
+}
+
+function updatePreview() {
+  const primary = el("primaryColor").value;
+  const accent = el("accentColor").value;
+  const welcome = el("welcomeMessage").value.trim();
+
+  el("previewTop").style.background = primary;
+  el("previewTop").style.borderBottom = "4px solid " + accent;
+  el("previewWelcome").textContent =
+    welcome || "Welkom bij jouw bedrijfsdashboard";
+}
+
+["logoUrl", "primaryColor", "accentColor", "welcomeMessage"].forEach(id => {
+  el(id).addEventListener("input", () => {
+    updatePreview();
+    if (id === "logoUrl") updateLogoPreview();
+  });
+});
+
+// INSTELLINGEN OPSLAAN
+el("settingsForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!authorized || !selectedCompany || busy) return;
+
+  busy = true;
+  el("saveSettingsButton").disabled = true;
+  el("saveSettingsButton").textContent = "Opslaan...";
+  hideNotice("settingsMessage");
+
+  try {
+    const featureFlags = {};
+
+    Object.keys(DEFAULT_FEATURES).forEach(key => {
+      featureFlags[key] = el("feature_" + key).checked;
+    });
+
+    const result = await adminRequest("save_settings", {
+      companyId: selectedCompany.id,
+      logoUrl: el("logoUrl").value.trim(),
+      primaryColor: el("primaryColor").value,
+      accentColor: el("accentColor").value,
+      welcomeMessage: el("welcomeMessage").value.trim(),
+      featureFlags
+    });
+
+    showNotice(
+      "settingsMessage",
+      result.message || "Instellingen opgeslagen.",
+      "success"
+    );
+  } catch (error) {
+    showNotice("settingsMessage", error.message, "error");
+  } finally {
+    busy = false;
+    el("saveSettingsButton").disabled = false;
+    el("saveSettingsButton").textContent = "Instellingen opslaan";
+  }
+});
+
+// MODAL SLUITEN
+function closeSettings() {
+  if (busy) return;
+  el("settingsModal").classList.add("hidden");
+  selectedCompany = null;
+}
+
+el("closeModalButton").addEventListener("click", closeSettings);
+el("cancelSettingsButton").addEventListener("click", closeSettings);
+
+el("settingsModal").addEventListener("click", event => {
+  if (event.target === el("settingsModal")) closeSettings();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !el("settingsModal").classList.contains("hidden")) {
+    closeSettings();
+  }
+});
+
+// KNOPPEN
+el("refreshButton").addEventListener("click", async () => {
+  if (!authorized) return;
   el("refreshButton").disabled = true;
 
   try {
@@ -582,31 +695,19 @@ async function logout() {
 el("logoutButton").addEventListener("click", logout);
 el("deniedLogoutButton").addEventListener("click", logout);
 
-// --------------------------------------------------
-// AUTH STATUS
-// --------------------------------------------------
-
-db.auth.onAuthStateChange((event, session) => {
+db.auth.onAuthStateChange(event => {
   if (event === "SIGNED_OUT") {
     authorized = false;
     showScreen("loginScreen");
   }
-
-  if (event === "TOKEN_REFRESHED" && session) {
-    checkAccess();
-  }
 });
 
-// --------------------------------------------------
 // START
-// --------------------------------------------------
-
 checkAccess().catch(error => {
   console.error(error);
   showScreen("loginScreen");
   showNotice("loginMessage", "Optivio kon niet worden gestart: " + error.message, "error");
 });
-
 </script>
 </body>
 </html>
