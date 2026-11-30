@@ -168,6 +168,26 @@ body.dark-theme .integration-icon{background:#203e4b}
 .table-head{align-items:stretch}.tools{width:100%}.tools select,.tools button{width:100%}
 .chart{gap:7px}.detail-grid{grid-template-columns:1fr}.detail-grid .full{grid-column:auto}
 }
+
+/* OFFERTES EN FACTUREN */
+.quote-toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.quote-status{display:inline-flex;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700;background:var(--primary-soft);color:var(--primary)}
+.quote-status.accepted,.quote-status.paid{background:var(--green-soft);color:var(--green)}
+.quote-status.rejected,.quote-status.overdue{background:var(--red-soft);color:var(--red)}
+.quote-status.sent,.quote-status.open{background:var(--orange-soft);color:var(--orange)}
+.quote-line{display:grid;grid-template-columns:minmax(160px,2fr) 90px 110px 110px 38px;gap:8px;align-items:end;margin:10px 0}
+.quote-line input{min-width:0;width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)}
+.quote-line button{height:38px}
+.quote-totals{margin-left:auto;max-width:340px;padding:15px;background:var(--primary-soft);border-radius:10px}
+.quote-total-row{display:flex;justify-content:space-between;gap:15px;padding:5px 0;font-size:12px}
+.quote-total-row.final{font-size:18px;font-weight:800;border-top:1px solid var(--border);margin-top:7px;padding-top:12px}
+.quote-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 20px;border-top:1px solid var(--border)}
+.quote-row-main{min-width:0}
+.quote-row-title{font-size:13px;font-weight:750}
+.quote-row-meta{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.6;white-space:normal}
+.quote-row-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:700px){.quote-line{grid-template-columns:1fr 1fr}.quote-line .line-description{grid-column:1/-1}.quote-row{align-items:flex-start;flex-direction:column}.quote-row-actions{justify-content:flex-start}}
+
 </style>
 </head>
 <body>
@@ -182,6 +202,7 @@ body.dark-theme .integration-icon{background:#203e4b}
 <a class="nav" data-page="completed" data-company-feature="tasks">✓ &nbsp; Afgeronde klussen</a>
 <a class="nav" data-page="inventory">▤ &nbsp; Voorraadbeheer</a>
 <a class="nav" data-page="calculators" data-company-feature="finance">∑ &nbsp; Rekentools</a>
+<a class="nav" data-page="quotes" data-company-feature="invoices">▤ &nbsp; Offertes & facturen</a>
 <div class="nav-label">ACCOUNT</div>
 <a class="nav" data-page="account">◉ &nbsp; Account en rechten</a>
 <div class="sidebar-bottom">
@@ -267,6 +288,18 @@ body.dark-theme .integration-icon{background:#203e4b}
 </div>
 </section>
 
+
+<section class="page" id="page-quotes" data-company-feature="invoices">
+<div class="page-head"><div><h1>Offertes & facturen</h1><div class="subtitle">Maak professionele documenten met btw-berekening, klantgegevens en een afdrukbare PDF.</div></div><div class="quote-toolbar"><button class="btn secondary manager-only" onclick="newBusinessDocument('invoice')">+ Factuur maken</button><button class="btn primary manager-only" onclick="newBusinessDocument('quote')">+ Offerte maken</button></div></div>
+<div class="workflow-summary">
+<div class="card"><div class="stat-top">Totaal documenten</div><div class="stat-value" id="docStatTotal">0</div><div class="stat-note">Offertes en facturen</div></div>
+<div class="card"><div class="stat-top">Open offertes</div><div class="stat-value" id="docStatQuotes">0</div><div class="stat-note">Wachten op reactie</div></div>
+<div class="card"><div class="stat-top">Openstaande facturen</div><div class="stat-value" id="docStatInvoices">0</div><div class="stat-note">Nog te betalen</div></div>
+<div class="card"><div class="stat-top">Totaal openstaand</div><div class="stat-value" id="docStatAmount">€ 0</div><div class="stat-note">Op basis van opgeslagen documenten</div></div>
+</div>
+<div class="table-card"><div class="table-head"><div><div class="card-title">Documentenoverzicht</div><div class="card-sub">Alleen documenten van het geselecteerde bedrijf.</div></div><div class="tools"><input class="search" id="documentSearch" placeholder="Zoek klant of nummer..." oninput="renderBusinessDocuments()"><select class="search" id="documentFilter" onchange="renderBusinessDocuments()"><option value="all">Alles</option><option value="quote">Offertes</option><option value="invoice">Facturen</option></select><button class="btn secondary" onclick="loadBusinessDocuments()">↻ Vernieuwen</button></div></div><div id="businessDocumentList"><div class="empty">Documenten laden...</div></div></div>
+<div class="notice" style="margin-top:16px">PDF: open een document en kies ‘Afdrukken / opslaan als PDF’. E-mail: de e-mailknop opent je mailprogramma met een concept; voeg de PDF daar als bijlage toe. Automatisch verzenden vanuit Optivio vereist nog een beveiligde e-mailserverkoppeling.</div>
+</section>
 <section class="page" id="page-account">
 <div class="page-head"><div><h1>Account en rechten</h1><div class="subtitle">Beheer jouw account en bedrijfsverbindingen.</div></div></div>
 <div class="account-grid">
@@ -276,6 +309,34 @@ body.dark-theme .integration-icon{background:#203e4b}
 </div>
 </section>
 </div></div></main></div>
+
+
+<div class="modal-bg" id="businessDocumentModal"><div class="modal" style="max-width:900px">
+<h2 id="businessDocumentTitle">Offerte maken</h2><p class="card-sub">Vul de klant- en documentgegevens in. Bedragen worden automatisch berekend.</p>
+<input type="hidden" id="businessDocumentId"><input type="hidden" id="businessDocumentType">
+<div class="detail-grid">
+<div class="field"><label>Klant / bedrijfsnaam *</label><input id="docCustomer" placeholder="Naam klant"></div>
+<div class="field"><label>E-mailadres klant</label><input type="email" id="docEmail" placeholder="klant@voorbeeld.nl"></div>
+<div class="field"><label>Adres klant</label><input id="docAddress" placeholder="Straat, postcode en plaats"></div>
+<div class="field"><label>Documentnummer</label><input id="docNumber" readonly></div>
+<div class="field"><label>Documentdatum</label><input type="date" id="docDate"></div>
+<div class="field"><label>Vervaldatum / geldig tot</label><input type="date" id="docDueDate"></div>
+<div class="field full"><label>Omschrijving / project</label><input id="docSubject" placeholder="Bijvoorbeeld: Schilderwerk woning of cv-installatie"></div>
+</div>
+<div class="settings-section"><h3>Werkzaamheden en materialen</h3><div class="quote-line" style="font-size:10px;color:var(--muted);font-weight:700"><span>OMSCHRIJVING</span><span>AANTAL</span><span>EENHEID</span><span>PRIJS P/ST (€)</span><span></span></div><div id="quoteLines"></div><button class="btn secondary" type="button" onclick="addQuoteLine()">+ Regel toevoegen</button></div>
+<div class="detail-grid" style="margin-top:12px">
+<div class="field"><label>Btw-tarief</label><select id="docVat" onchange="calculateDocumentTotals()"><option value="21">21%</option><option value="9">9%</option><option value="0">0% (vrijgesteld / verlegd)</option></select></div>
+<div class="field"><label>Korting (€)</label><input type="number" id="docDiscount" min="0" step=".01" value="0" oninput="calculateDocumentTotals()"></div>
+<div class="field full"><label>Opmerkingen / voorwaarden</label><textarea id="docNotes" placeholder="Bijvoorbeeld: werkzaamheden volgens afspraak, betaling binnen 14 dagen."></textarea></div>
+</div>
+<div class="quote-totals">
+<div class="quote-total-row"><span>Subtotaal</span><strong id="docSubtotal">€ 0,00</strong></div>
+<div class="quote-total-row"><span>Korting</span><strong id="docDiscountTotal">€ 0,00</strong></div>
+<div class="quote-total-row"><span>Btw</span><strong id="docVatTotal">€ 0,00</strong></div>
+<div class="quote-total-row final"><span>Totaal incl. btw</span><strong id="docGrandTotal">€ 0,00</strong></div>
+</div>
+<div class="modal-actions"><button class="btn secondary" onclick="closeBusinessDocument()">Annuleren</button><button class="btn primary" id="saveBusinessDocumentButton" onclick="saveBusinessDocument()">Document opslaan</button></div>
+</div></div>
 
 <div class="modal-bg" id="productModal"><div class="modal">
 <h2 id="modalTitle">Product toevoegen</h2><div class="card-sub">Vul de productgegevens in.</div><input type="hidden" id="editId">
@@ -623,6 +684,7 @@ async function loadCompanyEnvironment(){
 await loadCompanySettings();
 await loadDashboardSettings();
 await loadProducts();
+await loadBusinessDocuments();
 
 if(companySettings.feature_flags.emails!==false){
 await loadGmailStatus();
@@ -708,6 +770,208 @@ select.disabled=false;
 document.getElementById("companySelect").addEventListener("change",event=>{
 switchCompany(event.target.value);
 });
+
+
+/* OFFERTES EN FACTUREN — opgeslagen als bedrijfseigen company_data-records */
+let businessDocuments=[];
+const docMoney=value=>new Intl.NumberFormat("nl-NL",{style:"currency",currency:"EUR"}).format(Number(value)||0);
+const docDate=value=>value?new Date(value+"T12:00:00").toLocaleDateString("nl-NL"):"—";
+function makeDocumentNumber(type){
+const prefix=type==="invoice"?"FAC":"OFF";
+const year=new Date().getFullYear();
+const random=String(Math.floor(1000+Math.random()*9000));
+return prefix+"-"+year+"-"+random;
+}
+function newBusinessDocument(type){
+if(!canManage()){toast("Je hebt geen rechten om documenten te maken.");return;}
+const today=new Date();
+const due=new Date(today);due.setDate(due.getDate()+(type==="invoice"?14:30));
+document.getElementById("businessDocumentId").value="";
+document.getElementById("businessDocumentType").value=type;
+document.getElementById("businessDocumentTitle").textContent=type==="invoice"?"Nieuwe factuur":"Nieuwe offerte";
+document.getElementById("docCustomer").value="";
+document.getElementById("docEmail").value="";
+document.getElementById("docAddress").value="";
+document.getElementById("docNumber").value=makeDocumentNumber(type);
+document.getElementById("docDate").value=today.toISOString().slice(0,10);
+document.getElementById("docDueDate").value=due.toISOString().slice(0,10);
+document.getElementById("docSubject").value="";
+document.getElementById("docVat").value="21";
+document.getElementById("docDiscount").value="0";
+document.getElementById("docNotes").value=type==="invoice"?"Gelieve het bedrag binnen 14 dagen over te maken.":"Deze offerte is 30 dagen geldig.";
+document.getElementById("quoteLines").innerHTML="";
+addQuoteLine();
+document.getElementById("businessDocumentModal").classList.add("open");
+}
+function editBusinessDocument(id){
+const row=businessDocuments.find(x=>x.id===id);if(!row)return;
+if(!canManage()){openBusinessDocumentPreview(row);return;}
+const d=row.data||{};
+document.getElementById("businessDocumentId").value=row.id;
+document.getElementById("businessDocumentType").value=d.type;
+document.getElementById("businessDocumentTitle").textContent=(d.type==="invoice"?"Factuur":"Offerte")+" wijzigen";
+document.getElementById("docCustomer").value=d.customer||"";
+document.getElementById("docEmail").value=d.email||"";
+document.getElementById("docAddress").value=d.address||"";
+document.getElementById("docNumber").value=d.number||"";
+document.getElementById("docDate").value=d.date||"";
+document.getElementById("docDueDate").value=d.due_date||"";
+document.getElementById("docSubject").value=d.subject||"";
+document.getElementById("docVat").value=String(d.vat_rate??21);
+document.getElementById("docDiscount").value=d.discount||0;
+document.getElementById("docNotes").value=d.notes||"";
+document.getElementById("quoteLines").innerHTML="";
+(d.items||[]).forEach(item=>addQuoteLine(item));
+if(!(d.items||[]).length)addQuoteLine();
+calculateDocumentTotals();
+document.getElementById("businessDocumentModal").classList.add("open");
+}
+function closeBusinessDocument(){document.getElementById("businessDocumentModal").classList.remove("open");}
+function addQuoteLine(item={}){
+const row=document.createElement("div");row.className="quote-line";
+row.innerHTML='<input class="line-description" aria-label="Omschrijving" placeholder="Arbeidsuren, materiaal of werkzaamheden"><input class="line-quantity" type="number" min="0" step=".01" value="1" aria-label="Aantal"><input class="line-unit" aria-label="Eenheid" value="stuks" placeholder="uur / m² / stuks"><input class="line-price" type="number" min="0" step=".01" value="0" aria-label="Prijs per stuk"><button type="button" class="small-btn" aria-label="Regel verwijderen">×</button>';
+row.querySelector(".line-description").value=item.description||"";
+row.querySelector(".line-quantity").value=item.quantity??1;
+row.querySelector(".line-unit").value=item.unit||"stuks";
+row.querySelector(".line-price").value=item.unit_price??0;
+row.querySelectorAll("input").forEach(input=>input.addEventListener("input",calculateDocumentTotals));
+row.querySelector("button").addEventListener("click",()=>{row.remove();if(!document.querySelector("#quoteLines .quote-line"))addQuoteLine();calculateDocumentTotals();});
+document.getElementById("quoteLines").appendChild(row);
+calculateDocumentTotals();
+}
+function readQuoteItems(){
+return [...document.querySelectorAll("#quoteLines .quote-line")].map(row=>({
+description:row.querySelector(".line-description").value.trim(),
+quantity:Number(row.querySelector(".line-quantity").value),
+unit:row.querySelector(".line-unit").value.trim()||"stuks",
+unit_price:Number(row.querySelector(".line-price").value)
+})).filter(x=>x.description);
+}
+function calculateDocumentTotals(){
+const rows=[...document.querySelectorAll("#quoteLines .quote-line")];
+const subtotal=rows.reduce((sum,row)=>sum+Math.max(0,Number(row.querySelector(".line-quantity").value)||0)*Math.max(0,Number(row.querySelector(".line-price").value)||0),0);
+const discount=Math.min(subtotal,Math.max(0,Number(document.getElementById("docDiscount")?.value)||0));
+const vatRate=Number(document.getElementById("docVat")?.value)||0;
+const vat=(subtotal-discount)*vatRate/100;
+document.getElementById("docSubtotal").textContent=docMoney(subtotal);
+document.getElementById("docDiscountTotal").textContent="− "+docMoney(discount);
+document.getElementById("docVatTotal").textContent=docMoney(vat);
+document.getElementById("docGrandTotal").textContent=docMoney(subtotal-discount+vat);
+return {subtotal,discount,vat,total:subtotal-discount+vat,vatRate};
+}
+async function loadBusinessDocuments(){
+const box=document.getElementById("businessDocumentList");if(!box||!companyId)return;
+box.innerHTML='<div class="empty">Documenten laden...</div>';
+try{
+const {data,error}=await db.from("company_data").select("id,data").eq("company_id",companyId);
+if(error)throw error;
+businessDocuments=(data||[]).filter(row=>["quote","invoice"].includes(row.data?.type)).sort((a,b)=>String(b.data?.created_at||"").localeCompare(String(a.data?.created_at||"")));
+renderBusinessDocuments();
+}catch(error){console.error(error);box.innerHTML='<div class="empty">Documenten laden mislukt: '+escapeHtml(error.message)+'</div>';}
+}
+function renderBusinessDocuments(){
+const box=document.getElementById("businessDocumentList");if(!box)return;
+const q=(document.getElementById("documentSearch")?.value||"").toLowerCase();
+const filter=document.getElementById("documentFilter")?.value||"all";
+const list=businessDocuments.filter(row=>{
+const d=row.data||{};
+return (filter==="all"||d.type===filter)&&[d.customer,d.number,d.subject].join(" ").toLowerCase().includes(q);
+});
+const quotes=businessDocuments.filter(x=>x.data?.type==="quote");
+const invoices=businessDocuments.filter(x=>x.data?.type==="invoice");
+document.getElementById("docStatTotal").textContent=businessDocuments.length;
+document.getElementById("docStatQuotes").textContent=quotes.filter(x=>["draft","sent"].includes(x.data.status)).length;
+document.getElementById("docStatInvoices").textContent=invoices.filter(x=>x.data.status!=="paid").length;
+document.getElementById("docStatAmount").textContent=docMoney(invoices.filter(x=>x.data.status!=="paid").reduce((s,x)=>s+Number(x.data.total||0),0));
+box.innerHTML=list.length?list.map(row=>{
+const d=row.data||{};const type=d.type==="invoice"?"Factuur":"Offerte";
+const statusLabels={draft:"Concept",sent:"Verzonden",accepted:"Akkoord",rejected:"Afgewezen",open:"Openstaand",paid:"Betaald"};
+const cls=["accepted","paid"].includes(d.status)?"accepted":["rejected","overdue"].includes(d.status)?"rejected":["sent","open"].includes(d.status)?"sent":"";
+return '<article class="quote-row"><div class="quote-row-main"><div class="quote-row-title">'+escapeHtml(type+" "+(d.number||""))+' · '+escapeHtml(d.customer||"Onbekende klant")+'</div><div class="quote-row-meta">'+escapeHtml(d.subject||"Geen projectomschrijving")+' · '+escapeHtml(docDate(d.date))+' · '+escapeHtml(docMoney(d.total))+'</div><div style="margin-top:7px"><span class="quote-status '+cls+'">'+escapeHtml(statusLabels[d.status]||"Concept")+'</span></div></div><div class="quote-row-actions"><button class="small-btn" onclick="previewBusinessDocument(\''+row.id+'\')">Bekijken / PDF</button><button class="small-btn manager-only" onclick="editBusinessDocument(\''+row.id+'\')">Wijzigen</button><button class="small-btn manager-only" onclick="prepareDocumentEmail(\''+row.id+'\')">E-mail klaarzetten</button>'+(canManage()&&d.type==="quote"?'<button class="small-btn" onclick="convertQuoteToInvoice(\''+row.id+'\')">Maak factuur</button>':"")+(canManage()?'<button class="small-btn" onclick="changeBusinessDocumentStatus(\''+row.id+'\')">Status</button>':"")+(canDelete()?'<button class="small-btn" onclick="deleteBusinessDocument(\''+row.id+'\')">Verwijderen</button>':"")+'</div></article>';
+}).join(""):'<div class="empty">Geen documenten gevonden. Maak hierboven je eerste offerte of factuur.</div>';
+}
+async function saveBusinessDocument(){
+if(!canManage())return;
+const customer=document.getElementById("docCustomer").value.trim();
+const email=document.getElementById("docEmail").value.trim();
+const numberValue=document.getElementById("docNumber").value.trim();
+const items=readQuoteItems();
+const totals=calculateDocumentTotals();
+if(!customer||!numberValue){toast("Vul minimaal een klantnaam in.");return;}
+if(!items.length){toast("Voeg minimaal één omschreven regel toe.");return;}
+if(items.some(x=>!Number.isFinite(x.quantity)||x.quantity<=0||!Number.isFinite(x.unit_price)||x.unit_price<0)){toast("Controleer aantallen en prijzen.");return;}
+if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast("Vul een geldig e-mailadres in.");return;}
+const id=document.getElementById("businessDocumentId").value;
+const type=document.getElementById("businessDocumentType").value;
+const existing=businessDocuments.find(x=>x.id===id)?.data||{};
+const data={
+...existing,type,number:numberValue,customer,email,
+address:document.getElementById("docAddress").value.trim(),
+date:document.getElementById("docDate").value,
+due_date:document.getElementById("docDueDate").value,
+subject:document.getElementById("docSubject").value.trim(),
+items,vat_rate:totals.vatRate,discount:totals.discount,
+subtotal:totals.subtotal,vat_amount:totals.vat,total:totals.total,
+notes:document.getElementById("docNotes").value.trim(),
+status:existing.status||"draft",
+created_at:existing.created_at||new Date().toISOString(),
+updated_at:new Date().toISOString()
+};
+const button=document.getElementById("saveBusinessDocumentButton");button.disabled=true;button.textContent="Opslaan...";
+try{
+const result=id?await db.from("company_data").update({data}).eq("id",id).eq("company_id",companyId):await db.from("company_data").insert({company_id:companyId,data});
+if(result.error)throw result.error;
+closeBusinessDocument();await loadBusinessDocuments();toast(type==="invoice"?"Factuur opgeslagen.":"Offerte opgeslagen.");
+}catch(error){console.error(error);toast("Opslaan mislukt: "+error.message);}
+finally{button.disabled=false;button.textContent="Document opslaan";}
+}
+function buildDocumentHtml(d){
+const isInvoice=d.type==="invoice";
+const rows=(d.items||[]).map(item=>'<tr><td>'+escapeHtml(item.description)+'</td><td>'+escapeHtml(item.quantity)+' '+escapeHtml(item.unit)+'</td><td>'+docMoney(item.unit_price)+'</td><td>'+docMoney(Number(item.quantity)*Number(item.unit_price))+'</td></tr>').join("");
+const company=escapeHtml(currentCompanyName||"Bedrijf");
+return '<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>'+escapeHtml(d.number)+'</title><style>body{font-family:Arial,sans-serif;color:#1b2935;margin:40px auto;max-width:850px;padding:0 25px}header{display:flex;justify-content:space-between;border-bottom:3px solid #087da5;padding-bottom:22px}h1{color:#087da5;margin:0}small{color:#667}table{width:100%;border-collapse:collapse;margin-top:35px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid #ddd}th{background:#f2f6f8}.totals{margin:25px 0 0 auto;max-width:320px}.totals p{display:flex;justify-content:space-between}.grand{font-size:21px;font-weight:bold;border-top:2px solid #087da5;padding-top:12px}.notes{margin-top:35px;white-space:pre-wrap}button{padding:10px 16px;background:#087da5;color:#fff;border:0;border-radius:6px;cursor:pointer}@media print{button{display:none}body{margin:0 auto}}</style></head><body><header><div><h1>'+company+'</h1><p>'+escapeHtml(d.subject||"")+'</p></div><div style="text-align:right"><h1>'+ (isInvoice?"FACTUUR":"OFFERTE")+'</h1><strong>'+escapeHtml(d.number||"")+'</strong><p>Datum: '+escapeHtml(docDate(d.date))+'<br>Vervaldatum / geldig tot: '+escapeHtml(docDate(d.due_date))+'</p></div></header><section style="margin-top:28px"><small>'+ (isInvoice?"FACTUUR AAN":"OFFERTE VOOR")+'</small><h2>'+escapeHtml(d.customer||"")+'</h2><p>'+escapeHtml(d.address||"")+'<br>'+escapeHtml(d.email||"")+'</p></section><table><thead><tr><th>Omschrijving</th><th>Aantal</th><th>Prijs</th><th>Totaal</th></tr></thead><tbody>'+rows+'</tbody></table><div class="totals"><p><span>Subtotaal</span><strong>'+docMoney(d.subtotal)+'</strong></p><p><span>Korting</span><strong>− '+docMoney(d.discount)+'</strong></p><p><span>Btw ('+escapeHtml(d.vat_rate)+'%)</span><strong>'+docMoney(d.vat_amount)+'</strong></p><p class="grand"><span>Totaal</span><strong>'+docMoney(d.total)+'</strong></p></div><div class="notes"><strong>Opmerkingen en voorwaarden</strong><p>'+escapeHtml(d.notes||"")+'</p></div><p style="margin-top:55px;color:#667;font-size:11px">'+company+' · Bedankt voor uw vertrouwen.</p><button onclick="window.print()">Afdrukken / opslaan als PDF</button></body></html>';
+}
+function previewBusinessDocument(id){
+const row=businessDocuments.find(x=>x.id===id);if(row)openBusinessDocumentPreview(row);
+}
+function openBusinessDocumentPreview(row){
+const w=window.open("","_blank");if(!w){toast("Sta pop-ups toe om de PDF-weergave te openen.");return;}
+w.document.open();w.document.write(buildDocumentHtml(row.data||{}));w.document.close();
+}
+function prepareDocumentEmail(id){
+const row=businessDocuments.find(x=>x.id===id);if(!row)return;
+const d=row.data||{};if(!d.email){toast("Vul eerst het e-mailadres van de klant in.");return;}
+const subject=encodeURIComponent((d.type==="invoice"?"Factuur ":"Offerte ")+(d.number||"")+" – "+(d.subject||currentCompanyName));
+const body=encodeURIComponent("Beste "+(d.customer||"klant")+",\n\nHierbij ontvangt u "+(d.type==="invoice"?"de factuur":"onze offerte")+" "+(d.number||"")+".\nTotaal inclusief btw: "+docMoney(d.total)+".\n\nOpen Optivio, kies Bekijken / PDF en voeg het PDF-bestand als bijlage toe.\n\nMet vriendelijke groet,\n"+currentCompanyName);
+window.location.href="mailto:"+encodeURIComponent(d.email)+"?subject="+subject+"&body="+body;
+}
+async function changeBusinessDocumentStatus(id){
+const row=businessDocuments.find(x=>x.id===id);if(!row||!canManage())return;
+const d=row.data||{};
+const states=d.type==="invoice"?["draft","open","paid"]:["draft","sent","accepted","rejected"];
+const labels={draft:"Concept",sent:"Verzonden",accepted:"Akkoord",rejected:"Afgewezen",open:"Openstaand",paid:"Betaald"};
+const choice=prompt("Kies status:\n"+states.map((s,i)=>(i+1)+". "+labels[s]).join("\n"),String(Math.max(1,states.indexOf(d.status)+1)));
+const index=Number(choice)-1;if(!Number.isInteger(index)||index<0||index>=states.length)return;
+const next={...d,status:states[index],updated_at:new Date().toISOString()};
+const {error}=await db.from("company_data").update({data:next}).eq("id",id).eq("company_id",companyId);
+if(error){toast("Status wijzigen mislukt: "+error.message);return;}
+await loadBusinessDocuments();toast("Documentstatus bijgewerkt.");
+}
+async function convertQuoteToInvoice(id){
+const row=businessDocuments.find(x=>x.id===id);if(!row||row.data?.type!=="quote"||!canManage())return;
+const d=row.data;
+if(!confirm("Maak een aparte factuur op basis van deze offerte?"))return;
+const invoice={...d,type:"invoice",number:makeDocumentNumber("invoice"),date:new Date().toISOString().slice(0,10),due_date:(()=>{const x=new Date();x.setDate(x.getDate()+14);return x.toISOString().slice(0,10);})(),status:"open",created_at:new Date().toISOString(),updated_at:new Date().toISOString()};
+const {error}=await db.from("company_data").insert({company_id:companyId,data:invoice});
+if(error){toast("Factuur aanmaken mislukt: "+error.message);return;}
+await loadBusinessDocuments();toast("Factuur aangemaakt op basis van de offerte.");
+}
+async function deleteBusinessDocument(id){
+if(!canDelete()||!confirm("Weet je zeker dat je dit document wilt verwijderen?"))return;
+const {error}=await db.from("company_data").delete().eq("id",id).eq("company_id",companyId);
+if(error){toast("Verwijderen mislukt: "+error.message);return;}
+await loadBusinessDocuments();toast("Document verwijderd.");
+}
 
 /* STARTEN */
 
