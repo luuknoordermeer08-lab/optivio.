@@ -887,7 +887,7 @@ box.innerHTML=list.length?list.map(row=>{
 const d=row.data||{};const type=d.type==="invoice"?"Factuur":"Offerte";
 const statusLabels={draft:"Concept",sent:"Verzonden",accepted:"Akkoord",rejected:"Afgewezen",open:"Openstaand",paid:"Betaald"};
 const cls=["accepted","paid"].includes(d.status)?"accepted":["rejected","overdue"].includes(d.status)?"rejected":["sent","open"].includes(d.status)?"sent":"";
-return '<article class="quote-row"><div class="quote-row-main"><div class="quote-row-title">'+escapeHtml(type+" "+(d.number||""))+' · '+escapeHtml(d.customer||"Onbekende klant")+'</div><div class="quote-row-meta">'+escapeHtml(d.subject||"Geen projectomschrijving")+' · '+escapeHtml(docDate(d.date))+' · '+escapeHtml(docMoney(d.total))+'</div><div style="margin-top:7px"><span class="quote-status '+cls+'">'+escapeHtml(statusLabels[d.status]||"Concept")+'</span></div></div><div class="quote-row-actions"><button class="small-btn" onclick="previewBusinessDocument(\''+row.id+'\')">Bekijken / PDF</button>'+(canManage()?'<button class="small-btn" onclick="editBusinessDocument(\''+row.id+'\')">Wijzigen</button><button class="small-btn" onclick="prepareDocumentEmail(\''+row.id+'\')">E-mail klaarzetten</button>':"")+(canManage()&&d.type==="quote"?'<button class="small-btn" onclick="convertQuoteToInvoice(\''+row.id+'\')">Maak factuur</button>':"")+(canManage()?'<button class="small-btn" onclick="changeBusinessDocumentStatus(\''+row.id+'\')">Status</button>':"")+(canDelete()?'<button class="small-btn" onclick="deleteBusinessDocument(\''+row.id+'\')">Verwijderen</button>':"")+'</div></article>';
+return '<article class="quote-row"><div class="quote-row-main"><div class="quote-row-title">'+escapeHtml(type+" "+(d.number||""))+' · '+escapeHtml(d.customer||"Onbekende klant")+'</div><div class="quote-row-meta">'+escapeHtml(d.subject||"Geen projectomschrijving")+' · '+escapeHtml(docDate(d.date))+' · '+escapeHtml(docMoney(d.total))+'</div><div style="margin-top:7px"><span class="quote-status '+cls+'">'+escapeHtml(statusLabels[d.status]||"Concept")+'</span></div></div><div class="quote-row-actions"><button class="small-btn" onclick="previewBusinessDocument(\''+row.id+'\')">Bekijken / PDF</button>'+(canManage()?'<button class="small-btn" onclick="editBusinessDocument(\''+row.id+'\')">Wijzigen</button><button class="small-btn" onclick="sendBusinessDocumentEmail(\''+row.id+'\')">Echt versturen</button>':"")+(canManage()&&d.type==="quote"?'<button class="small-btn" onclick="convertQuoteToInvoice(\''+row.id+'\')">Maak factuur</button>':"")+(canManage()?'<button class="small-btn" onclick="changeBusinessDocumentStatus(\''+row.id+'\')">Status</button>':"")+(canDelete()?'<button class="small-btn" onclick="deleteBusinessDocument(\''+row.id+'\')">Verwijderen</button>':"")+'</div></article>';
 }).join(""):'<div class="empty">Geen documenten gevonden. Maak hierboven je eerste offerte of factuur.</div>';
 }
 async function saveBusinessDocument(){
@@ -938,6 +938,30 @@ function openBusinessDocumentPreview(row){
 const w=window.open("","_blank");if(!w){toast("Sta pop-ups toe om de PDF-weergave te openen.");return;}
 w.document.open();w.document.write(buildDocumentHtml(row.data||{}));w.document.close();
 }
+async function sendBusinessDocumentEmail(id){
+if(!canManage()){toast("Je hebt geen rechten om documenten te versturen.");return;}
+const row=businessDocuments.find(x=>x.id===id);
+if(!row)return;
+const d=row.data||{};
+if(!d.email){toast("Vul eerst het e-mailadres van de klant in en sla het document op.");return;}
+if(!confirm("Verstuur "+(d.type==="invoice"?"factuur ":"offerte ")+(d.number||"")+" naar "+d.email+"?"))return;
+const buttons=[...document.querySelectorAll(".quote-row-actions button")];
+buttons.forEach(b=>b.disabled=true);
+try{
+const {data,error}=await db.functions.invoke("send-business-document",{body:{company_id:companyId,document_id:id}});
+if(error)throw new Error(data?.error||error.message||"Versturen mislukt.");
+if(data?.error)throw new Error(data.error);
+if(!data?.success)throw new Error("De e-mailprovider heeft geen bevestiging gegeven.");
+await loadBusinessDocuments();
+toast("E-mail succesvol aangeboden aan de mailprovider. Bericht-ID: "+(data.message_id||"ontvangen"));
+}catch(error){
+console.error(error);
+toast("E-mail niet verstuurd: "+error.message);
+}finally{
+buttons.forEach(b=>b.disabled=false);
+}
+}
+
 function prepareDocumentEmail(id){
 const row=businessDocuments.find(x=>x.id===id);if(!row)return;
 const d=row.data||{};if(!d.email){toast("Vul eerst het e-mailadres van de klant in.");return;}
