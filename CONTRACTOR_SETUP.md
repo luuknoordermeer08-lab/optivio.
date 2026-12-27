@@ -1,13 +1,13 @@
 # Optivio Bouw – aannemersapp
 
-Open https://opti-vio.online/bedrijf/. Het bestaande dashboard en het klantportaal blijven werken. Bedrijfsapp en klantenapp gebruiken hetzelfde Supabase-project. Installeer op het beginscherm via Safari of Chrome.
+Open https://opti-vio.online/bedrijf/. Het bestaande dashboard en het klantportaal blijven werken. Bedrijfsapp en klantenapp gebruiken hetzelfde Supabase-project. Installeer op het beginscherm via Safari of Chrome. Versie 3 behandelt navigaties en appbestanden met een netwerk-eerst strategie, omzeilt de gewone HTTP-cache en meldt updates bij activatie. Bij een oude installatie kan de gebruiker de app sluiten en heropenen of de nieuwe link https://opti-vio.online/bedrijf/index.html?v=3 gebruiken.
 
 ## Aannemersapp
 - Projecten aanmaken, locatie, opdrachtgever, aanneemsom en begrote uren registreren.
 - Planning en workflowstatus wijzigen; klantaanvragen komen binnen als nieuwe aanvragen.
 - Materialen, voorraad, minimum en prijzen registreren.
 - Eigen offertes/facturen als concept opstellen en na controle via de bestaande Gmail-verzendfunctie versturen.
-- Klanten aan hun eigen projecten koppelen, met behoud van de eerdere toegangsgrenzen.
+- Het klantenportaal en het koppelen van klantaccounts zijn uit de aannemersapp verwijderd. De aparte klantenapp en bestaande gegevens blijven intact.
 - Ontvangen documenten aan projecten koppelen. Alleen verwerkte inkoopfacturen in EUR worden als gemaakte inkoopkosten getoond, inclusief btw. Dit is geen volledige projectwinstberekening.
 
 ## Gmail

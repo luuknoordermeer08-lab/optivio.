@@ -4,7 +4,7 @@
   "description": "Projecten, planning, materiaal en administratie voor aannemers",
   "id": "./",
   "start_url": "./",
-  "scope": "../",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f4f7fb",
   "theme_color": "#142c40",
