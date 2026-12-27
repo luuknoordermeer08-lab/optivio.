@@ -1,0 +1,7 @@
+{
+ "name":"Optivio Control – Super Admin",
+ "short_name":"Optivio Control",
+ "description":"Beheer alle bedrijven, abonnementen, betalingen en gebruikers",
+ "id":"./","start_url":"./","scope":"./","display":"standalone","background_color":"#f4f6fa","theme_color":"#111f35","lang":"nl",
+ "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]
+}

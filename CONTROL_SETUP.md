@@ -1,0 +1,25 @@
+# Optivio Control – Super Admin
+
+- App: https://opti-vio.online/beheer/
+- Bedrijfsapp: https://opti-vio.online/bedrijf/
+- Wachtwoord instellen: https://opti-vio.online/bedrijf/uitnodiging.html
+
+Gebruik het bestaande geverifieerde Optivio-beheerdersaccount van het bedrijfsproject. De nieuwe app heeft een aparte browsersessie en een eigen PWA-icoon. Het bestaande dashboard en het afzonderlijke Supabase super-admin-project zijn niet gewijzigd.
+
+## Onboarding
+1. Voeg een bedrijf toe. Het begint met status **Nog instellen**, zonder automatisch actieve omzet.
+2. Open het bedrijf en voeg bij **Gebruikers** een eigenaar toe. Een bestaand bevestigd account wordt gekoppeld; een nieuw adres krijgt via Supabase Auth een uitnodigingsmail. Een onbevestigde gewone registratie moet eerst bevestigd worden. De laatste eigenaar kan niet verwijderd of gedegradeerd worden. Intrekken verwijdert alleen het lidmaatschap.
+3. De eigenaar stelt via de uitnodigingslink een wachtwoord in en logt daarna in bij Optivio Bouw. De rollen eigenaar en beheerder kunnen de nieuwe Bouw-app gebruiken. De medewerkerrol gebruikt alleen bestaande dashboardrechten.
+4. Stel maandprijs, eenmalige prijs, proefperiode/status en factuurdatum in.
+5. Stel functies en huisstijl in. De Bouw-app gebruikt de nieuwe huisstijl alleen als **Aangepaste huisstijl in Bouw toepassen** expliciet is ingeschakeld. Schermfuncties verbergen onderdelen in de UI; ze zijn geen extra database-autorisatie.
+6. Registreer daadwerkelijk ontvangen betalingen handmatig. Correcties blijven zichtbaar. Er wordt geen geld afgeschreven, er is geen bankkoppeling of automatische incasso en abonnementen blokkeren momenteel geen toegang. Omzet is de som van administratief actieve maandprijzen (exclusief btw), geen garantie op ontvangsten.
+
+## Uitnodigingen
+De Edge Function gebruikt Supabase Auth inviteUserByEmail met redirect naar `https://opti-vio.online/bedrijf/uitnodiging.html`. Voeg deze exacte URL zo nodig toe in Authentication > URL Configuration > Redirect URLs. Controleer vóór de eerste externe klant de SMTP/uitnodigingslimieten en of de mail aankomt. De ingebouwde maildienst kan externe adressen beperken; gebruik indien nodig een geautoriseerde zakelijke SMTP-provider. Er is geen echte mail naar een klant verstuurd tijdens de implementatie.
+
+## Beveiliging
+De Edge Function valideert de Auth-sessie server-side, gebruikt uitsluitend service credentials op de server, en roept een service-role-only RPC aan die de geverifieerde platformbeheerder controleert. De beheerdata zit in een niet-publieke RLS-schema zonder toegangsbeleid voor gewone gebruikers. De app leest geen Gmail-berichten of factuurinhoud; het toont alleen verbinding- en documentaantallen. De oude beveiligingswaarschuwingen van Supabase zijn niet aangepast. Zet vóór commerciële inzet 2FA en wachtwoordbeveiliging aan; controleer de toegangsrechten van de bestaande legacy-functies. Test de eerste echte uitnodiging en de geïnstalleerde PWA op mobiel.
+
+## Tests
+`tests/control-rls.sql` test tijdelijk aangemaakte gegevens met rollback: toegang, bedrijven, huisstijl, laatste eigenaar, betaling, duplicaat en correctie.
+`tests/control-smoke.cjs` test de gebruikersinterface met een lokale mockbackend en een geïnstalleerde Chromium-binary.

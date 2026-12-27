@@ -9,3 +9,6 @@ verify_jwt = true
 [functions.gmail-connect]
 verify_jwt = false
 
+
+[functions.optivio-control]
+verify_jwt = true
