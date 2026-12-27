@@ -1,7 +1,7 @@
 {
-  "name": "Optivio Bedrijfsapp",
-  "short_name": "Optivio Beheer",
-  "description": "Bedrijfsbeheer en klantaccounts",
+  "name": "Optivio Bouw – Aannemersapp",
+  "short_name": "Optivio Bouw",
+  "description": "Projecten, planning, materiaal en administratie voor aannemers",
   "id": "./",
   "start_url": "./",
   "scope": "../",
