@@ -2,6 +2,10 @@
 -- Existing staff tables/policies are not widened. No anonymous grants.
 begin;
 
+create schema if not exists optivio_portal_private;
+revoke all on schema optivio_portal_private from public, anon, authenticated;
+grant usage on schema optivio_portal_private to authenticated;
+
 create table if not exists public.portal_company_access (
   company_id uuid primary key references public.companies(id) on delete cascade,
   enabled boolean not null default false
@@ -22,7 +26,7 @@ alter table public.company_tasks add column if not exists portal_customer_id uui
 create index if not exists portal_task_customer_idx on public.company_tasks(company_id,portal_customer_id);
 
 -- Helpers are called only by the portal's security-definer functions.
-create or replace function public.optivio_portal_staff(p_company uuid)
+create or replace function optivio_portal_private.optivio_portal_staff(p_company uuid)
 returns boolean language sql stable security definer set search_path = '' as $$
   select exists (
     select 1 from public.company_members m
@@ -31,7 +35,7 @@ returns boolean language sql stable security definer set search_path = '' as $$
   );
 $$;
 
-create or replace function public.optivio_portal_customer(p_company uuid)
+create or replace function optivio_portal_private.optivio_portal_customer(p_company uuid)
 returns boolean language sql stable security definer set search_path = '' as $$
   select exists (
     select 1 from public.portal_customer_accounts c
@@ -42,7 +46,7 @@ returns boolean language sql stable security definer set search_path = '' as $$
   );
 $$;
 
-create or replace function public.optivio_portal_companies()
+create or replace function optivio_portal_private.optivio_portal_companies()
 returns jsonb language sql stable security definer set search_path = '' as $$
   select coalesce(jsonb_agg(jsonb_build_object(
     'id',c.id,'name',c.name,'logo_url',s.logo_url,'primary_color',s.primary_color,
@@ -50,14 +54,14 @@ returns jsonb language sql stable security definer set search_path = '' as $$
   ) order by c.name),'[]'::jsonb)
   from public.companies c
   left join public.company_settings s on s.company_id=c.id
-  where public.optivio_portal_customer(c.id);
+  where optivio_portal_private.optivio_portal_customer(c.id);
 $$;
 
-create or replace function public.optivio_portal_home(p_company uuid)
+create or replace function optivio_portal_private.optivio_portal_home(p_company uuid)
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare result jsonb; customer_email text;
 begin
-  if not public.optivio_portal_customer(p_company) then raise exception 'Geen toegang tot dit bedrijf' using errcode='42501'; end if;
+  if not optivio_portal_private.optivio_portal_customer(p_company) then raise exception 'Geen toegang tot dit bedrijf' using errcode='42501'; end if;
   select a.email into customer_email from public.portal_customer_accounts a
     where a.company_id=p_company and a.user_id=auth.uid();
   select jsonb_build_object(
@@ -73,7 +77,7 @@ begin
         'subject',d.data->>'subject','date',d.data->>'date','due_date',d.data->>'due_date',
         'status',d.data->>'status','total',d.data->'total','subtotal',d.data->'subtotal',
         'vat_amount',d.data->'vat_amount','discount',d.data->'discount','notes',d.data->>'notes',
-        'items',d.data->'items') order by d.data->>'created_at' desc)
+        'items',coalesce((select jsonb_agg(jsonb_build_object('description',item->>'description','quantity',item->'quantity','unit',item->>'unit','unit_price',item->'unit_price') order by ord) from jsonb_array_elements(case when jsonb_typeof(d.data->'items')='array' then d.data->'items' else '[]'::jsonb end) with ordinality as i(item,ord)),'[]'::jsonb)) order by d.data->>'created_at' desc)
       from (select id,data from public.company_data
         where company_id=p_company and lower(btrim(data->>'email'))=lower(customer_email)
         and ((data->>'type'='quote' and data->>'status' in ('sent','accepted','rejected'))
@@ -85,11 +89,11 @@ begin
 end;
 $$;
 
-create or replace function public.optivio_portal_request(p_company uuid,p_title text,p_description text,p_location text,p_preferred_date date)
+create or replace function optivio_portal_private.optivio_portal_request(p_company uuid,p_title text,p_description text,p_location text,p_preferred_date date)
 returns void language plpgsql security definer set search_path = '' as $$
 declare customer_name text;
 begin
-  if not public.optivio_portal_customer(p_company) then raise exception 'Geen toegang tot dit bedrijf' using errcode='42501'; end if;
+  if not optivio_portal_private.optivio_portal_customer(p_company) then raise exception 'Geen toegang tot dit bedrijf' using errcode='42501'; end if;
   if p_title is null or char_length(btrim(p_title)) not between 3 and 120
     or p_description is null or char_length(btrim(p_description)) not between 3 and 2000
     or char_length(coalesce(p_location,''))>300
@@ -103,11 +107,11 @@ begin
 end;
 $$;
 
-create or replace function public.optivio_portal_accept_quote(p_company uuid,p_document text)
+create or replace function optivio_portal_private.optivio_portal_accept_quote(p_company uuid,p_document text)
 returns void language plpgsql security definer set search_path = '' as $$
 declare customer_email text;
 begin
-  if not public.optivio_portal_customer(p_company) then raise exception 'Geen toegang tot dit bedrijf' using errcode='42501'; end if;
+  if not optivio_portal_private.optivio_portal_customer(p_company) then raise exception 'Geen toegang tot dit bedrijf' using errcode='42501'; end if;
   select email into customer_email from public.portal_customer_accounts where company_id=p_company and user_id=auth.uid();
   update public.company_data d
   set data=d.data::jsonb || jsonb_build_object('status','accepted','updated_at',now(),'accepted_at',now())
@@ -120,7 +124,7 @@ begin
 end;
 $$;
 
-create or replace function public.optivio_portal_staff_companies()
+create or replace function optivio_portal_private.optivio_portal_staff_companies()
 returns jsonb language sql stable security definer set search_path = '' as $$
   select coalesce(jsonb_agg(jsonb_build_object('id',c.id,'name',c.name,'enabled',coalesce(a.enabled,false)) order by c.name),'[]'::jsonb)
   from public.companies c join public.company_members m on m.company_id=c.id
@@ -128,10 +132,10 @@ returns jsonb language sql stable security definer set search_path = '' as $$
   where m.user_id=auth.uid() and m.role in ('owner','admin');
 $$;
 
-create or replace function public.optivio_portal_staff_home(p_company uuid)
+create or replace function optivio_portal_private.optivio_portal_staff_home(p_company uuid)
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
 begin
-  if not public.optivio_portal_staff(p_company) then raise exception 'Klantportaal niet actief of geen beheerrechten' using errcode='42501'; end if;
+  if not optivio_portal_private.optivio_portal_staff(p_company) then raise exception 'Klantportaal niet actief of geen beheerrechten' using errcode='42501'; end if;
   return jsonb_build_object(
     'customers',coalesce((select jsonb_agg(jsonb_build_object('user_id',c.user_id,'email',c.email,
       'display_name',c.display_name,'active',c.active) order by c.display_name)
@@ -143,11 +147,11 @@ begin
 end;
 $$;
 
-create or replace function public.optivio_portal_staff_link(p_company uuid,p_email text,p_name text)
+create or replace function optivio_portal_private.optivio_portal_staff_link(p_company uuid,p_email text,p_name text)
 returns void language plpgsql security definer set search_path = '' as $$
 declare customer_id uuid; verified_email text;
 begin
-  if not public.optivio_portal_staff(p_company) then raise exception 'Geen beheerrechten' using errcode='42501'; end if;
+  if not optivio_portal_private.optivio_portal_staff(p_company) then raise exception 'Geen beheerrechten' using errcode='42501'; end if;
   if p_name is null or char_length(btrim(p_name)) not between 1 and 120 or p_email is null
     or char_length(p_email)>254 then raise exception 'Vul een naam en e-mailadres in'; end if;
   select id,email into customer_id,verified_email from auth.users
@@ -161,18 +165,18 @@ begin
 end;
 $$;
 
-create or replace function public.optivio_portal_staff_disable(p_company uuid,p_user uuid)
+create or replace function optivio_portal_private.optivio_portal_staff_disable(p_company uuid,p_user uuid)
 returns void language plpgsql security definer set search_path = '' as $$
 begin
-  if not public.optivio_portal_staff(p_company) then raise exception 'Geen beheerrechten' using errcode='42501'; end if;
+  if not optivio_portal_private.optivio_portal_staff(p_company) then raise exception 'Geen beheerrechten' using errcode='42501'; end if;
   update public.portal_customer_accounts set active=false where company_id=p_company and user_id=p_user;
 end;
 $$;
 
-create or replace function public.optivio_portal_staff_assign(p_company uuid,p_task text,p_user uuid)
+create or replace function optivio_portal_private.optivio_portal_staff_assign(p_company uuid,p_task text,p_user uuid)
 returns void language plpgsql security definer set search_path = '' as $$
 begin
-  if not public.optivio_portal_staff(p_company) then raise exception 'Geen beheerrechten' using errcode='42501'; end if;
+  if not optivio_portal_private.optivio_portal_staff(p_company) then raise exception 'Geen beheerrechten' using errcode='42501'; end if;
   if p_user is not null and not exists(select 1 from public.portal_customer_accounts
     where company_id=p_company and user_id=p_user and active) then raise exception 'Klant niet actief'; end if;
   update public.company_tasks set portal_customer_id=p_user
@@ -182,15 +186,82 @@ end;
 $$;
 
 -- No default public execute, including on helper functions.
-revoke all on function public.optivio_portal_staff(uuid), public.optivio_portal_customer(uuid),
-  public.optivio_portal_companies(), public.optivio_portal_home(uuid),
-  public.optivio_portal_request(uuid,text,text,text,date), public.optivio_portal_accept_quote(uuid,text),
-  public.optivio_portal_staff_companies(), public.optivio_portal_staff_home(uuid),
-  public.optivio_portal_staff_link(uuid,text,text), public.optivio_portal_staff_disable(uuid,uuid),
-  public.optivio_portal_staff_assign(uuid,text,uuid) from public, anon, authenticated;
-grant execute on function public.optivio_portal_companies(), public.optivio_portal_home(uuid),
-  public.optivio_portal_request(uuid,text,text,text,date), public.optivio_portal_accept_quote(uuid,text),
-  public.optivio_portal_staff_companies(), public.optivio_portal_staff_home(uuid),
-  public.optivio_portal_staff_link(uuid,text,text), public.optivio_portal_staff_disable(uuid,uuid),
-  public.optivio_portal_staff_assign(uuid,text,uuid) to authenticated;
+revoke all on function optivio_portal_private.optivio_portal_staff(uuid), optivio_portal_private.optivio_portal_customer(uuid),
+  optivio_portal_private.optivio_portal_companies(), optivio_portal_private.optivio_portal_home(uuid),
+  optivio_portal_private.optivio_portal_request(uuid,text,text,text,date), optivio_portal_private.optivio_portal_accept_quote(uuid,text),
+  optivio_portal_private.optivio_portal_staff_companies(), optivio_portal_private.optivio_portal_staff_home(uuid),
+  optivio_portal_private.optivio_portal_staff_link(uuid,text,text), optivio_portal_private.optivio_portal_staff_disable(uuid,uuid),
+  optivio_portal_private.optivio_portal_staff_assign(uuid,text,uuid) from public, anon, authenticated;
+grant execute on function optivio_portal_private.optivio_portal_companies(), optivio_portal_private.optivio_portal_home(uuid),
+  optivio_portal_private.optivio_portal_request(uuid,text,text,text,date), optivio_portal_private.optivio_portal_accept_quote(uuid,text),
+  optivio_portal_private.optivio_portal_staff_companies(), optivio_portal_private.optivio_portal_staff_home(uuid),
+  optivio_portal_private.optivio_portal_staff_link(uuid,text,text), optivio_portal_private.optivio_portal_staff_disable(uuid,uuid),
+  optivio_portal_private.optivio_portal_staff_assign(uuid,text,uuid) to authenticated;
+
+
+-- Public RPC entrypoints are SECURITY INVOKER. Privileged implementations live in a non-exposed schema and validate auth.uid() and company membership.
+create or replace function public.optivio_portal_companies()
+returns jsonb language sql stable security invoker set search_path = '' as $$
+  select optivio_portal_private.optivio_portal_companies();
+$$;
+revoke all on function public.optivio_portal_companies() from public, anon, authenticated;
+grant execute on function public.optivio_portal_companies() to authenticated;
+
+create or replace function public.optivio_portal_home(p_company uuid)
+returns jsonb language sql stable security invoker set search_path = '' as $$
+  select optivio_portal_private.optivio_portal_home(p_company);
+$$;
+revoke all on function public.optivio_portal_home(uuid) from public, anon, authenticated;
+grant execute on function public.optivio_portal_home(uuid) to authenticated;
+
+create or replace function public.optivio_portal_request(p_company uuid, p_title text, p_description text, p_location text, p_preferred_date date)
+returns void language sql volatile security invoker set search_path = '' as $$
+  select optivio_portal_private.optivio_portal_request(p_company, p_title, p_description, p_location, p_preferred_date);
+$$;
+revoke all on function public.optivio_portal_request(uuid,text,text,text,date) from public, anon, authenticated;
+grant execute on function public.optivio_portal_request(uuid,text,text,text,date) to authenticated;
+
+create or replace function public.optivio_portal_accept_quote(p_company uuid, p_document text)
+returns void language sql volatile security invoker set search_path = '' as $$
+  select optivio_portal_private.optivio_portal_accept_quote(p_company, p_document);
+$$;
+revoke all on function public.optivio_portal_accept_quote(uuid,text) from public, anon, authenticated;
+grant execute on function public.optivio_portal_accept_quote(uuid,text) to authenticated;
+
+create or replace function public.optivio_portal_staff_companies()
+returns jsonb language sql stable security invoker set search_path = '' as $$
+  select optivio_portal_private.optivio_portal_staff_companies();
+$$;
+revoke all on function public.optivio_portal_staff_companies() from public, anon, authenticated;
+grant execute on function public.optivio_portal_staff_companies() to authenticated;
+
+create or replace function public.optivio_portal_staff_home(p_company uuid)
+returns jsonb language sql stable security invoker set search_path = '' as $$
+  select optivio_portal_private.optivio_portal_staff_home(p_company);
+$$;
+revoke all on function public.optivio_portal_staff_home(uuid) from public, anon, authenticated;
+grant execute on function public.optivio_portal_staff_home(uuid) to authenticated;
+
+create or replace function public.optivio_portal_staff_link(p_company uuid, p_email text, p_name text)
+returns void language sql volatile security invoker set search_path = '' as $$
+  select optivio_portal_private.optivio_portal_staff_link(p_company, p_email, p_name);
+$$;
+revoke all on function public.optivio_portal_staff_link(uuid,text,text) from public, anon, authenticated;
+grant execute on function public.optivio_portal_staff_link(uuid,text,text) to authenticated;
+
+create or replace function public.optivio_portal_staff_disable(p_company uuid, p_user uuid)
+returns void language sql volatile security invoker set search_path = '' as $$
+  select optivio_portal_private.optivio_portal_staff_disable(p_company, p_user);
+$$;
+revoke all on function public.optivio_portal_staff_disable(uuid,uuid) from public, anon, authenticated;
+grant execute on function public.optivio_portal_staff_disable(uuid,uuid) to authenticated;
+
+create or replace function public.optivio_portal_staff_assign(p_company uuid, p_task text, p_user uuid)
+returns void language sql volatile security invoker set search_path = '' as $$
+  select optivio_portal_private.optivio_portal_staff_assign(p_company, p_task, p_user);
+$$;
+revoke all on function public.optivio_portal_staff_assign(uuid,text,uuid) from public, anon, authenticated;
+grant execute on function public.optivio_portal_staff_assign(uuid,text,uuid) to authenticated;
+
+notify pgrst, 'reload schema';
 commit;
