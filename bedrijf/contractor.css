@@ -8,3 +8,5 @@ body{background:var(--bg)}.app{max-width:1450px;padding:0 24px 80px}.topbar{bord
 :root[data-bouw-brand] .side-btn.active,:root[data-bouw-brand] .side-btn:hover{background:#ffffff28}
 :root[data-bouw-brand] .btn:not(.secondary):not(.white):not(.outline-light):not(.link):not(.danger){background:var(--bouw-brand)}
 :root[data-bouw-brand] .stat,:root[data-bouw-brand] .mail-panel{border-left-color:var(--bouw-accent)}
+
+.work-stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:1rem}.work-stats .stat{cursor:default}#worklog .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}#worklog .filters select{flex:1;min-width:125px}#worklog .details{white-space:pre-wrap;overflow-wrap:anywhere}

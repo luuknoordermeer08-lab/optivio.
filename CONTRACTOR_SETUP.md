@@ -21,3 +21,10 @@ Klik op een herkend document, controleer leverancier, nummer, bedragen, btw, dat
 - `node tests/document-extraction.mjs`: synthetische Nederlandse / Engelse bedragen, datums, offerteherkenning en PDF-scanfallback.
 - `tests/contractor-rls.sql`: test met tijdelijke records en gecontroleerde rollback. Verifieert project- en documentrechten en afscherming tussen bedrijven.
 - Live Gmail met echte berichten moet door de bevoegde gebruiker in de app worden getest. Tekstherkenning kan fouten maken; controleer altijd het originele document.
+
+## Bouw versie 5
+- Nieuwe module **Meer → Uren & werkbonnen** (op desktop direct in het menu). Kies een bestaand project; registreer uren per medewerker of een digitale werkbon. Afdrukken/PDF via de browser en CSV-export van de laatste 500 registraties.
+- Gegevens staan in `public.optivio_worklog`; RLS staat uitsluitend bestaande eigenaar-/beheerderaccounts van het geselecteerde bedrijf toe. De medewerkernaam is een registratieveld; de bestaande medewerkerrol heeft nog geen zelfstandige Bouw-login.
+- Werkbonnen zijn interne werkregistraties, geen digitaal ondertekende klantverklaringen.
+- De interactieve publieke demo op `/demo/` gebruikt uitsluitend fictieve gegevens in browsergeheugen. Er zijn geen externe API-aanroepen of echte e-mails.
+- De bestaande Gmail- en documentcontrole blijft ongewijzigd. De parser-fixturetest slaagt; test OAuth, live import en de ontvangst van een echte uitnodigingsmail met een geautoriseerd testaccount vóór klantoplevering.

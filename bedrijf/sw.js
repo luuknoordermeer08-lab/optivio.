@@ -1,8 +1,8 @@
 'use strict';
-const CACHE='optivio-bedrijf-v4';
+const CACHE='optivio-bedrijf-v5';
 const ROOT=self.registration.scope;
 const url=p=>new URL(p,ROOT).href;
-const ASSETS=['./','./index.html','./manifest.json?v=4','./icon-192.png','./icon-512.png','./app.js?v=4','./contractor.css?v=4','../portal-assets/ui.css','../portal-assets/common.js','../portal-assets/config.js'].map(url);
+const ASSETS=['./','./index.html','./manifest.json?v=5','./icon-192.png','./icon-512.png','./app.js?v=5','./contractor.css?v=5','../portal-assets/ui.css','../portal-assets/common.js','../portal-assets/config.js'].map(url);
 const ALLOWED=new Set(ASSETS);
 const INDEX=url('./index.html');
 self.addEventListener('install',event=>event.waitUntil(

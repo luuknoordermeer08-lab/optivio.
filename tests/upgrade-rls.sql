@@ -1,0 +1,41 @@
+do $test$
+declare a uuid:=gen_random_uuid(); b uuid:=gen_random_uuid(); u uuid:=gen_random_uuid(); v uuid:=gen_random_uuid(); t uuid:=gen_random_uuid(); foreign_task uuid:=gen_random_uuid(); platform uuid; n integer; blocked boolean; lead uuid:=gen_random_uuid(); bill uuid:=gen_random_uuid();
+begin
+ begin
+ select user_id into platform from optivio_control_private.admins limit 1;
+ if platform is null then raise exception 'Missing platform admin'; end if;
+ insert into auth.users(id,email,email_confirmed_at) values(u,u::text||'@example.invalid',now()),(v,v::text||'@example.invalid',now());
+ insert into public.companies(id,name) values(a,'Temporary upgrade test A'),(b,'Temporary upgrade test B');
+ insert into public.company_members(company_id,user_id,role) values(a,u,'admin');
+ insert into optivio_control_private.accounts(company_id,status,monthly_cents,next_bill_on) values(a,'active',19900,current_date) on conflict(company_id) do update set status='active',monthly_cents=19900,next_bill_on=current_date;
+ insert into public.company_tasks(id,company_id,title) values(t,a,'Temporary A'),(foreign_task,b,'Temporary B');
+ perform set_config('request.jwt.claim.sub',u::text,true);
+ execute 'set local role authenticated';
+ insert into public.optivio_worklog(company_id,project_id,kind,work_date,employee,minutes,description) values(a,t,'hours',current_date,'Test employee',90,'Test');
+ select count(*) into n from public.optivio_worklog where company_id=a; if n<>1 then raise exception 'Staff read failed';end if;
+ update public.optivio_worklog set minutes=120 where company_id=a;get diagnostics n=row_count;if n<>1 then raise exception 'Staff update failed';end if;
+ blocked:=false;begin insert into public.optivio_worklog(company_id,project_id,kind,work_date,employee,minutes,description) values(a,foreign_task,'hours',current_date,'Test',30,'Foreign');exception when insufficient_privilege then blocked:=true;end;if not blocked then raise exception 'Cross-company project accepted';end if;
+ blocked:=false;begin insert into public.optivio_sales_leads(company_name) values('Denied');exception when insufficient_privilege then blocked:=true;end;if not blocked then raise exception 'Staff accessed platform leads';end if;
+ execute 'reset role';
+ perform set_config('request.jwt.claim.sub',v::text,true);
+ execute 'set local role authenticated';
+ select count(*) into n from public.optivio_worklog where company_id=a;if n<>0 then raise exception 'Foreign worklog readable';end if;
+ execute 'reset role';
+ perform set_config('request.jwt.claim.sub',platform::text,true);
+ execute 'set local role authenticated';
+ insert into public.optivio_sales_leads(id,company_name) values(lead,'Temporary lead');
+ update public.optivio_sales_leads set status='contacted' where id=lead;get diagnostics n=row_count;if n<>1 then raise exception 'Lead update failed';end if;
+ insert into public.optivio_bill_drafts(id,company_id,bill_on,amount_cents) values(bill,a,current_date,19900);
+ update public.optivio_bill_drafts set state='handled' where id=bill;get diagnostics n=row_count;if n<>1 then raise exception 'Bill update failed';end if;
+ execute 'reset role';
+ if not exists(select 1 from optivio_control_private.accounts where company_id=a and next_bill_on=(current_date+interval '1 month')::date) then raise exception 'Billing date was not advanced';end if;
+ perform set_config('request.jwt.claim.sub',u::text,true);
+ execute 'set local role authenticated';
+ select count(*) into n from public.optivio_sales_leads where id=lead;if n<>0 then raise exception 'Staff can read platform lead';end if;
+ select count(*) into n from public.optivio_bill_drafts where id=bill;if n<>0 then raise exception 'Staff can read platform billing';end if;
+ execute 'reset role';
+ raise exception using errcode='Z0001',message='Rollback test';
+ exception when sqlstate 'Z0001' then null;
+ end;
+end;$test$;
+select 'PASS: worklog CRUD, cross-company isolation, platform-only leads and billing, monthly date advancement, rollback' as result;

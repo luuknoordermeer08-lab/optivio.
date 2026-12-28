@@ -33,9 +33,10 @@ const statuses={unconfigured:'Nog instellen',trial:'Proefperiode',active:'Actief
 const roleLabels={owner:'Eigenaar',admin:'Beheerder',member:'Medewerker'};
 const actionLabels={company_created:'Bedrijf toegevoegd',company_updated:'Bedrijf bijgewerkt',settings_updated:'Huisstijl gewijzigd',member_added:'Gebruiker gekoppeld',member_role:'Gebruikersrol gewijzigd',member_removed:'Toegang ingetrokken',payment_recorded:'Ontvangst geregistreerd',payment_void:'Ontvangst gecorrigeerd'};
 const featureLabels={tasks:'Projecten en planning',emails:'Gmail',documents:'Documentcontrole',invoices:'Offertes en facturen',finance:'Verkoopadministratie',materials:'Materialen en voorraad',bouw_branding:'Aangepaste huisstijl in Bouw toepassen'};
-const titles={overview:'Overzicht',companies:'Bedrijven',detail:'Bedrijf beheren',subscriptions:'Abonnementen',payments:'Betalingen',activity:'Activiteiten',system:'Systeemstatus',more:'Meer'};
+const titles={overview:'Overzicht',companies:'Bedrijven',detail:'Bedrijf beheren',leads:'Leads & verkoop',subscriptions:'Abonnementen',payments:'Betalingen',activity:'Activiteiten',system:'Systeemstatus',more:'Meer'};
 const views=Object.keys(titles);
 const empty=msg=>el('div','empty',msg);
+let salesLeads=[],billDrafts=[],adminExtraError='',editingLead=null;
 let db,sessionUser=null,state={companies:[],payments:[],activity:[],summary:{}},detail=null,page='overview',activeTab='profile',epoch=0,paymentId=null,refreshVersion=0,detailVersion=0;
 function notice(msg,kind=''){const n=$('notice');n.textContent=msg||'';n.className='notice '+kind;n.hidden=!msg}
 function loginError(msg){text('loginError',msg||'');$('loginError').hidden=!msg}
@@ -57,7 +58,7 @@ function displayPage(p){
  if(!views.includes(p)||p==='detail'&&!detail)return;
  page=p;for(const id of views)$(id).hidden=id!==p;
  text('pageTitle',titles[p]);
- for(const n of document.querySelectorAll('[data-page]')){if(!n.closest('aside,nav'))continue;const on=n.dataset.page===p||p==='detail'&&n.dataset.page==='companies'||['activity','system'].includes(p)&&n.dataset.page==='more';n.classList.toggle('active',on);n.setAttribute('aria-current',on?'page':'false')}
+ for(const n of document.querySelectorAll('[data-page]')){if(!n.closest('aside,nav'))continue;const on=n.dataset.page===p||p==='detail'&&n.dataset.page==='companies'||['activity','system','leads'].includes(p)&&n.dataset.page==='more';n.classList.toggle('active',on);n.setAttribute('aria-current',on?'page':'false')}
  window.scrollTo({top:0,behavior:'auto'});
 }
 function tab(t){activeTab=t;for(const n of document.querySelectorAll('[data-tab]')){n.classList.toggle('active',n.dataset.tab===t);n.setAttribute('aria-selected',String(n.dataset.tab===t))}for(const id of ['profile','members','brand'])$(id+'Tab').hidden=id!==t}
@@ -93,8 +94,8 @@ function renderPayments(){const s=state.summary;
  setList('paymentList',state.payments.length?state.payments.map(p=>{const n=el('div','compact-row'),r=el('div','row-actions');r.append(el('b','',money(p.amount_cents)),boolPill(p.status==='received','Ontvangen','Gecorrigeerd'));if(p.status==='received')r.append(button('Corrigeren',b=>{if(!confirm('Deze ontvangstregistratie corrigeren? Dit is geen terugbetaling via de bank.'))return;return busy(b,async()=>{await api('void_payment',{company_id:p.company_id,payment_id:p.id});await refresh();notice('Ontvangstregistratie gecorrigeerd.','ok')})},'danger small'));n.append(details(p.company_name,[fmtDate(p.paid_on),p.reference].filter(Boolean).join(' · ')),r);return n}):[empty('Nog geen ontvangsten geregistreerd.')]);
 }
 function renderSystem(){const cs=state.companies;setList('systemMetrics',[metric('Database', 'Verbonden','Laatste geslaagde aanvraag','system'),metric('Gmail gekoppeld',cs.filter(c=>c.gmail_connected).length,'Tokenstatus niet live getest','mail'),metric('Zonder eigenaar',cs.filter(c=>!Number(c.owners)).length,'Onboarding nodig','users')]);$('systemList').replaceChildren(companyTable(cs,'system'))}
-function render(){renderOverview();renderCompanies();renderSubscriptions();renderPayments();renderSystem();setList('allActivity',activityRows(state.activity))}
-async function refresh(){const e=epoch,r=++refreshVersion;syncLabel('Verbinden…');try{const data=await api('dashboard');if(e!==epoch||r!==refreshVersion)return false;state={companies:data.companies||[],payments:data.payments||[],activity:data.activity||[],summary:data.summary||{}};render();syncLabel('Verbonden · '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}));return true}catch(err){if(e!==epoch||r!==refreshVersion)return false;syncLabel('Niet bijgewerkt');throw err}}
+function render(){renderLeadList();renderBillQueue();renderOverview();renderCompanies();renderSubscriptions();renderPayments();renderSystem();setList('allActivity',activityRows(state.activity))}
+async function refresh(){const e=epoch,r=++refreshVersion;syncLabel('Verbinden…');try{const data=await api('dashboard');if(e!==epoch||r!==refreshVersion)return false;state={companies:data.companies||[],payments:data.payments||[],activity:data.activity||[],summary:data.summary||{}};render();await loadExtras();if(e!==epoch||r!==refreshVersion)return false;syncLabel('Verbonden · '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}));return true}catch(err){if(e!==epoch||r!==refreshVersion)return false;syncLabel('Niet bijgewerkt');throw err}}
 function colColor(v,d){return /^#[0-9a-f]{6}$/i.test(v||'')?v:d}
 function preview(){
  const n=$('brandPreview');n.style.background=val('primaryColor');text('previewName',val('profileName')||detail?.company?.name||'Bedrijf');const logo=$('previewLogo');logo.replaceChildren(el('span','',(detail?.company?.name||'O').slice(0,1)));
@@ -107,6 +108,9 @@ function renderDetail(){
  setList('detailHealth',[metric('Gebruikers',d.members?.length??0,'Bedrijfstoegang','users'),metric('Projecten',d.health?.projects??0,'Bestaande bedrijfsgegevens','companies'),metric('Documentcontrole',d.health?.review??0,'Te beoordelen documenten','activity'),metric('Gmail',d.health?.gmail_connected?'Gekoppeld':'Niet gekoppeld','Koppelen in Bouw','mail')]);
  for(const [k,v] of Object.entries({profileName:c.name,profileEmail:a.contact_email,profilePhone:a.phone,profileWebsite:a.website,profilePlan:a.plan||'Optivio Bouw',profileStatus:a.status||'unconfigured',profileMonthly:(Number(a.monthly_cents)||0)/100,profileSetup:(Number(a.setup_cents)||0)/100,profileStart:a.starts_on,profileNext:a.next_bill_on,profileNotes:a.notes,brandLogo:s.logo_url,brandWelcome:s.welcome_message,primaryColor:colColor(s.primary_color,'#172554'),accentColor:colColor(s.accent_color,'#3b82f6')}))set(k,v);
  setList('featureList',Object.entries(featureLabels).map(([k,l])=>{const label=el('label','feature-toggle',l),cb=el('input');cb.type='checkbox';cb.dataset.feature=k;cb.checked=k==='bouw_branding'?s.feature_flags?.[k]===true:s.feature_flags?.[k]!==false;label.append(cb);return label}));
+ const owner=d.members?.find(m=>m.role==='owner'&&m.verified);
+ const checklist=[['Bedrijf aangemaakt',true,null],['Eigenaar gekoppeld en geverifieerd',!!owner,'members'],['Pakket en maandprijs afgesproken',a.status==='active'&&Number(a.monthly_cents)>0,'profile'],['Volgende factuurdatum ingesteld',!!a.next_bill_on,'profile'],['Gmail gekoppeld (optioneel)',!!d.health?.gmail_connected,null]];
+ setList('onboardChecklist',checklist.map(([label,done,target])=>{const n=el('div','compact-row');n.append(details(label,done?'Gereed':'Nog regelen'),boolPill(done,'Gereed','Open'));if(target&&!done)n.append(button('Instellen',()=>tab(target),'secondary small'));return n}));
  preview();renderMembers();tab(activeTab);
 }
 function renderMembers(){
@@ -123,7 +127,7 @@ async function openCompany(cid,keepTab=false){const e=epoch,r=++detailVersion;co
 async function reloadCompany(cid){await refresh();if(page==='detail'&&detail?.company.id===cid)await openCompany(cid,true)}
 function showDialog(id){const d=$(id);d.querySelectorAll('.dialog-error').forEach(n=>{n.hidden=true;n.textContent=''});d.showModal()}
 function hideDialog(id){$(id).close()}
-function resetPrivate(){epoch++;refreshVersion++;detailVersion++;sessionUser=null;detail=null;state={companies:[],payments:[],activity:[],summary:{}};for(const d of document.querySelectorAll('dialog[open]'))d.close();for(const id of ['metrics','onboarding','revenueChart','recentCompanies','recentActivity','companyList','detailHealth','memberList','featureList','subList','subscriptionMetrics','paymentMetrics','paymentList','allActivity','systemMetrics','systemList'])$(id).replaceChildren();for(const id of ['profileForm','brandForm','memberForm','paymentForm','newCompanyForm'])$(id).reset();for(const id of ['detailName','detailId','detailStatus','accountEmail','previewName','memberCompany'])text(id,'');$('previewLogo').replaceChildren();$('paymentCompany').replaceChildren();set('companySearch','');set('companyFilter','all');$('workspace').hidden=true;$('loginScreen').hidden=false;set('password','');notice('')}
+function resetPrivate(){salesLeads=[];billDrafts=[];adminExtraError='';editingLead=null;for(const id of ['leadList','leadMetrics','billList','dueBills'])$(id).replaceChildren();$('leadForm').reset();epoch++;refreshVersion++;detailVersion++;sessionUser=null;detail=null;state={companies:[],payments:[],activity:[],summary:{}};for(const d of document.querySelectorAll('dialog[open]'))d.close();for(const id of ['metrics','onboarding','revenueChart','recentCompanies','recentActivity','companyList','detailHealth','onboardChecklist','memberList','featureList','subList','subscriptionMetrics','paymentMetrics','paymentList','allActivity','systemMetrics','systemList'])$(id).replaceChildren();for(const id of ['profileForm','brandForm','memberForm','paymentForm','newCompanyForm'])$(id).reset();for(const id of ['detailName','detailId','detailStatus','accountEmail','previewName','memberCompany'])text(id,'');$('previewLogo').replaceChildren();$('paymentCompany').replaceChildren();set('companySearch','');set('companyFilter','all');$('workspace').hidden=true;$('loginScreen').hidden=false;set('password','');notice('')}
 async function startSession(){
  const e=epoch;const {data,error}=await db.auth.getSession();if(error)throw error;
  if(e!==epoch)return;
@@ -136,6 +140,40 @@ async function startSession(){
  }catch(e){resetPrivate();await db.auth.signOut({scope:'local'});loginError(errorText(e))}
 }
 async function logout(){resetPrivate();const {error}=await db.auth.signOut({scope:'local'});if(error)loginError('Uitloggen mislukt: '+error.message);else loginError('')}
+
+const leadPhases={new:'Nieuw',contacted:'Benaderd',replied:'Reactie',demo:'Demo gepland',proposal:'Voorstel',won:'Klant',lost:'Afgevallen'};
+async function extraQuery(q){const {data,error}=await q;if(error)throw error;return data||[]}
+async function loadExtras(){
+ const e=epoch;try{const [l,b]=await Promise.all([extraQuery(db.from('optivio_sales_leads').select('*').order('created_at',{ascending:false}).limit(1000)),extraQuery(db.from('optivio_bill_drafts').select('*').order('bill_on',{ascending:false}).limit(500))]);if(e!==epoch)return;salesLeads=l;billDrafts=b;adminExtraError=''}catch(err){if(e!==epoch)return;salesLeads=[];billDrafts=[];adminExtraError=errorText(err)}
+ renderLeadList();renderBillQueue();
+}
+function renderLeadList(){
+ const active=salesLeads.filter(l=>!['won','lost'].includes(l.status));
+ const overdue=active.filter(l=>l.follow_up&&l.follow_up<=day());
+ setList('leadMetrics',[metric('Open leads',active.length,'In je verkoopproces','users'),metric('Opvolgen',overdue.length,'Vandaag of eerder','clock'),metric('Klant geworden',salesLeads.filter(l=>l.status==='won').length,'Gewonnen leads','companies')]);
+ if(adminExtraError){$('leadList').replaceChildren(empty('Leads laden mislukt: '+adminExtraError));return}
+ const q=val('leadSearch').toLowerCase().trim(),f=val('leadFilter');
+ const filtered=salesLeads.filter(l=>(f==='all'||l.status===f)&&[l.company_name,l.contact_name,l.email,l.phone,l.notes].join(' ').toLowerCase().includes(q)).sort((a,b)=>(a.follow_up||'9999').localeCompare(b.follow_up||'9999'));
+ $('leadList').replaceChildren(table(['Bedrijf','Fase','Volgende actie','Actie'],filtered.map(l=>[details(l.company_name,[l.contact_name,l.phone,l.email].filter(Boolean).join(' · ')),el('span','pill '+(l.status==='won'?'good':l.status==='lost'?'bad':'info'),leadPhases[l.status]),details(fmtDate(l.follow_up),l.follow_up&&l.follow_up<=day()&&!['won','lost'].includes(l.status)?'Opvolgen':' '),button('Open',()=>openLead(l))])));
+}
+function openLead(l=null){editingLead=l;$('leadForm').reset();text('leadDialogTitle',l?'Lead bewerken':'Nieuwe lead');set('leadCompany',l?.company_name||'');set('leadContact',l?.contact_name||'');set('leadEmail',l?.email||'');set('leadPhone',l?.phone||'');set('leadStatus',l?.status||'new');set('leadDate',l?.follow_up||'');set('leadNotes',l?.notes||'');$('deleteLead').hidden=!l;showDialog('leadDialog')}
+function dueCompanies(){return state.companies.filter(c=>c.status==='active'&&c.next_bill_on&&Number(c.monthly_cents)>0).sort((a,b)=>a.next_bill_on.localeCompare(b.next_bill_on))}
+function renderBillQueue(){
+ if(adminExtraError){$('dueBills').replaceChildren(empty('Factuurplanning laden mislukt: '+adminExtraError));$('billList').replaceChildren();$('prepareBills').disabled=true;return}
+ const cs=dueCompanies();const missing=cs.filter(c=>c.next_bill_on<=day()&&!billDrafts.some(b=>b.company_id===c.id&&b.bill_on===c.next_bill_on));$('prepareBills').disabled=!missing.length;
+ $('dueBills').replaceChildren(table(['Bedrijf','Factuurdatum','Bedrag excl. btw','Status'],cs.map(c=>[c.name,fmtDate(c.next_bill_on),money(c.monthly_cents),el('span','pill '+(c.next_bill_on<=day()?'warn':'info'),billDrafts.some(b=>b.company_id===c.id&&b.bill_on===c.next_bill_on)?'Concept aanwezig':c.next_bill_on<=day()?'Te maken':'Gepland')])));
+ $('billList').replaceChildren(table(['Bedrijf','Datum','Bedrag excl. btw','Status / actie'],billDrafts.map(b=>{const n=el('div','row-actions');n.append(el('span','pill '+(b.state==='handled'?'good':'warn'),{draft:'Concept',handled:'Afgehandeld',void:'Vervallen'}[b.state]));if(b.state==='draft'){
+ n.append(button('Afhandelen',btn=>busy(btn,async()=>{if(!confirm('Dit concept afhandelen en de volgende factuurdatum één maand doorschuiven (als die nog overeenkomt)? Dit verstuurt geen factuur en registreert geen betaling.'))return;await extraQuery(db.from('optivio_bill_drafts').update({state:'handled'}).eq('id',b.id).eq('state','draft').select('id').single());await refresh();notice('Concept afgehandeld. De factuurdatum schuift door als die nog overeenkwam.','ok')}),'secondary small'));
+ n.append(button('Vervallen',btn=>busy(btn,async()=>{if(!confirm('Dit concept laten vervallen?'))return;await extraQuery(db.from('optivio_bill_drafts').update({state:'void'}).eq('id',b.id).eq('state','draft').select('id').single());await loadExtras()}),'secondary small'))}
+ return [state.companies.find(c=>c.id===b.company_id)?.name||'Bedrijf',fmtDate(b.bill_on),money(b.amount_cents),n]})));
+}
+async function prepareBills(){
+ const pending=dueCompanies().filter(c=>c.next_bill_on<=day()&&!billDrafts.some(b=>b.company_id===c.id&&b.bill_on===c.next_bill_on));
+ if(!pending.length)return;if(!confirm(pending.length+' factuurconcept(en) aanmaken? Er worden geen facturen verstuurd en geen bedragen afgeschreven.'))return;
+ // unique company + bill date prevents duplicate concepts across tabs.
+ const {error}=await db.from('optivio_bill_drafts').upsert(pending.map(c=>({company_id:c.id,bill_on:c.next_bill_on,amount_cents:c.monthly_cents})),{onConflict:'company_id,bill_on',ignoreDuplicates:true});if(error)throw error;await loadExtras();notice('Factuurconcepten voorbereid. Controleer ze voordat je factureert.','ok')
+}
+
 function dateHeading(){const now=new Date(),hour=Number(new Intl.DateTimeFormat('nl-NL',{timeZone:'Europe/Amsterdam',hour:'numeric',hourCycle:'h23'}).format(now)),g=hour<12?'Goedemorgen':hour<18?'Goedemiddag':'Goedenavond';$('overview').querySelector('h1').textContent=g+', Optivio.';text('todayText',new Intl.DateTimeFormat('nl-NL',{timeZone:'Europe/Amsterdam',weekday:'long',day:'numeric',month:'long'}).format(now)+' · Jouw bedrijven en abonnementen.')}
 function setupInstall(){
  let prompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;$('install').hidden=false});$('install').onclick=async()=>{if(prompt){await prompt.prompt();await prompt.userChoice;prompt=null;$('install').hidden=true}};
@@ -146,7 +184,7 @@ function setupInstall(){
 try{
  if(!window.supabase||!window.OPTIVIO_CONFIG)throw Error('De verbinding met Supabase kon niet worden geladen.');
  db=window.supabase.createClient(window.OPTIVIO_CONFIG.url,window.OPTIVIO_CONFIG.key,{auth:{storageKey:'optivio-control-auth-v1',detectSessionInUrl:false}});
- dateHeading();setupInstall();
+ dateHeading();setupInstall();$('newLead').onclick=()=>openLead();$('leadSearch').oninput=renderLeadList;$('leadFilter').onchange=renderLeadList;$('refreshLeads').onclick=()=>busy($('refreshLeads'),loadExtras);$('prepareBills').onclick=async()=>{await busy($('prepareBills'),prepareBills);renderBillQueue()};$('leadForm').onsubmit=e=>{e.preventDefault();busy($('saveLead'),async()=>{const p={company_name:val('leadCompany').trim(),contact_name:val('leadContact').trim(),email:val('leadEmail').trim(),phone:val('leadPhone').trim(),status:val('leadStatus'),follow_up:val('leadDate')||null,notes:val('leadNotes')};await extraQuery(editingLead?db.from('optivio_sales_leads').update(p).eq('id',editingLead.id).select('id').single():db.from('optivio_sales_leads').insert(p).select('id').single());hideDialog('leadDialog');await loadExtras();notice('Lead opgeslagen.','ok')})};$('deleteLead').onclick=()=>busy($('deleteLead'),async()=>{if(!editingLead||!confirm('Deze lead definitief verwijderen?'))return;await extraQuery(db.from('optivio_sales_leads').delete().eq('id',editingLead.id).select('id').single());hideDialog('leadDialog');await loadExtras();notice('Lead verwijderd.','ok')});
  for(const n of document.querySelectorAll('[data-page]'))n.onclick=()=>{detailVersion++;displayPage(n.dataset.page);notice('')};
  for(const n of document.querySelectorAll('[data-tab]'))n.onclick=()=>tab(n.dataset.tab);
  for(const n of document.querySelectorAll('[data-close]'))n.onclick=()=>hideDialog(n.dataset.close);

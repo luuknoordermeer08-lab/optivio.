@@ -23,3 +23,10 @@ De Edge Function valideert de Auth-sessie server-side, gebruikt uitsluitend serv
 ## Tests
 `tests/control-rls.sql` test tijdelijk aangemaakte gegevens met rollback: toegang, bedrijven, huisstijl, laatste eigenaar, betaling, duplicaat en correctie.
 `tests/control-smoke.cjs` test de gebruikersinterface met een lokale mockbackend en een geïnstalleerde Chromium-binary.
+
+## Control versie 2
+- **Leads** (desktopmenu / mobiel Meer): contactpersoon, contactgegevens, fase, opvolgdatum en notities. Alleen platformbeheerders hebben toegang via RLS.
+- Elk bedrijfsdetail bevat een onboardingchecklist op basis van werkelijke registratiegegevens. De bestaande uitnodigingsflow blijft behouden.
+- **Abonnementen → Factuurplanning**: berekent open factuurdata uit de actieve abonnementen. Maak vervallen concepten in één keer aan; duplicaten op bedrijf en factuurdatum worden door de database geweigerd. Afhandelen schuift de bestaande factuurdatum met één kalendermaand door indien het actieve abonnement nog op dezelfde factuurdatum staat. Dat is een interne administratiehandeling, geen factuur, betaalverzoek, incasso of ontvangst. Een echte betaalprovider/boekhoudkoppeling ontbreekt nog.
+- Migraties `20261228002624_optivio_worklog_leads_billing.sql` en `20261228003413_optivio_bill_date_advance.sql` zijn toegepast op het bestaande Bouw/Control-project.
+- `tests/upgrade-rls.sql` test met tijdelijke records en rollback: bedrijfsisolatie, platformrechten, conceptafhandeling en volgende factuurdatum.
