@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='optivio-control-v2',root=self.registration.scope,url=p=>new URL(p,root).href;
-const ASSETS=['./','./index.html','./manifest.json','./control.css?v=2','./control.js?v=2','../portal-assets/config.js','icon-192.png','icon-512.png'].map(url);
+const CACHE='optivio-control-v3',root=self.registration.scope,url=p=>new URL(p,root).href;
+const ASSETS=['./','./index.html','./manifest.json','./control.css?v=3','./control.js?v=3','../portal-assets/config.js','icon-192.png','icon-512.png'].map(url);
 const ALLOWED=new Set(ASSETS),INDEX=url('./index.html');
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(a=>new Request(a,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('optivio-control-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

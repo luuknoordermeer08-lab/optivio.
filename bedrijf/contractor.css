@@ -10,3 +10,5 @@ body{background:var(--bg)}.app{max-width:1450px;padding:0 24px 80px}.topbar{bord
 :root[data-bouw-brand] .stat,:root[data-bouw-brand] .mail-panel{border-left-color:var(--bouw-accent)}
 
 .work-stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:1rem}.work-stats .stat{cursor:default}#worklog .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}#worklog .filters select{flex:1;min-width:125px}#worklog .details{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.auto-gap{margin-top:16px}.auto-home{margin:0 0 16px}.auto-check{display:flex;align-items:flex-start;gap:12px;margin:12px 0;line-height:1.5}.auto-check input{width:auto;min-width:18px;height:18px;flex-shrink:0;margin-top:3px}.auto-home .section-head p{margin:6px 0 0}#photoForm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:15px 0}#photoForm input{min-width:180px;flex:1}#assistAnswer,#acceptPreview{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}#autoMailBadge{font-size:clamp(1.1rem,3vw,1.8rem)}#autoQueue .entry{border-left:3px solid #7fa68d}#projectCalc .labelled{margin:12px 0}#supportList .details{white-space:pre-wrap}

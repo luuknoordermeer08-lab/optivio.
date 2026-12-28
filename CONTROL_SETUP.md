@@ -30,3 +30,11 @@ De Edge Function valideert de Auth-sessie server-side, gebruikt uitsluitend serv
 - **Abonnementen → Factuurplanning**: berekent open factuurdata uit de actieve abonnementen. Maak vervallen concepten in één keer aan; duplicaten op bedrijf en factuurdatum worden door de database geweigerd. Afhandelen schuift de bestaande factuurdatum met één kalendermaand door indien het actieve abonnement nog op dezelfde factuurdatum staat. Dat is een interne administratiehandeling, geen factuur, betaalverzoek, incasso of ontvangst. Een echte betaalprovider/boekhoudkoppeling ontbreekt nog.
 - Migraties `20261228002624_optivio_worklog_leads_billing.sql` en `20261228003413_optivio_bill_date_advance.sql` zijn toegepast op het bestaande Bouw/Control-project.
 - `tests/upgrade-rls.sql` test met tijdelijke records en rollback: bedrijfsisolatie, platformrechten, conceptafhandeling en volgende factuurdatum.
+
+## Control 3
+- Bedrijf aanmaken + optioneel direct eigenaar uitnodigen, alleen na expliciete bevestiging. Abonnement blijft administratief ongeactiveerd tot afgesproken.
+- Gebruikers → Teammedewerker uitnodigen: afzonderlijke beperkte access-record, geen algemene bedrijfsrol. Intrekken blokkeert toegang direct. Alleen platformbeheerder kan teamtoegang aanmaken; de eigenaar/admin wijst klussen toe in Bouw.
+- Support: klantvragen, status en antwoorden; privé per bedrijf, platformbeheerder kan reageren. Leadagenda volgt automatisch geregistreerde opvolgdata; omzetdoelcalculator is indicatief en heeft geen financiële werking.
+- Dagelijkse factuurconcepten worden automatisch voorbereid door cron, maximaal één record per bedrijf en factuurdatum. Geen incasso of verzending. Afhandelen verschuift de factuurdatum zoals in versie 2.
+- Gmail-status gebruikt de bestaande providernaam google (en legacy gmail). De opt-in import werkt met een geopende Bouw-app. De serverplanning is vanwege te ruime netwerkrechten uitgeschakeld; de net-extensie is ongedaan gemaakt. Er is geen voorbeeld- of klantmail gelezen tijdens deze release.
+- SQL-test `tests/automation-rls.sql` controleert beperkte teamtoegang, gescheiden financiën, eigen werkregistratie, toewijzingssync, intrekking, support, akkoordvergrendeling, eenmalig mailtoken en idempotente factuurplanning in rollback.

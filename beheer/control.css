@@ -5,3 +5,5 @@
 @media(max-width:355px){.metric strong{font-size:1.25rem}.mobile-nav button{font-size:.58rem}.topbar{padding-left:10px;padding-right:10px}}
 
 #leads .fields{margin-bottom:18px}#subscriptions #dueBills{margin-bottom:22px}#subscriptions #billList{margin-top:12px}#leadDialog textarea{width:100%;resize:vertical}
+
+.auto-check{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;margin:14px 0}.auto-check input{width:auto;margin:3px 0 0}.support-description{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#f3f6f9;border-radius:8px}.sales-goal{margin-bottom:18px}#goalSummary{padding:10px 0;color:#3b617b;font-weight:650}#followUpAgenda{margin-top:8px}#fieldWorkerList .compact-row{flex-wrap:wrap}

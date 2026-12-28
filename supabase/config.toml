@@ -12,3 +12,10 @@ verify_jwt = false
 
 [functions.optivio-control]
 verify_jwt = true
+
+[functions.optivio-field-invite]
+verify_jwt = true
+
+[functions.optivio-auto-mail]
+# Disabled until network permissions can be hardened.
+verify_jwt = true
